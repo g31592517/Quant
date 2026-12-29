@@ -21,7 +21,8 @@ One line per tested configuration in `experiments/register.jsonl`, append-only, 
 ## 3. Statistics
 | Question | Method |
 |---|---|
-| Is the mean trade above zero? | stationary block bootstrap, 95 % interval, 10,000 samples |
+| Is the strategy profitable? | **decision test:** mean daily marked-to-market return, Newey-West error with 10 lags, one-sided at 2.5 % |
+| How large is the mean trade? | stationary block bootstrap, 95 % interval, 10,000 samples; description only |
 | How many observations are independent? | effective sample size from autocorrelation and overlap; open trades at the same time are clustered by day |
 | Many variants tested? | Benjamini-Hochberg at 10 % inside a family; Deflated Sharpe Ratio with the number of trials from the register |
 | Was the best variant luck? | Probability of Backtest Overfitting by CSCV, from 10 variants and 16 blocks upwards |
@@ -29,6 +30,8 @@ One line per tested configuration in `experiments/register.jsonl`, append-only, 
 | Does it need exact parameters? | neighbouring values around the published ones; a plateau is wanted, not a peak |
 
 Starting parameters come from the source, not from a search.
+
+**Change of 30 December 2026, made before any market data was tested.** The bootstrap of trades was planned as the decision test. On 1,000 costless random walks (2,100 days, four A2 variants) it called 20.4 % significant instead of 5 %: with 12 to 70 skewed trades it fails, mostly by announcing false losses. The daily test called 6.7 % significant: false profits 2.3 % (2.5 % expected), false losses 4.4 %. So a claim of profit is calibrated; a claim of loss is somewhat too easy and is worded with care. Raw figures: `experiments/acceptance_random_walks.json`.
 
 ## 4. Report of every strategy
 - **Trades:** number, wins, losses, win rate, break-even win rate, average win and loss, reward/risk, expectancy in money and R, profit factor, consecutive wins and losses, trades per month, holding time, MFE and MAE.
@@ -46,8 +49,8 @@ Sharpe and Sortino use daily marked-to-market returns, including days without a 
 | Level | Condition |
 |---|---|
 | 0 Inconclusive | interval contains zero, or fewer than 100 independent trades |
-| 1 Statistically promising | gross expectancy above zero after correction for multiple testing |
-| 2 Profitable after costs | lower limit of the net expectancy above zero, spread x1.5 still positive |
+| 1 Statistically promising | decision test passed on returns without costs, after correction for multiple testing |
+| 2 Profitable after costs | decision test passed on net returns after correction for multiple testing, spread x1.5 still positive |
 | 3 Robust out of sample | walk-forward and holdout positive, PBO below 20 %, DSR above 95 %, neighbours agree |
 | 4 Fit for demo | level 3, identical trades in Python and MT5, user approval |
 | 5 Fit for live | decided by the user after a demo period; outside this project's authority |

@@ -2,7 +2,7 @@
 
 A research environment that tests 12 published quantitative strategies one by one, then in combination, then together with an existing ICT strategy family. It may conclude that a strategy does not work.
 
-**Status: Phase 1 (foundation). No strategy has been implemented or backtested. Nothing here can send an order.**
+**Status: milestone 1 in progress (A2 trend following). Framework built and tested on artificial data; no market result yet. Nothing in the Python code can send an order; the one MQL5 program refuses to run outside the Strategy Tester.**
 
 Start with [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md).
 
@@ -18,4 +18,5 @@ Start with [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md).
 | [RISK](docs/RISK.md) | central portfolio risk manager |
 | [SECURITY](docs/SECURITY.md) | credentials, repository, VPS and execution boundaries |
 
-Checks: `python -m unittest` (standard library only).
+Setup: Python 3.11+, `pip install -r requirements.txt`. Checks: `python -m unittest`.
+Pipeline: `python -m scripts.export_bars`, `scripts.check_data`, `scripts.run_a2 seen`, `scripts.report_a2 seen`.
