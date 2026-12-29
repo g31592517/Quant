@@ -1,0 +1,332 @@
+# Research catalogue: 12 strategies
+
+Generated from `catalogue/strategies.toml` by `tools/render_catalogue.py`. Do not edit here.
+
+Published results belong to the authors' data and period. They are not expectations for this project. No strategy has been backtested here yet.
+
+| Id | Strategy | Source read | Data status |
+|---|---|---|---|
+| A1 | Time-Series Momentum (TSMOM) | FULL | PARTIAL - bars on disk from 2021 at best; monthly decisions give few independent observations |
+| A2 | Dual Moving Average / Channel Trend Following | ABSTRACT | AVAILABLE - only OHLC is needed |
+| A3 | Cross-Sectional Momentum | FULL | MISSING BREADTH - to be checked which .Z pairs the broker offers and how far back |
+| A4 | Commodity Momentum and Term Structure | INDEX | BLOCKED - no futures curve data |
+| B5 | Cointegration Pairs Trading | FULL | PARTIAL - EURUSD.Z/GBPUSD.Z from 2024; USA500 and USA30 only 2026 on disk |
+| B6 | Distance vs Cointegration vs Copula Pairs | FULL | PARTIAL - comparison possible on few pairs only |
+| B7 | Kalman Filter Dynamic Pairs | INDEX | PARTIAL - as B5 |
+| C8 | FX Carry | ABSTRACT | BLOCKED FOR TRADING - see notes; rates need an external source |
+| C9 | Commodity Calendar-Spread Mean Reversion | ABSTRACT | BLOCKED - no expiry-level data |
+| C10 | Short-Term Residual Reversal | FULL | PARTIAL |
+| C11 | FX Value | ABSTRACT | MISSING - macro data public, but revisions and publication delay must be handled |
+| D12 | Combined Momentum and Reversal | ABSTRACT | BLOCKED for the published method |
+
+## A1 Time-Series Momentum (TSMOM)
+
+| | |
+|---|---|
+| Category | A - Trend and momentum |
+| Reference | Moskowitz, Ooi, Pedersen (2012), Time series momentum, Journal of Financial Economics 104(2), 228-250 |
+| How far the source was read | FULL |
+| Published study and findings | 58 futures: 24 commodities, 12 cross-currency pairs, 9 equity indices, 13 government bonds. Data January 1965 to December 2009, strategy results from January 1985. Look-back and holding 1 to 12 months and longer; main case 12-month look-back, 1-month holding. Positions scaled to 40 % yearly volatility per instrument with an exponentially weighted estimate. Continuation for about a year, weaker reversal over the next four years. Per-instrument Sharpe ratios are labelled gross. |
+| Hypothesis | An instrument's own past return predicts the sign of its next return over months. |
+| Mathematics | sign(r[t-L,t]) scaled by target volatility / EWMA volatility. |
+| Trading logic | At each month end: long if the past L-month excess return is positive, short if negative; hold one month. Adaptation adds a protective stop and broker swap. |
+| Data needed | Daily bars with 12 months of warm-up; financing rates. |
+| Instruments | Adaptation on XAUUSD, USA100 and four USD pairs. No bonds available. |
+| Our version is | adaptation |
+| Data status | PARTIAL - bars on disk from 2021 at best; monthly decisions give few independent observations |
+| Implementation status | not started |
+| Backtest status | none |
+| Our metrics | none yet |
+| Strengths | Simple, few parameters, low turnover, so spread matters little. |
+| Weaknesses | The published result comes from diversification over 58 markets; six correlated CFDs cannot show that. |
+| Works when | Published: strongest in extreme markets. Ours: unknown. |
+| Struggles when | Expected at sharp reversals; to be tested. |
+| Limitations | Says nothing about intraday momentum. A few years cannot confirm a monthly effect. |
+| Possible complements | B5, C10 (mean reversion) |
+| Notes | Second implementation, reuses the A2 pipeline. |
+
+## A2 Dual Moving Average / Channel Trend Following
+
+| | |
+|---|---|
+| Category | A - Trend and momentum |
+| Reference | Szakmary, Shen, Sharma (2010), Trend-following trading strategies in commodity futures: A re-examination, Journal of Banking & Finance 34(2), 409-426 |
+| How far the source was read | ABSTRACT |
+| Published study and findings | 28 commodity futures, monthly data over 48 years; dual moving-average crossover and channel rules. Net of transaction costs, positive mean excess returns in at least 22 of 28 markets. Exact dates, parameters and cost levels: not verified. |
+| Hypothesis | Prices trend long enough that entering after a breakout or crossover pays for the false signals. |
+| Mathematics | SMA(fast) vs SMA(slow); highest high / lowest low of N closed bars; ATR for risk. |
+| Trading logic | Three separate variants, never pooled: (a) dual moving average, always tested alone; (b) Donchian channel, entry N, exit M; (c) Turtle-style, Donchian plus 2 x ATR(20) stop and its unit rules. The Turtle rules are practitioner rules, not from this paper. |
+| Data needed | Daily OHLC; bid/ask or bars plus a spread series; swaps. |
+| Instruments | XAUUSD, USA100, EURUSD.Z, GBPUSD.Z, USDJPY.Z, USDCAD.Z |
+| Our version is | adaptation |
+| Data status | AVAILABLE - only OHLC is needed |
+| Implementation status | recommended first vertical slice |
+| Backtest status | none |
+| Our metrics | none yet |
+| Strengths | Fully specified, easy to verify by hand, easy to reproduce in MT5's tester. |
+| Weaknesses | Low win rate by design; long losing series. |
+| Works when | Expected in persistent directional markets; to be tested by regime. |
+| Struggles when | Expected in ranges; to be tested by regime. |
+| Limitations | The paper used monthly commodity futures data; daily CFDs are a different experiment. Swap is a real cost for multi-week positions. |
+| Possible complements | B5, C10 |
+| Notes | Chosen first because an error in the framework is easiest to see here, not because profit is expected. |
+
+## A3 Cross-Sectional Momentum
+
+| | |
+|---|---|
+| Category | A - Trend and momentum |
+| Reference | Menkhoff, Sarno, Schmeling, Schrimpf (2012), Currency momentum strategies, Journal of Financial Economics 106(3), 660-684 |
+| How far the source was read | FULL |
+| Published study and findings | Read as BIS Working Paper 366. Up to 48 currencies against USD, January 1976 to January 2010; formation and holding 1, 3, 6, 9, 12 months; six portfolios, long the top sixth, short the bottom sixth; strongest at 1-month holding. Spread up to 10 % a year; bid-ask spreads lower it significantly because winners and losers are often expensive currencies. |
+| Hypothesis | Currencies that outperformed others keep outperforming them. |
+| Mathematics | Cross-sectional rank of past excess returns; long-short portfolio. |
+| Trading logic | Monthly: rank, buy the top group, sell the bottom group, equal risk. |
+| Data needed | A broad currency cross-section with forward or interest-rate data. |
+| Instruments | Needs roughly 15 or more currencies; six are at hand. |
+| Our version is | adaptation |
+| Data status | MISSING BREADTH - to be checked which .Z pairs the broker offers and how far back |
+| Implementation status | not started |
+| Backtest status | none |
+| Our metrics | none yet |
+| Strengths | Largely neutral to the dollar's direction. |
+| Weaknesses | Sensitive to costs even in the original. |
+| Works when | Not verified. |
+| Struggles when | Not verified. |
+| Limitations | A ranking of four pairs that all contain USD is not this strategy. Gold and indices would leave the paper's currency context. |
+| Possible complements | C8, C11 |
+| Notes | Published as only weakly correlated with carry. |
+
+## A4 Commodity Momentum and Term Structure
+
+| | |
+|---|---|
+| Category | A - Trend and momentum |
+| Reference | Miffre, Rallis (2007), Momentum strategies in commodity futures markets, Journal of Banking & Finance 31(6), 1863-1886 |
+| How far the source was read | INDEX |
+| Published study and findings | 56 momentum and contrarian strategies on commodity futures; 13 momentum strategies reported profitable, contrarian ones not; momentum buys backwardated and sells contangoed contracts. Sample period and returns: not verified. |
+| Hypothesis | Commodity momentum exists and is related to backwardation and contango. |
+| Mathematics | Cross-sectional rank of returns; roll yield from the first two contracts. |
+| Trading logic | Two separate tests first: (a) momentum alone, (b) term structure alone; the combination only afterwards. |
+| Data needed | Prices per contract and expiry for a broad set of commodities. |
+| Instruments | Exchange-traded commodity futures |
+| Our version is | reproduction only with futures data |
+| Data status | BLOCKED - no futures curve data |
+| Implementation status | blocked |
+| Backtest status | none |
+| Our metrics | none |
+| Strengths | Economic rationale (hedging pressure, storage). |
+| Weaknesses | Data cost, rolls. |
+| Works when | Not verified. |
+| Struggles when | Not verified. |
+| Limitations | Cannot be built from spot CFD candles. |
+| Possible complements | C9, D12 |
+| Notes | CORRECTION to the brief: combining momentum with term-structure signals is the subject of a later paper: Fuertes, Miffre, Rallis (2010), Tactical allocation in commodity futures markets: Combining momentum and term structure signals, Journal of Banking & Finance 34(10), 2530-2548. Use it for (b) and the combination. |
+
+## B5 Cointegration Pairs Trading
+
+| | |
+|---|---|
+| Category | B - Relative pricing |
+| Reference | Caldeira, Moura (2013), Selection of a portfolio of pairs based on cointegration: A statistical arbitrage strategy, Revista Brasileira de Financas 11(1), 49-80 |
+| How far the source was read | FULL |
+| Published study and findings | Most liquid Sao Paulo stocks, January 2005 to October 2012, daily closes; one-year estimation, four-month trading; open beyond z = 2.00 or -2.00, close a short at z < 0.75 and a long at z > -0.50; stop at 7 % loss; at most 50 days. Costs 0.5 % one way for both shares. 16.38 % excess return a year, Sharpe 1.34. |
+| Hypothesis | Two prices share a long-run equilibrium; deviations revert. |
+| Mathematics | Engle-Granger / Johansen test, hedge ratio by regression, standardised residual. |
+| Trading logic | As published, with re-estimation on past data only and invalidation when the relation breaks. |
+| Data needed | Synchronous bars of both legs, both spreads and swaps. |
+| Instruments | Candidates fixed before testing: USA100/USA500, USA100/USA30, EURUSD/GBPUSD |
+| Our version is | adaptation |
+| Data status | PARTIAL - EURUSD.Z/GBPUSD.Z from 2024; USA500 and USA30 only 2026 on disk |
+| Implementation status | not started |
+| Backtest status | none |
+| Our metrics | none yet |
+| Strengths | Little market direction; candidate complement to trend. |
+| Weaknesses | Two spreads and two swaps per trade. |
+| Works when | Not verified for CFDs. |
+| Struggles when | Relationship breaks. |
+| Limitations | The paper selects from many stock pairs; with three candidates there is no selection effect to reproduce. |
+| Possible complements | A1, A2 |
+| Notes | Dedicated cointegration implementation; B6 reuses it. |
+
+## B6 Distance vs Cointegration vs Copula Pairs
+
+| | |
+|---|---|
+| Category | B - Relative pricing |
+| Reference | Rad, Low, Faff (2016), The profitability of pairs trading strategies: distance, cointegration and copula methods, Quantitative Finance 16(10), 1541-1558 |
+| How far the source was read | FULL |
+| Published study and findings | All US stocks (CRSP), 1 July 1962 to 31 December 2014; 12-month formation, 6-month trading, opening at two standard deviations. Mean monthly excess return before costs 91 / 85 / 43 bps, after costs 38 / 33 / 5 bps (distance / cointegration / copula). Fewer opportunities for distance and cointegration from 2009. All did better in volatile periods. |
+| Hypothesis | The three selection methods find different opportunities. |
+| Mathematics | Sum of squared deviations; cointegration residual; copula conditional probabilities. |
+| Trading logic | Same pairs, period and costs for all three; only the method differs. |
+| Data needed | As B5; meaningful selection needs a large universe. |
+| Instruments | As B5; stocks would be needed for a reproduction |
+| Our version is | adaptation |
+| Data status | PARTIAL - comparison possible on few pairs only |
+| Implementation status | after B5 |
+| Backtest status | none |
+| Our metrics | none yet |
+| Strengths | Direct method comparison. |
+| Weaknesses | The copula method kept almost nothing after costs in the original. |
+| Works when | Published: volatile periods. |
+| Struggles when | Published: fewer opportunities after 2009. |
+| Limitations | Comparative study, not a second cointegration strategy. |
+| Possible complements | B5, B7 |
+| Notes | No duplicated cointegration code. |
+
+## B7 Kalman Filter Dynamic Pairs
+
+| | |
+|---|---|
+| Category | B - Relative pricing |
+| Reference | Elliott, van der Hoek, Malcolm (2005), Pairs trading, Quantitative Finance 5(3), 271-276 |
+| How far the source was read | INDEX |
+| Published study and findings | Models the spread as a mean-reverting process observed with noise (state-space model). Empirical trading results: not verified. |
+| Hypothesis | A hedge ratio that adapts gives a more stationary spread than a fixed one. |
+| Mathematics | State-space regression; the Kalman filter estimates intercept and slope, one step ahead. |
+| Trading logic | Separately defined: entry when the standardised one-step forecast error exceeds a threshold, exit at zero, stop and time limit as in B5. |
+| Data needed | As B5 |
+| Instruments | As B5 |
+| Our version is | adaptation |
+| Data status | PARTIAL - as B5 |
+| Implementation status | after B5 |
+| Backtest status | none |
+| Our metrics | none yet |
+| Strengths | Adapts to a changing relation. |
+| Weaknesses | Noise settings are hidden parameters and easy to overfit. |
+| Works when | Unknown. |
+| Struggles when | Unknown. |
+| Limitations | An estimator, not a strategy. Must beat the static B5 baseline on the same trades and costs. |
+| Possible complements | A1, A2 |
+| Notes | The reference filters the spread itself. A verified reference for a dynamic hedge ratio is still open. |
+
+## C8 FX Carry
+
+| | |
+|---|---|
+| Category | C - Carry, reversal, value |
+| Reference | Lustig, Roussanov, Verdelhan (2011), Common risk factors in currency markets, Review of Financial Studies 24(11), 3731-3777 |
+| How far the source was read | ABSTRACT |
+| Published study and findings | Currencies sorted into portfolios by interest rate; a global slope factor explains most of the difference in returns between high- and low-rate currencies: carry is pay for global risk, mainly in bad times. Sample period and number of currencies: not verified. |
+| Hypothesis | High-rate currencies earn a premium for crash risk. |
+| Mathematics | Sort by forward discount; high minus low portfolio. |
+| Trading logic | Monthly sort; long high, short low. |
+| Data needed | Interest rates or forwards for many currencies; broker swaps with history. |
+| Instruments | Broad currency set |
+| Our version is | adaptation, research on paper only |
+| Data status | BLOCKED FOR TRADING - see notes; rates need an external source |
+| Implementation status | not started |
+| Backtest status | none |
+| Our metrics | none |
+| Strengths | Clear economic explanation. |
+| Weaknesses | Crash risk. |
+| Works when | Calm markets (interpretation of the abstract). |
+| Struggles when | Published: bad times for global investors. |
+| Limitations | Retail swaps are not forward points. |
+| Possible complements | A3, C11 |
+| Notes | FINDING: on 25 December 2026 none of the four measured pairs paid a positive swap on either side: USDJPY.Z long 0 / short -24.16 points, EURUSD.Z -7.43 / 0, USDCAD.Z 0 / -9.46, GBPUSD.Z -4.43 / -2.90. The premium cannot be collected here; carry matters as a cost. |
+
+## C9 Commodity Calendar-Spread Mean Reversion
+
+| | |
+|---|---|
+| Category | C - Carry, reversal, value |
+| Reference | Lubnau, Todorova (2015), Trading on mean-reversion in energy futures markets, Energy Economics 51, 312-319 |
+| How far the source was read | ABSTRACT |
+| Published study and findings | Crude oil, natural gas, gasoline and heating oil futures; 22 years of data (1992-2013 according to the index record); calendar spreads with dynamic hedge ratios, Bollinger-band signals, transaction costs included, bootstrap against random orders. Most front/second-month combinations significantly profitable; best risk-adjusted results for WTI and natural gas. |
+| Hypothesis | The spread between two expiries reverts to its mean. |
+| Mathematics | Dynamic hedge ratio; Bollinger bands on the spread. |
+| Trading logic | Fade band breaches of the spread; exit towards the mean. |
+| Data needed | At least two expiries per energy market, with volumes and expiry dates. |
+| Instruments | Energy futures |
+| Our version is | reproduction only with futures data |
+| Data status | BLOCKED - no expiry-level data |
+| Implementation status | blocked |
+| Backtest status | none |
+| Our metrics | none |
+| Strengths | Narrow, well-defined relation. |
+| Weaknesses | Execution of two legs, roll. |
+| Works when | Not verified. |
+| Struggles when | Not verified. |
+| Limitations | Findings are for energy only. One CFD series is not a calendar spread. |
+| Possible complements | A4 |
+| Notes | The authors' data set is listed on Mendeley Data (59nt46nnb4). If its licence and content allow, this could become a true reproduction without buying data. |
+
+## C10 Short-Term Residual Reversal
+
+| | |
+|---|---|
+| Category | C - Carry, reversal, value |
+| Reference | Blitz, Huij, Lansdorp, Verbeek (2013), Short-term residual reversal, Journal of Financial Markets 16(3), 477-504 |
+| How far the source was read | FULL |
+| Published study and findings | Read as the 2012 working paper. US stocks, data January 1926 to December 2008, results from January 1929; residuals from the Fama-French factors over the previous 36 months; monthly deciles. Residual reversal 134 against 97 bps a month for plain reversal before costs; more than 8 % a year net, while plain reversal is indistinguishable from zero or negative net. |
+| Hypothesis | Moves not explained by common factors reverse. |
+| Mathematics | Rolling factor regression; standardised residual return. |
+| Trading logic | Adaptation: residual of each pair against a dollar factor, of USA100 against USA500; fade extremes. |
+| Data needed | A cross-section large enough to estimate a factor. |
+| Instruments | Exploratory on FX and index CFDs |
+| Our version is | adaptation, weak |
+| Data status | PARTIAL |
+| Implementation status | not started |
+| Backtest status | none |
+| Our metrics | none yet |
+| Strengths | Separates own moves from market moves. |
+| Weaknesses | High turnover. |
+| Works when | Unknown outside stocks. |
+| Struggles when | Unknown outside stocks. |
+| Limitations | An equity result; its transfer to FX, gold or indices is an open question. |
+| Possible complements | A1, A2 |
+| Notes | First examined as hypothesis H4 of the market-behaviour track. |
+
+## C11 FX Value
+
+| | |
+|---|---|
+| Category | C - Carry, reversal, value |
+| Reference | Menkhoff, Sarno, Schmeling, Schrimpf (2017), Currency value, Review of Financial Studies 30(2), 416-441 |
+| How far the source was read | ABSTRACT |
+| Published study and findings | Real exchange rates predict currency excess returns across currencies; adjusting them for productivity, export quality, net foreign assets and output gaps predicts considerably better. Distinct from carry and momentum. Sample: not verified. |
+| Hypothesis | Currencies return slowly towards fair value. |
+| Mathematics | Real exchange rate from spot and price levels; deviation from its long-run level. |
+| Trading logic | Rank by undervaluation; hold for months. |
+| Data needed | Monthly price indices, spot rates over decades, macro data as first published. |
+| Instruments | Broad currency set |
+| Our version is | adaptation |
+| Data status | MISSING - macro data public, but revisions and publication delay must be handled |
+| Implementation status | not started |
+| Backtest status | none |
+| Our metrics | none |
+| Strengths | Independent information. |
+| Weaknesses | Very slow. |
+| Works when | Not verified. |
+| Struggles when | Not verified. |
+| Limitations | A few years are far too short for any conclusion; not an intraday strategy. Swap on multi-month holding is decisive. |
+| Possible complements | A3, C8 |
+| Notes | This is the family's own verified reference, which the brief left open. |
+
+## D12 Combined Momentum and Reversal
+
+| | |
+|---|---|
+| Category | D - Combined |
+| Reference | Bianchi, Drew, Fan (2015), Combining momentum with reversal in commodity futures, Journal of Banking & Finance 59, 423-444 |
+| How far the source was read | ABSTRACT |
+| Published study and findings | Commodity futures. Single-sort momentum 11.14 % a year; momentum profits reverse from 12 to 30 months after formation; double sort 20.24 % a year. Authors state it is not explained by standard risk factors, term structure or transaction costs. Universe, sample and exact horizons: not verified. |
+| Hypothesis | Recent winners that were long-term losers do best. |
+| Mathematics | Independent sorts on short and long past returns; intersection portfolio. |
+| Trading logic | Momentum alone, reversal alone, then the double sort. |
+| Data needed | Broad commodity futures cross-section with 3 or more years of warm-up. |
+| Instruments | Commodity futures; exploratory time-series version on CFDs |
+| Our version is | reproduction only with futures data |
+| Data status | BLOCKED for the published method |
+| Implementation status | after A1 and A3 |
+| Backtest status | none |
+| Our metrics | none |
+| Strengths | Tests interaction directly. |
+| Weaknesses | Double sorting needs many instruments. |
+| Works when | Not verified. |
+| Struggles when | Not verified. |
+| Limitations | The reversal is long-term (months), not intraday. |
+| Possible complements | Built from A3 and long-term reversal |
+| Notes | Compare with both components on identical data. |

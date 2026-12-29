@@ -1,0 +1,29 @@
+# secrets
+.env
+.env.*
+!.env.example
+*login*
+*Login*
+*credential*
+*Credential*
+*.pem
+*.key
+# market data, databases, private logs
+/data/
+/results/private/
+*.parquet
+*.duckdb
+*.db
+*.hcc
+*.tkc
+*.csv.gz
+*.log
+# MT5 binaries and account files
+*.ex5
+accounts.dat
+servers.dat
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
