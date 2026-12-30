@@ -247,7 +247,7 @@ def run():
             res[n]["best_member"], res[n]["gain_to_best"] = best, sharpe_gain(daily[n][:"2025"], single[best][:"2025"])
             res[n]["beats_both_halves"] = all(a > max(b, c) for a, b, c in zip(res[n]["halves"], res[f"{n[:2]} ER"]["halves"], alone[best]["halves"])) if n[3:] != "ER" else all(a > b for a, b in zip(res[n]["halves"], alone[best]["halves"]))
     for k, ok in zip(LIST, benjamini_hochberg([res[n]["p"] for n in LIST])):
-        res[k]["passes"] = bool(ok and res[k]["p"] < 0.025)
+        res[k]["passes"] = bool(ok and res[k]["p"] < (0.01 if k.endswith((" IV", " CA")) else 0.025))       # stricter after calibration, protocol, change 1
 
     r = members(net, SETS["S8"])
     cube, _ = al.exposure_cube(expo, {s: REPRESENTATIVE[s] for s in SETS["S8"]}, r.index)

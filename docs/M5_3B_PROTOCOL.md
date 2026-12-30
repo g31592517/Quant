@@ -137,4 +137,5 @@ If a combination deserves it, one configuration is frozen with its hash and date
 | Rejected in this form | the interval excludes a Sharpe ratio of 0.5 after costs, or no repeated characteristic |
 
 ## Changes after this commit
-None.
+1. **Stricter limit for two methods, before any portfolio was calculated.** Calibration on 330 artificial sets without any edge (real days in blocks of 20, mean removed): false profits 0.3 % for equal capital, 3.0 % for equal risk, 1.5 % for a pair, but **6.4 % for inverse volatility and 5.2 % for correlation-aware** (2.5 % expected, standard error 0.9). With single days instead of blocks 3.9 % and 4.2 %: part of the excess is a real link between quiet times and later results that the blocks keep, part is a lenient test. IV and CA therefore need **p below 0.01** instead of 0.025. Figures: `experiments/calibration_portfolio_*.json`.
+2. Positions of the rankings are stored in the direction of the symbol (USDJPY bought, not yen owned), as for A1 and A2. Otherwise the limit per market would have added opposite positions. Corrected before any portfolio was calculated.

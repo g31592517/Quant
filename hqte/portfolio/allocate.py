@@ -19,16 +19,16 @@ def first_active(r: pd.DataFrame) -> pd.Series:
 
 def vol_estimates(r: pd.DataFrame, window: int | None) -> pd.DataFrame:
     """One row per month start. `window` None: all days since the first position. Never below half of the long estimate; nan before WARM days."""
-    begin, rows = first_active(r), {}
-    for k in month_starts(r.index):
-        row = {}
-        for c in r:
-            x = r[c].to_numpy()[r.index.searchsorted(begin[c]) if pd.notna(begin[c]) else len(r): k]
+    X, starts = r.to_numpy(), month_starts(r.index)
+    first = [np.flatnonzero(np.nan_to_num(X[:, j]) != 0) for j in range(X.shape[1])]
+    out = np.full((len(starts), X.shape[1]), np.nan)
+    for i, k in enumerate(starts):
+        for j, f in enumerate(first):
+            x = X[f[0]:k, j] if len(f) else X[:0, j]
             if len(x) >= WARM:
                 long = x.std(ddof=1)
-                row[c] = ANNUAL**0.5 * max(long / 2, x[-window:].std(ddof=1) if window else long)
-        rows[r.index[k]] = row
-    return pd.DataFrame(rows).T.reindex(columns=r.columns).astype(float)
+                out[i, j] = ANNUAL**0.5 * max(long / 2, x[-window:].std(ddof=1) if window else long) or np.nan
+    return pd.DataFrame(out, r.index[starts], r.columns)
 
 
 def erc_weights(cov: np.ndarray, sweeps: int = 200) -> np.ndarray:
@@ -46,7 +46,10 @@ def erc_weights(cov: np.ndarray, sweeps: int = 200) -> np.ndarray:
 
 def distrusted_cov(x: pd.DataFrame, vol: pd.Series) -> np.ndarray:
     """Correlations halved, below zero counted as zero (docs/RISK.md)."""
-    c = np.nan_to_num(x.corr().to_numpy())
+    z = x.to_numpy() - x.to_numpy().mean(0)
+    size = np.sqrt((z**2).sum(0))
+    z = np.divide(z, size, out=np.zeros_like(z), where=size > 0)
+    c = z.T @ z
     c = np.clip(c, 0, None) / 2
     np.fill_diagonal(c, 1.0)
     return c * np.outer(vol, vol)
