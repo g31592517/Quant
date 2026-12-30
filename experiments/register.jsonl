@@ -282,3 +282,26 @@
 {"2026": -0.703101564806014, "at": "2026-12-30T08:21:10+00:00", "id": "A1-long|c72e3b60f19d|holdout", "status": "done"}
 {"2026": -0.18933664760767907, "at": "2026-12-30T08:21:10+00:00", "id": "A1-long|77c90db3814b|holdout", "status": "done"}
 {"2026": -1.1373862016630325, "at": "2026-12-30T08:21:10+00:00", "id": "A1-long|3dba54d19a5e|holdout", "status": "done"}
+{"at": "2026-12-30T08:44:54+00:00", "block": "seen", "code": "9b82e44", "id": "B5 cointegration|ea27d506|seen", "status": "started", "strategy": "B5 cointegration"}
+{"at": "2026-12-30T08:44:54+00:00", "block": "seen", "code": "9b82e44", "id": "B7 Kalman, one-year memory|39c546ba|seen", "status": "started", "strategy": "B7 Kalman, one-year memory"}
+{"at": "2026-12-30T08:44:54+00:00", "block": "seen", "code": "9b82e44", "id": "B6 copula|f363482c|seen", "status": "started", "strategy": "B6 copula"}
+{"at": "2026-12-30T08:45:04+00:00", "block": "seen", "code": "9b82e44", "id": "B5 cointegration|ea27d506|seen", "mean_daily": -1.1462313528087164e-05, "status": "done", "strategy": "B5 cointegration", "trades": 17}
+{"at": "2026-12-30T08:45:04+00:00", "block": "seen", "code": "9b82e44", "id": "B5 without screening|b971f816|seen", "status": "started", "strategy": "B5 without screening"}
+{"at": "2026-12-30T08:45:04+00:00", "block": "seen", "code": "9b82e44", "id": "B7 Kalman, one-year memory|39c546ba|seen", "mean_daily": -1.6302446859227617e-05, "status": "done", "strategy": "B7 Kalman, one-year memory", "trades": 18}
+{"at": "2026-12-30T08:45:04+00:00", "block": "seen", "code": "9b82e44", "id": "B7 fitted speed, without screening|b52c3ae7|seen", "status": "started", "strategy": "B7 fitted speed, without screening"}
+{"at": "2026-12-30T08:45:12+00:00", "block": "seen", "code": "9b82e44", "id": "B5 without screening|b971f816|seen", "mean_daily": -0.00010491004429520991, "status": "done", "strategy": "B5 without screening", "trades": 202}
+{"at": "2026-12-30T08:45:12+00:00", "block": "seen", "code": "9b82e44", "id": "B7 Kalman, fitted speed|8a047f4d|seen", "status": "started", "strategy": "B7 Kalman, fitted speed"}
+{"at": "2026-12-30T08:45:16+00:00", "block": "seen", "code": "9b82e44", "id": "B7 Kalman, fitted speed|8a047f4d|seen", "mean_daily": -5.034447439655536e-06, "status": "done", "strategy": "B7 Kalman, fitted speed", "trades": 37}
+{"at": "2026-12-30T08:45:16+00:00", "block": "seen", "code": "9b82e44", "id": "B6 distance|9a6b3035|seen", "status": "started", "strategy": "B6 distance"}
+{"at": "2026-12-30T08:45:18+00:00", "block": "seen", "code": "9b82e44", "id": "B7 fitted speed, without screening|b52c3ae7|seen", "mean_daily": -8.730971954207204e-05, "status": "done", "strategy": "B7 fitted speed, without screening", "trades": 367}
+{"at": "2026-12-30T08:45:18+00:00", "block": "seen", "code": "9b82e44", "id": "B7 one-year memory, without screening|be2d7692|seen", "status": "started", "strategy": "B7 one-year memory, without screening"}
+{"at": "2026-12-30T08:45:28+00:00", "block": "seen", "code": "9b82e44", "id": "B7 one-year memory, without screening|be2d7692|seen", "mean_daily": -0.00010811045750834766, "status": "done", "strategy": "B7 one-year memory, without screening", "trades": 180}
+{"at": "2026-12-30T08:45:28+00:00", "block": "seen", "code": "9b82e44", "id": "B6 cointegration|2ab3006b|seen", "status": "started", "strategy": "B6 cointegration"}
+{"at": "2026-12-30T08:45:36+00:00", "block": "seen", "code": "9b82e44", "id": "B6 cointegration|2ab3006b|seen", "mean_daily": -1.5605317946866813e-05, "status": "done", "strategy": "B6 cointegration", "trades": 78}
+{"at": "2026-12-30T08:45:36+00:00", "block": "seen", "code": "9b82e44", "id": "B6 distance|9a6b3035|seen", "mean_daily": -4.42704152553973e-05, "status": "done", "strategy": "B6 distance", "trades": 329}
+{"at": "2026-12-30T08:50:00+00:00", "block": "seen", "code": "9b82e44+changes", "id": "B6 copula|f363482c|seen", "status": "started", "strategy": "B6 copula"}
+{"at": "2026-12-30T08:52:41+00:00", "block": "seen", "code": "9b82e44+changes", "id": "B6 copula|f363482c|seen", "mean_daily": -0.00018423924711764508, "status": "done", "strategy": "B6 copula", "trades": 847}
+{"at": "2026-12-30T08:52:49+00:00", "block": "seen", "code": "9b82e44+changes", "id": "B5-long|EURUSD/GBPUSD|seen", "status": "started", "strategy": "B5 without screening"}
+{"at": "2026-12-30T08:52:51+00:00", "id": "B5-long|EURUSD/GBPUSD|all to 2025", "p": 0.2478510007856689, "sharpe": 0.11883626883252227, "status": "done"}
+{"at": "2026-12-30T08:52:51+00:00", "id": "B5-long|EURUSD/GBPUSD|to 2009", "p": 0.24903396465770167, "sharpe": 0.17154004123520153, "status": "done"}
+{"at": "2026-12-30T08:52:51+00:00", "id": "B5-long|EURUSD/GBPUSD|2010 to 2025", "p": 0.38201276912141047, "sharpe": 0.07233555120093359, "status": "done"}

@@ -5,6 +5,7 @@ Writes results/pairs_<block>_<number>.json. Results are shares of the capital gi
 import json
 import sys
 import zlib
+from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from itertools import combinations
 from pathlib import Path
@@ -115,6 +116,11 @@ def run(cfg, block, pairs=PAIRS):
         for i, j in windows(days, 6, 1):
             if (days[i] >= YEAR) == (block == "holdout") and i < cut:
                 months.setdefault(days[i].to_period("M"), []).append((ssd(t.a.to_numpy()[i - FORMATION:i], t.b.to_numpy()[i - FORMATION:i]), p, i, j, cut))
+    ready = {}
+    if cfg.method == "copula":      # slow fits, the nominated pairs are known beforehand: three processes
+        jobs = [(p, cfg, i, j, COSTS, cut) for cand in months.values() if len(cand) >= NOMINATED for _, p, i, j, cut in sorted(cand)[:NOMINATED]]
+        with ProcessPoolExecutor(3) as pool:
+            ready = {(q[0], q[2]): x for q, x in zip(jobs, pool.map(play, *zip(*jobs), chunksize=4))}
     books = {c: {} for c in COSTS}
     for m, cand in sorted(months.items()):
         if len(cand) < NOMINATED:
@@ -124,7 +130,7 @@ def run(cfg, block, pairs=PAIRS):
         for _, p, i, j, cut in sorted(cand):
             if got == NOMINATED:
                 break
-            x = play(p, cfg, i, j, cut=cut)
+            x = ready[p, i] if ready else play(p, cfg, i, j, cut=cut)
             if x is None:
                 continue
             got += 1
@@ -135,7 +141,7 @@ def run(cfg, block, pairs=PAIRS):
         days = pd.DatetimeIndex(table(*sorted(cand)[0][1])[0].day)
         i, j, cut = sorted(cand)[0][2:]
         for c in COSTS:
-            s = pd.concat(parts[c], axis=1).fillna(0).sum(axis=1) / NOMINATED if parts[c] else pd.Series(0.0, index=days[i:min(j, cut)])
+            s = pd.concat(parts[c], axis=1, sort=True).fillna(0).sum(axis=1) / NOMINATED if parts[c] else pd.Series(0.0, index=days[i:min(j, cut)])
             books[c][str(m)] = s
     return {c: pd.DataFrame(v).sort_index() for c, v in books.items()}, trades, info
 
