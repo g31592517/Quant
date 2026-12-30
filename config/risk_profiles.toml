@@ -1,0 +1,57 @@
+# The four risk profiles and the settings of the risk manager. The only place where these numbers are written.
+# All values are shares of the equity. They are limits, not guaranteed losses.
+
+[profiles.A]
+name = "Capital protection"
+risk_per_setup = 0.0025
+open_risk = 0.0050
+daily_loss = 0.0075
+weekly_loss = 0.0150
+drawdown = 0.0400
+
+[profiles.B]
+name = "Conservative growth"
+risk_per_setup = 0.0050
+open_risk = 0.0100
+daily_loss = 0.0150
+weekly_loss = 0.0300
+drawdown = 0.0600
+
+[profiles.C]
+name = "Moderate growth"
+risk_per_setup = 0.0075
+open_risk = 0.0150
+daily_loss = 0.0225
+weekly_loss = 0.0450
+drawdown = 0.0800
+
+[profiles.D]
+name = "Aggressive growth"
+risk_per_setup = 0.0100
+open_risk = 0.0200
+daily_loss = 0.0300
+weekly_loss = 0.0500
+drawdown = 0.1000
+
+[accounts]
+start_usd = [10, 20, 30, 40, 50]
+
+[rules]                       # our own settings, not part of the four profiles
+max_margin_share = 0.5        # margin of all open positions, share of the equity
+max_ratio_error = 0.10        # rounding may distort the ratio of the legs by this much
+max_gross_exposure = 1e9      # value of all positions / equity; no limit set, reported only
+max_currency_net = 1e9        # net value per currency / equity; no limit set, reported only
+min_reduced_share = 0.25      # a setup is refused if less than this part of its budget is left in the combined open risk
+max_setups = 1000             # setups open at the same time; no real limit set
+
+[experiments]                 # each tested alone, never together with another change
+losses_in_a_row = 3
+reduced_risk = 0.5            # after so many losses, until the next win
+scaled_floor = 0.25           # share of the risk left when the largest fall is reached
+pause_days = 5                # server days
+review_days = 91              # assumed review after the largest fall
+
+[execution]
+enabled = false               # the execution layer refuses every order while this is false
+mode = "simulation"           # simulation | demo; there is no live mode in the code
+retries = 2

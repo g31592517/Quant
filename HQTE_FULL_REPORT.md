@@ -2890,7 +2890,10 @@ Written and tested without a broker: parent setups and child orders, central ris
 Everything of sections 15 and 17 of the instruction, per setup and per account, for all accounts. No profile is preferred before the comparison is complete. A profile can lose less by trading less; that is reported as exactly that.
 
 ### Changes after this commit
-None.
+All before the first account was simulated.
+1. A setup is refused if less than a quarter of its budget is left in the combined open risk. Without this rule tiny leftover positions would be opened (found by a test with artificial setups).
+2. Contract of the S&P 500 index: contract size, swap and spread fit 1 USD per point and lot, the reported tick value says 10 USD. 1 is used. If 10 were right, the smallest position would be ten times as large and small accounts could trade it even less.
+3. Smallest volumes of oil are 0.1 lot (WTI) and 1 lot (Brent), not 0.01.
 
 *Source: `docs/RISK_PROFILE_PROTOCOL.md`*
 
