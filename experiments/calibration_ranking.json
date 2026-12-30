@@ -1,0 +1,7 @@
+{
+ "artificial currencies without effect, 75 sets, 10 rules": {
+  "false_profit": 0.0253,
+  "false_loss": 0.028,
+  "expected": 0.025
+ }
+}

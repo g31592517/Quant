@@ -32,7 +32,7 @@ YEAR = pd.Timestamp("2026-01-01")
 @lru_cache
 def manifests():
     out = {}
-    for f in ("manifest.json", "manifest_pairs.json"):
+    for f in ("manifest.json", "manifest_pairs.json", "manifest_fx.json"):
         if (RAW / f).exists():
             out |= json.loads((RAW / f).read_text(encoding="utf-8"))["symbols"]
     return out

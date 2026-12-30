@@ -323,3 +323,5 @@
 {"at": "2026-12-30T08:53:51+00:00", "block": "holdout", "code": "dcb736a", "id": "B6 cointegration|2ab3006b|holdout", "mean_daily": -9.713837203927422e-05, "status": "done", "strategy": "B6 cointegration", "trades": 27}
 {"at": "2026-12-30T08:53:58+00:00", "block": "holdout", "code": "dcb736a", "id": "B6 copula|f363482c|holdout", "status": "started", "strategy": "B6 copula"}
 {"at": "2026-12-30T08:54:28+00:00", "block": "holdout", "code": "dcb736a", "id": "B6 copula|f363482c|holdout", "mean_daily": -0.0001933387850951386, "status": "done", "strategy": "B6 copula", "trades": 122}
+{"at": "2026-12-30T09:20:55+00:00", "block": "seen", "code": "e052fb7", "id": "C10f|seen", "status": "started", "strategy": "C10f jump reversal"}
+{"at": "2026-12-30T09:20:58+00:00", "cases": {"FRA40": 104, "GER40": 90, "UK100": 184, "USA100": 186, "USA30": 183, "USA500": 179}, "id": "C10f|seen", "status": "done"}
