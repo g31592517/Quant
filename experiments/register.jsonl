@@ -266,3 +266,11 @@
 {"at": "2026-12-30T08:20:01+00:00", "block": "seen", "code": "e667b69", "config": "TSMOM 6/1", "id": "A1-long|c72e3b60f19d|seen", "status": "started", "strategy": "A1.paper_form"}
 {"at": "2026-12-30T08:20:01+00:00", "block": "seen", "code": "e667b69", "config": "TSMOM 3/1", "id": "A1-long|77c90db3814b|seen", "status": "started", "strategy": "A1.paper_form"}
 {"at": "2026-12-30T08:20:01+00:00", "block": "seen", "code": "e667b69", "config": "TSMOM 1/1", "id": "A1-long|3dba54d19a5e|seen", "status": "started", "strategy": "A1.paper_form"}
+{"at": "2026-12-30T08:20:58+00:00", "block": "seen", "code": "d1362b3", "config": "TSMOM 12/1", "id": "A1-long|3f1f349c9e16|seen", "status": "started", "strategy": "A1.paper_form"}
+{"at": "2026-12-30T08:20:58+00:00", "block": "seen", "code": "d1362b3", "config": "TSMOM 6/1", "id": "A1-long|c72e3b60f19d|seen", "status": "started", "strategy": "A1.paper_form"}
+{"at": "2026-12-30T08:20:58+00:00", "block": "seen", "code": "d1362b3", "config": "TSMOM 3/1", "id": "A1-long|77c90db3814b|seen", "status": "started", "strategy": "A1.paper_form"}
+{"at": "2026-12-30T08:20:58+00:00", "block": "seen", "code": "d1362b3", "config": "TSMOM 1/1", "id": "A1-long|3dba54d19a5e|seen", "status": "started", "strategy": "A1.paper_form"}
+{"2010 to 2025, after the paper": -0.13381653768170212, "all to 2025": 2.7261517236237816, "at": "2026-12-30T08:21:00+00:00", "id": "A1-long|3f1f349c9e16|seen", "status": "done", "to 2009, the paper's own years": 3.034088050473236}
+{"2010 to 2025, after the paper": 0.8210009799976503, "all to 2025": 3.162077889138301, "at": "2026-12-30T08:21:00+00:00", "id": "A1-long|c72e3b60f19d|seen", "status": "done", "to 2009, the paper's own years": 3.1174096411972827}
+{"2010 to 2025, after the paper": 0.6089058548951539, "all to 2025": 3.9238571302000063, "at": "2026-12-30T08:21:00+00:00", "id": "A1-long|77c90db3814b|seen", "status": "done", "to 2009, the paper's own years": 4.143648495830477}
+{"2010 to 2025, after the paper": -0.17453379979308814, "all to 2025": 3.286317704223442, "at": "2026-12-30T08:21:00+00:00", "id": "A1-long|3dba54d19a5e|seen", "status": "done", "to 2009, the paper's own years": 3.755865490884077}
