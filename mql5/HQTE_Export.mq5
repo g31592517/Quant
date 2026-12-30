@@ -32,6 +32,7 @@ void OnStart()
      { const string s = SymbolName(k, false); FileWriteString(all, s + ";" + SymbolInfoString(s, SYMBOL_PATH) + ";" + IntegerToString(SymbolInfoInteger(s, SYMBOL_TRADE_MODE)) + "\n"); }
    FileClose(all);
    string list[]; const int n = StringSplit(InSymbols, ',', list);
+   for(int k = 0; k < n; k++) { MqlRates x[]; if(SymbolSelect(list[k], true)) CopyRates(list[k], InPeriod, InFrom, TimeCurrent(), x); }   // starts all downloads at once
    for(int k = 0; k < n && !IsStopped(); k++)
      {
       const string s = list[k];

@@ -1,4 +1,6 @@
-"""Turn the CSV files of mql5/HQTE_Export.mq5 into data/raw/*.parquet and manifest.json. Usage: import_export.py <folder> [--main-only] [--daily]"""
+"""Turn the CSV files of mql5/HQTE_Export.mq5 into data/raw/*.parquet and manifest.json. Usage: import_export.py <folder> [--main-only] [--daily] [--pairs]
+
+--pairs: the additional markets of milestone 3, own manifest, the main one stays untouched."""
 import hashlib
 import json
 import sys
@@ -36,4 +38,4 @@ for line in body:
         same = {"point": m.point, "contract": m.contract, "vol_min": m.vol_min, "vol_step": m.vol_step, "swap_long": m.swap_long, "swap_short": m.swap_short}
         diff = {k: (v, spec[k]) for k, v in same.items() if abs(spec[k] - v) > 1e-9}
         print(name, len(bars), "bars; cost model", f"DIFFERS (model, broker): {diff}" if diff else "agrees with the broker")
-(out / ("manifest_d1.json" if tf == "D1" else "manifest.json")).write_text(json.dumps({"imported_at": datetime.now(timezone.utc).isoformat(), "terminal": lines[-1] if done else "stopped after the main markets", "symbols": symbols}, indent=1), encoding="utf-8")
+(out / ("manifest_d1.json" if tf == "D1" else "manifest_pairs.json" if "--pairs" in sys.argv else "manifest.json")).write_text(json.dumps({"imported_at": datetime.now(timezone.utc).isoformat(), "terminal": lines[-1] if done else "stopped after the main markets", "symbols": symbols}, indent=1), encoding="utf-8")
