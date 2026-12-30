@@ -40,6 +40,12 @@ class TestTsmom(unittest.TestCase):
         self.assertEqual(e.sum(), full.sum())
         self.assertEqual(gap.day[np.flatnonzero(e)[3]], self.d.day[last + 1])
 
+    def test_each_month_appears_once_in_the_paper_form(self):
+        gap = self.d.drop(index=np.flatnonzero(month_ends(self.d.day))[[5, 11, 20]]).reset_index(drop=True)
+        a, b = paper_returns(self.d, CONFIGS[2]).month, paper_returns(gap, CONFIGS[2]).month
+        self.assertEqual(a.tolist(), b.tolist())
+        self.assertTrue(b.is_unique)
+
     def test_volatility_is_the_papers_formula(self):
         r, w = self.d.close.pct_change().dropna().to_numpy()[::-1], (60 / 61) ** np.arange(899)
         w /= w.sum()

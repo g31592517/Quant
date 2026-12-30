@@ -50,7 +50,7 @@ def main(what):
     periods = {"holdout": {"2026": ("2026-01", "2026-12")}, "seen": {"all to 2025": ("1900-01", "2025-12"), "to 2009, the paper's own years": ("1900-01", "2009-12"), "2010 to 2025, after the paper": ("2010-01", "2025-12")}}[what]
     out = []
     for c in CONFIGS:
-        ts, al = ({s: paper_returns(data[s][0], c).set_index("month")[k].rename(lambda m: m.to_period("M")) for s in good} for k in ("tsmom", "always_long"))
+        ts, al = ({s: paper_returns(data[s][0], c).set_index("month")[k] for s in good} for k in ("tsmom", "always_long"))
         ts, al = pd.DataFrame(ts), pd.DataFrame(al)
         for name, (a, b) in periods.items():
             x, y = ts.loc[a:b], al.loc[a:b]
