@@ -1,4 +1,4 @@
-"""Turn the CSV files of mql5/HQTE_Export.mq5 into data/raw/*.parquet and manifest.json. Usage: import_export.py <folder> [--main-only]"""
+"""Turn the CSV files of mql5/HQTE_Export.mq5 into data/raw/*.parquet and manifest.json. Usage: import_export.py <folder> [--main-only] [--daily]"""
 import hashlib
 import json
 import sys
@@ -9,7 +9,7 @@ import pandas as pd
 
 from hqte.costs.model import INSTRUMENTS
 
-src, out = Path(sys.argv[1]), Path("data/raw")
+src, out, tf = Path(sys.argv[1]), Path("data/raw"), "D1" if "--daily" in sys.argv else "H1"
 out.mkdir(parents=True, exist_ok=True)
 lines = (src / "manifest.txt").read_text(encoding="ascii").splitlines()
 done = bool(lines) and lines[-1].startswith("DONE")
@@ -25,15 +25,15 @@ for line in body:
     if "error" in spec:
         symbols[name] = spec
         continue
-    bars = pd.read_csv(src / f"{name}_H1.csv")
+    bars = pd.read_csv(src / f"{name}_{tf}.csv")
     if len(bars) != spec["bars"]:
         sys.exit(f"{name}: {len(bars)} rows, {spec['bars']:.0f} announced")
-    bars.to_parquet(out / f"{name}_H1.parquet", index=False)
+    bars.to_parquet(out / f"{name}_{tf}.parquet", index=False)
     symbols[name] = {"bars": len(bars), "complete_download": bool(spec["complete"]), "first_server_time": str(pd.Timestamp(bars.time.iloc[0], unit="s")),
-                     "last_server_time": str(pd.Timestamp(bars.time.iloc[-1], unit="s")), "sha256": hashlib.sha256((src / f"{name}_H1.csv").read_bytes()).hexdigest(), "spec": spec}
+                     "last_server_time": str(pd.Timestamp(bars.time.iloc[-1], unit="s")), "sha256": hashlib.sha256((src / f"{name}_{tf}.csv").read_bytes()).hexdigest(), "spec": spec}
     m = INSTRUMENTS.get(name)
     if m:
         same = {"point": m.point, "contract": m.contract, "vol_min": m.vol_min, "vol_step": m.vol_step, "swap_long": m.swap_long, "swap_short": m.swap_short}
         diff = {k: (v, spec[k]) for k, v in same.items() if abs(spec[k] - v) > 1e-9}
         print(name, len(bars), "bars; cost model", f"DIFFERS (model, broker): {diff}" if diff else "agrees with the broker")
-(out / "manifest.json").write_text(json.dumps({"imported_at": datetime.now(timezone.utc).isoformat(), "terminal": lines[-1] if done else "stopped after the main markets", "symbols": symbols}, indent=1), encoding="utf-8")
+(out / ("manifest_d1.json" if tf == "D1" else "manifest.json")).write_text(json.dumps({"imported_at": datetime.now(timezone.utc).isoformat(), "terminal": lines[-1] if done else "stopped after the main markets", "symbols": symbols}, indent=1), encoding="utf-8")

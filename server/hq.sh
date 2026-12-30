@@ -28,9 +28,10 @@ case "$1" in
  compile) # the two programs of this project from /share
     now "${EX[@]}" 'mkdir -p "$T/MQL5/Scripts/HQTE" "$T/MQL5/Experts/HQTE"; cp /share/HQTE_Export.mq5 "$T/MQL5/Scripts/HQTE/"; cp /share/HQTE_A2_Parity.mq5 "$T/MQL5/Experts/HQTE/"; cd "$T"
       for f in Scripts/HQTE/HQTE_Export Experts/HQTE/HQTE_A2_Parity; do rm -f "MQL5/$f.ex5"; w=$(echo "MQL5/$f.mq5" | tr / "\\"); timeout 60 wine MetaEditor64.exe /portable "/compile:$w" "/log:hqte_compile.log"; tr -d "\000" < hqte_compile.log | tail -1; ls -la "MQL5/$f.ex5"; done' ;;
- export) # hourly bars through the read-only script; the terminal closes afterwards
+ export) # bars through the read-only script; the terminal closes afterwards. export = hourly from 2018, export daily = the four pairs, daily, all years (the first download takes long)
     umask 077; who > /home/hqte/mt5/hqte_who.txt; chown hqte: /home/hqte/mt5/hqte_who.txt; [ -s /home/hqte/mt5/hqte_who.txt ] || { echo 'no successful demo login yet'; exit 1; }
-    now "${EX[@]}" 'cd "$T"; rm -rf MQL5/Files/HQTE; printf "$(cat /wine/hqte_who.txt)[Charts]\r\nMaxBars=2000000\r\n[StartUp]\r\nScript=HQTE\\\\HQTE_Export\r\nSymbol=EURUSD\r\nPeriod=H1\r\nShutdownTerminal=1\r\n" > /wine/hqte_export.ini
+    PAR=''; [ "$2" = daily ] && PAR='ScriptParameters=hqte_daily.set\r\n'
+    now "${EX[@]}" 'cd "$T"; rm -rf MQL5/Files/HQTE; mkdir -p MQL5/Presets; printf "InSymbols=EURUSD.Z,GBPUSD.Z,USDJPY.Z,USDCAD.Z\r\nInFrom=0\r\nInSeconds=600\r\nInPeriod=16408\r\n" > MQL5/Presets/hqte_daily.set; printf "$(cat /wine/hqte_who.txt)[Charts]\r\nMaxBars=2000000\r\n[StartUp]\r\nScript=HQTE\\\\HQTE_Export\r\n'"$PAR"'Symbol=EURUSD\r\nPeriod=H1\r\nShutdownTerminal=1\r\n" > /wine/hqte_export.ini
       timeout ${LIMIT:-900} wine terminal64.exe /portable "/config:Z:\\wine\\hqte_export.ini"; tail -1 MQL5/Files/HQTE/manifest.txt; rm -rf /share/HQTE; cp -r MQL5/Files/HQTE /share/' ;;
  tester) # one Strategy Tester pass: tester <symbol> <from yyyy.mm.dd> <to>
     umask 077; printf "$(who)" > /home/hqte/mt5/hqte_tester.ini

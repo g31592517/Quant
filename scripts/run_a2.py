@@ -39,19 +39,19 @@ def segments(tr, d):
                 for g, y in x.groupby(s)} for k, s in keys.items()}
 
 
-def main(block, symbols):
+def main(block, symbols, tag="a2", configs=CONFIGS, decide=decide, instruments=INSTRUMENTS):
     start, end = BLOCKS[block]
     code = commit()
     Path("results").mkdir(exist_ok=True)
-    for s in symbols or list(INSTRUMENTS):
+    for s in symbols or list(instruments):
         h1, d = load(s)
-        ids = [dict(id=f"A2|{c.hash}|{s}|{block}", strategy=f"A2.{c.rule}", config=c.name, symbol=s, block=block, code=code,
-                    data=manifest()["symbols"][s]["sha256"][:12]) for c in CONFIGS]
+        ids = [dict(id=f"{tag.upper()}|{c.hash}|{s}|{block}", strategy=f"{tag.upper()}.{c.rule}", config=c.name, symbol=s, block=block, code=code,
+                    data=manifest()["symbols"][s]["sha256"][:12]) for c in configs]
         log([{**i, "status": "started"} for i in ids])
         res = []
-        for c, i in zip(CONFIGS, ids):
+        for c, i in zip(configs, ids):
             dec = decide(d, c)
-            runs = {k: run(h1, dec, INSTRUMENTS[s], v, strategy_id=c.strategy_id, config_hash=c.hash, start=start, end=end) for k, v in SETS.items()}
+            runs = {k: run(h1, dec, instruments[s], v, strategy_id=c.strategy_id, config_hash=c.hash, start=start, end=end) for k, v in SETS.items()}
             b, f = runs["base"], runs["free"]
             ret = lambda r: r.daily.pct_change().fillna(r.daily.iloc[0] / 1e5 - 1)
             row = {**i, "from": str(b.daily.index[0].date()), "to": str(b.daily.index[-1].date()), "refused": b.refused,
@@ -60,8 +60,8 @@ def main(block, symbols):
                    "costs": {k: {"net": r.trades.net.sum() if len(r.trades) else 0.0, "r": r.trades.r.mean() if len(r.trades) else None, "trades": len(r.trades)} for k, r in runs.items()},
                    "daily": {str(k.date()): round(v, 8) for k, v in ret(b).items()}}
             res.append(row)
-            b.trades.to_csv(f"results/a2_{block}_{s}_{c.hash}.csv", index=False, float_format="%.6g")
-        Path(f"results/a2_{block}_{s}.json").write_text(json.dumps(res, default=float), encoding="utf-8")
+            b.trades.to_csv(f"results/{tag}_{block}_{s}_{c.hash}.csv", index=False, float_format="%.6g")
+        Path(f"results/{tag}_{block}_{s}.json").write_text(json.dumps(res, default=float), encoding="utf-8")
         log([{**i, "status": "done", "trades": r["trades"]["trades"], "net": r["trades"].get("net"), "expectancy_r": r["trades"].get("expectancy_r"), "t": r["test_net"]["t"]}
              for i, r in zip(ids, res)])
         print(s, "done", res[0]["from"], res[0]["to"], [r["trades"]["trades"] for r in res], flush=True)
