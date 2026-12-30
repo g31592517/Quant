@@ -254,7 +254,7 @@ works_when = "Currencies: not found. Indices: the day after a sudden rise of vol
 struggles_when = "Unknown outside stocks."
 limitations = "An equity result; its transfer to FX, gold or indices is an open question."
 complements = "A1, A2"
-notes = "The volatility-jump rule stays unchanged and waits for prices from 1 January 2027. First examined as hypotheses H2 and H4 of the market-behaviour track."
+notes = "The volatility-jump rule stays unchanged; a daily record without orders runs, counted from 1 January 2027, see docs/FORWARD_PROTOCOL.md. First examined as hypotheses H2 and H4 of the market-behaviour track."
 
 [[strategy]]
 id = "C11"

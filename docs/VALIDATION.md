@@ -6,7 +6,7 @@
 | up to 31 December 2023 | development: errors, sanity checks, choosing between variants |
 | 2024 and 2025 | walk-forward, parameters fixed from earlier data only |
 | 2026 | **final holdout for the quant strategies**, opened once per strategy, logged in the register |
-| from 1 January 2027 | forward data; the only untouched data for ICT and hybrids |
+| from 1 January 2027 | forward data ([record of the volatility-jump rule](FORWARD_PROTOCOL.md)); the only untouched data for ICT and hybrids |
 
 - 2026 is **not** untouched for ICT: the three EAs were tested and corrected on it. Any ICT or hybrid result on 2026 is in-sample.
 - Knowing the ICT results of 2026 also tells us something about these markets, so the holdout is clean only for the choice of quant rules. This is disclosed in every report.

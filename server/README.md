@@ -13,4 +13,17 @@ Decision of 30 December 2026 by the user: MT5 for this project does not run on t
 
 `hq.sh` controls the container. `connect_demo.ps1` is run by the user: it asks for the demo login and passes it through SSH; the password is not shown, logged or kept in a file after the terminal has started.
 
+## Daily record
+`record/` holds the forward record of the volatility-jump rule ([protocol](../docs/FORWARD_PROTOCOL.md)). It runs as the user `hqte`, needs no root rights, places no orders and needs only the Python of the system.
+
+| File | Place on the server |
+|---|---|
+| `recorder.py`, `run.sh`, `settings.json` (cost settings of the test, frozen) | `/home/hqte/record` |
+| `hqte-record.service`, `hqte-record.timer` | `/home/hqte/.config/systemd/user` |
+
+- Every weekday at 16:10 New York; a run missed while the server was off follows at its next start. One run takes about three minutes, MT5 is closed afterwards.
+- Look at it and check it from the PC: `record/fetch.ps1 <ssh host>`.
+- Stop it: `systemctl --user -M hqte@ disable --now hqte-record.timer`. The record stays.
+- `hq.sh export` and `tester` wait for each other, so that research and record never use the terminal at the same time.
+
 Removal: `hq.sh down`, `loginctl disable-linger hqte`, `userdel -r hqte`, delete its settings in `/etc/systemd/system.control`, `apt-get purge` of the 13 packages.

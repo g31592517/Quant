@@ -38,4 +38,4 @@ Every weekday at 16:10 New York the server fetches the hourly bars, adds what is
 - At both looks the results are recalculated from the stored bars with the original test code. If the two differ, the original code decides and the difference is explained.
 
 ## Changes after this commit
-None.
+- 30 December 2026, before any counted price: a trial replay of autumn 2026 showed that the second evening added all older days as practice rows. Corrected; the record starts with the last days before its first run. The rule, the costs and the decision are as first written. Replayed trades of 12 October to 13 November 2026: 20, all identical to the original code.

@@ -77,6 +77,8 @@ class Record(unittest.TestCase):
             days = pd.DataFrame(R.read(rec / "days.csv"))
             res = pd.DataFrame(R.read(rec / "results.csv"))
             self.assertFalse(days.duplicated(["symbol", "day"]).any() or res.duplicated(["symbol", "signal_day"]).any())
+            self.assertEqual(sorted(days[days.day < "2026-12-28"].groupby("symbol").size()), [5, 5])    # no older day is added later
+            self.assertEqual(set(days.groupby("symbol").size()), {5 + len(evenings)})
             for s in self.raw:
                 a, b = res[(res.symbol == s) & (res.counted == "yes")], self.expected(s)
                 self.assertGreater(len(b), 2)

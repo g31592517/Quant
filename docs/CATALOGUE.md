@@ -277,7 +277,7 @@ Published results belong to the authors' data and period. They are not expectati
 | Struggles when | Unknown outside stocks. |
 | Limitations | An equity result; its transfer to FX, gold or indices is an open question. |
 | Possible complements | A1, A2 |
-| Notes | The volatility-jump rule stays unchanged and waits for prices from 1 January 2027. First examined as hypotheses H2 and H4 of the market-behaviour track. |
+| Notes | The volatility-jump rule stays unchanged; a daily record without orders runs, counted from 1 January 2027, see docs/FORWARD_PROTOCOL.md. First examined as hypotheses H2 and H4 of the market-behaviour track. |
 
 ## C11 FX Value
 

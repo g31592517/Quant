@@ -129,7 +129,7 @@ def result(bars, times, d, following, cost):
     a, b, s = bars[i], bars[j], d["side"]
     bar, px = (a, a[1]) if s > 0 else (b, b[4])
     spread = max(bar[5], cost["floor_spread_pts"] * px / cost["ref_price"]) * cost["point"] / px
-    swap = cost["swap_long" if s > 0 else "swap_short"] * nights(a[6] // DAY, b[6] // DAY, cost["triple_weekday"])
+    swap = cost["swap_long" if s > 0 else "swap_short"] * nights(a[6] // DAY, b[6] // DAY, cost["triple_weekday"]) + 0.0
     gross = s * (b[4] / a[1] - 1)
     return {"side": s, "opened_at": iso(a[0]), "open": a[1], "closed_at": iso(b[0] + HOUR), "close": b[4], "gross": gross, "spread": -spread, "swap": swap, "net": gross - spread + swap}
 
@@ -224,11 +224,10 @@ def run(export, folder, now=None):
             pending.append(s)
         known = {r["day"]: r for r in read(folder / "days.csv") if r["symbol"] == s}
         done = {r["signal_day"] for r in read(folder / "results.csv") if r["symbol"] == s}
-        first = not known
         rows, closed = [], []
         for i, d in enumerate(D):
             name = date(d["day"])
-            if d["limit"] is None or first and i < len(D) - 6:    # the record begins with the last days before its first run
+            if d["limit"] is None or (name < min(known) if known else i < len(D) - 6):    # the record begins with the last days before its first run
                 continue
             old = known.get(name)
             if old is None and known and name < max(known):
