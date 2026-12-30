@@ -28,6 +28,24 @@ class TestAllocation(unittest.TestCase):
                 np.testing.assert_allclose(s["net"].to_numpy()[:cut], whole["net"].to_numpy()[:cut], atol=1e-14)
                 np.testing.assert_allclose(s["factors"].to_numpy()[:cut + 1], whole["factors"].to_numpy()[:cut + 1], atol=1e-12)     # the factor of the first spoiled day is already fixed
 
+    def test_regime_choice_uses_the_past(self):
+        from scripts.m5_portfolios import keep_table
+        r, rng = data()
+        r.columns = ["A1", "B6", "C10", "C10f"]
+        names = ("six markets", "pair markets", "currencies", "five indices")
+        make = lambda seed: pd.concat({n: pd.DataFrame({"trend": np.random.default_rng(seed + i).choice(["trending", "ranging"], len(r))}, r.index) for i, n in enumerate(names)}, names=["universe", "day"])
+        states, other = make(1), make(50)
+        for method in ("RG1", "RG2"):
+            whole = keep_table(r, method, states)
+            self.assertTrue(whole.any().any() and not whole.all().all())
+            for cut in (400, 633):
+                late = states.index.get_level_values(1) >= r.index[cut]
+                s2, r2 = states.copy(), r.copy()
+                s2.loc[late, "trend"] = other.trend[late]
+                r2.iloc[cut:] = 0.05
+                n = whole.index <= r.index[cut]
+                pd.testing.assert_frame_equal(keep_table(r2, method, s2)[n], whole[n])
+
     def test_equal_risk_contributions(self):
         cov = np.array([[0.04, 0.01, 0.0], [0.01, 0.09, 0.02], [0.0, 0.02, 0.16]])
         w = al.erc_weights(cov)

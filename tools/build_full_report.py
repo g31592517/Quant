@@ -20,7 +20,8 @@ PARTS = [
         (R + "A2_REPORT.md", "A2 trend following"), (R + "A1_REPORT.md", "A1 time-series momentum"), (R + "H1-H7_REPORT.md", "Hypotheses H1 to H7"),
         (R + "PAIRS_REPORT.md", "B5, B6, B7 pairs trading"), (R + "A3-C10_REPORT.md", "A3 currency ranking, C10 reversal, volatility-jump rule")]),
     ("Part E. Phase 3B: comparison and combinations", [
-        (R + "M5_MEASUREMENTS.md", "Measurements that were missing"), (R + "M5_BENCHMARK.md", "Annual benchmark"), (R + "M5_REGIMES.md", "Results by market regime")]),
+        (R + "PHASE3B_REPORT.md", "Phase 3B: report and answers to the three questions"), (R + "M5_CLASSES.md", "Final classes"), (R + "M5_BENCHMARK.md", "Annual benchmark"),
+        (R + "M5_REGIMES.md", "Results by market regime"), (R + "M5_PORTFOLIOS.md", "Correlations and portfolios"), (R + "M5_MEASUREMENTS.md", "Measurements that were missing")]),
     ("Part C. Rules fixed before the results", [
         ("docs/M2_PROTOCOL.md", "Protocol for A1 and H1 to H7"), ("docs/M3_PROTOCOL.md", "Protocol for pairs trading"),
         ("docs/M4_PROTOCOL.md", "Protocol for A3 and C10"), ("docs/M5_3B_PROTOCOL.md", "Protocol of Phase 3B"),

@@ -6,6 +6,7 @@ run: correlations, portfolios, pairs. Definitions: docs/M5_3B_PROTOCOL.md, secti
 import hashlib
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations
 
 import numpy as np
@@ -114,9 +115,9 @@ def vote_weights(up, down):
 
 # ---------------------------------------------------------------- portfolios
 
-def keep_table(r, method):
+def keep_table(r, method, states=None):
     """RG1 and RG2: members held in each month, from the state at the last close before it."""
-    states = pd.read_csv("results/m5_regime_states.csv", index_col=[0, 1], parse_dates=[1])
+    states = pd.read_csv("results/m5_regime_states.csv", index_col=[0, 1], parse_dates=[1]) if states is None else states
     trend, out = {s: states.loc[universe(REPRESENTATIVE[s][0])].trend.reindex(r.index) for s in r}, {}
     for k in al.month_starts(r.index):
         if k == 0:
@@ -171,7 +172,7 @@ def extra_costs():
 
 def relation(a, b, on_a, on_b):
     """Everything of protocol section 6 for two daily series."""
-    x = pd.concat([a, b], axis=1, keys="ab").dropna()
+    x = pd.concat([a, b], axis=1, keys=["a", "b"]).dropna()
     old = x[:"2025"]
     c = lambda z: float(z.a.corr(z.b)) if len(z) > 30 and (z.std() > 0).all() else np.nan
     together = old[(on_a & on_b).reindex(old.index).fillna(False)]
@@ -190,13 +191,17 @@ def halves(r):
     return [curve_metrics(r[a:b])["sharpe"] for a, b in (("2020", "2022"), ("2023", "2025"))]
 
 
-def line(r, base=None):
+def gains(jobs):
+    """Bootstrap comparisons in three processes: {name: (a, b)} -> {name: result}."""
+    with ProcessPoolExecutor(3) as pool:
+        return dict(zip(jobs, pool.map(sharpe_gain, *zip(*jobs.values()))))
+
+
+def line(r):
     old = r[FROM:"2025"]
     m, lo, hi = yearly_interval(old)
     out = {**curve_metrics(old), "mean_year": m, "low": lo, "high": hi, "p": one_sided(old), "halves": halves(r), "years": {int(y): float(np.prod(1 + g) - 1) for y, g in r[FROM:].groupby(r[FROM:].index.year)},
            "2026_return": curve_metrics(r["2026":])["return"], "2026_sharpe": curve_metrics(r["2026":])["sharpe"]}
-    if base is not None:
-        out["gain_to_baseline"] = sharpe_gain(old, base[FROM:"2025"])
     return out
 
 
@@ -237,32 +242,40 @@ def run():
         first = int(np.flatnonzero(x["factors"].iloc[:, 0].to_numpy() > 0)[0])
         single[s] = x["net"].iloc[first:][FROM:]
     alone = {s: line(x) for s, x in single.items()}
-    res = {}
+    res, jobs = {}, {}
     for n in LIST:
         base = daily["S7 ER"] if n.startswith("S7") else daily["S8 ER"]
-        res[n] = {"hash": config(n)[1], **line(daily[n], base if n not in ("S7 ER", "S8 ER") else None), **info[n]}
+        res[n] = {"hash": config(n)[1], **line(daily[n]), **info[n]}
+        if n[3:] != "ER":
+            jobs[n, "gain_to_baseline"] = daily[n][:"2025"], base[:"2025"]
         group = SETS.get(n[:2])
         if group:
             best = max(group, key=lambda s: alone[s]["sharpe"])
-            res[n]["best_member"], res[n]["gain_to_best"] = best, sharpe_gain(daily[n][:"2025"], single[best][:"2025"])
-            res[n]["beats_both_halves"] = all(a > max(b, c) for a, b, c in zip(res[n]["halves"], res[f"{n[:2]} ER"]["halves"], alone[best]["halves"])) if n[3:] != "ER" else all(a > b for a, b in zip(res[n]["halves"], alone[best]["halves"]))
+            res[n]["best_member"], jobs[n, "gain_to_best"] = best, (daily[n][:"2025"], single[best][:"2025"])
+    for (n, k), g in gains(jobs).items():
+        res[n][k] = g
+    for n in LIST[:12]:
+        rivals = [alone[res[n]["best_member"]]["halves"]] + ([] if n.endswith(" ER") else [res[f"{n[:2]} ER"]["halves"]])
+        res[n]["beats_both_halves"] = all(a > max(b) for a, b in zip(res[n]["halves"], zip(*rivals)))
     for k, ok in zip(LIST, benjamini_hochberg([res[n]["p"] for n in LIST])):
         res[k]["passes"] = bool(ok and res[k]["p"] < (0.01 if k.endswith((" IV", " CA")) else 0.025))       # stricter after calibration, protocol, change 1
 
     r = members(net, SETS["S8"])
     cube, _ = al.exposure_cube(expo, {s: REPRESENTATIVE[s] for s in SETS["S8"]}, r.index)
     on = {s: pd.Series((np.abs(cube[:, i]).sum(1) > 0) | (r[s] != 0).to_numpy(), r.index) for i, s in enumerate(SETS["S8"])}
-    two = {}
+    two, jobs = {}, {}
     for n in TWO:
         a, b = n.split("+")
         q = relation(r[a], r[b], on[a], on[b])
         start = max(single[a].index[0], single[b].index[0])
         z = line(daily[n][start:])
         better = max((a, b), key=lambda s: curve_metrics(single[s][start:"2025"])["sharpe"])
-        g = sharpe_gain(daily[n][start:"2025"], single[better][start:"2025"])
+        jobs[n] = daily[n][start:"2025"], single[better][start:"2025"]
         ha, hb = halves(single[a][start:]), halves(single[b][start:])
         cand = {"correlation": q["pearson"] <= 0.20, "correlation when both hold": q["held_together"] >= 250 and q["pearson_together"] <= 0.20, "months": q["months_both_lose"] <= q["months_by_chance"] + 0.05, "better in both halves": all(x > max(y, w) for x, y, w in zip(z["halves"], ha, hb))}
-        two[n] = {"hash": config(n)[1], **z, **info[n], "relation": q, "better_part": better, "gain": g, "checks": cand, "candidate": all(cand.values())}
+        two[n] = {"hash": config(n)[1], **z, **info[n], "relation": q, "better_part": better, "checks": cand, "candidate": all(cand.values())}
+    for n, g in gains(jobs).items():
+        two[n]["gain"] = g
     for n, a, b in zip(TWO, benjamini_hochberg([two[n]["gain"]["p"] for n in TWO]), benjamini_hochberg([two[n]["p"] for n in TWO])):
         two[n]["supported"], two[n]["passes"] = bool(two[n]["candidate"] and a), bool(b and two[n]["p"] < 0.025)
     top = max(LIST, key=lambda n: res[n]["sharpe"])
