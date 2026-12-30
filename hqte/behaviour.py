@@ -222,7 +222,8 @@ def h4_reversion(m, lo, hi, rng, draws):
     t, b = _df_t(np.cumsum(v)[:, None])
     sims, n = [], min(draws, 2000)
     for _ in range(0, n, 500):
-        sims.append(_df_t(np.cumsum(v[:, None] * (rng.integers(0, 2, (len(v), 500)) * 2 - 1), axis=0))[0])
+        f = v[:, None] * (rng.integers(0, 2, (len(v), 500)) * 2 - 1)
+        sims.append(_df_t(np.cumsum(f - f.mean(0), axis=0))[0])  # the real path is demeaned as well
     sims = np.concatenate(sims)
     out.append(Row("H4", "Ornstein-Uhlenbeck, daily price", m.symbol, len(v), float(b[0]), (1 + (sims <= t[0]).sum()) / (len(sims) + 1), extra={"half_life_days": float(np.log(2) / -b[0]) if b[0] < 0 else None}))
     return out

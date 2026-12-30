@@ -50,4 +50,4 @@ Source read in full: Moskowitz, Ooi and Pedersen (2012). Paper: 58 futures, sign
 Not covered: H8 (ticks).
 
 ## Changes after this commit
-None.
+1. Before any market data: on 24 artificial sets (5,184 tests) 4.8 % of the results were below p = 0.05, 5 % expected. One kind stood out, the half-life test with 10.4 %: the comparison paths were not demeaned like the real one. Corrected; 4.0 % in 252 new tests. H3 gives 6.3 % (standard error 1.5). Figures: `experiments/calibration_h1_h7.json`.
