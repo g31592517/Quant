@@ -56,7 +56,7 @@ def flip_p(z: np.ndarray, block: np.ndarray, rng, n_draws: int) -> float:
     return (1 + hit) / (n_draws + 1)
 
 
-def prepare(symbol: str, h1: pd.DataFrame, cost_bp=0.0, swap_bp=0.0) -> Market:
+def prepare(symbol: str, h1: pd.DataFrame, cost_bp=0.0, swap_bp=0.0, min_hours=15) -> Market:
     h = h1.reset_index(drop=True)
     ny = pd.to_datetime(h.opened_at, unit="s", utc=True).dt.tz_convert(NY)
     hour = ny.dt.hour.to_numpy()
@@ -71,7 +71,7 @@ def prepare(symbol: str, h1: pd.DataFrame, cost_bp=0.0, swap_bp=0.0) -> Market:
     ok = ~np.isin(hour, MASK)
     g = pd.DataFrame({"day": day, "high": h.high, "low": h.low, "logc": lc, "at": H["at"], "r2": H.r**2})[ok].groupby("day")
     D = g.agg(high=("high", "max"), low=("low", "min"), logc=("logc", "last"), at=("at", "max"), rv=("r2", "sum"), hours=("logc", "size")).reset_index()
-    D = D[D.hours >= 15].reset_index(drop=True)  # 21 is a full day
+    D = D[D.hours >= min_hours].reset_index(drop=True)  # 21 is a full day
     D["r"] = D.logc.diff()
     D["sd"] = (D.r**2).ewm(halflife=30, min_periods=60).mean() ** 0.5
     D["range"] = np.log(D.high / D.low)
