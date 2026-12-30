@@ -156,7 +156,8 @@ def load_bars(path):
     if not path.exists():
         return []
     with open(path, encoding="ascii") as f:
-        where = [f.readline().strip().split(",").index(k) for k in BARS]
+        header = f.readline().strip().split(",")
+        where = [header.index(k) for k in BARS]
         rows = (line.split(",") for line in f)
         return [(int(r[where[0]]), *[float(r[k]) for k in where[1:]]) for r in rows]
 
