@@ -62,6 +62,8 @@ More trades per year do not remove this limit. Monthly strategies (A1, A3, C8, C
 
 Order-book depth and aggressor side: not verified for HFM, assumed absent. Such features are labelled *quote-derived*, never order flow.
 
+**Added for the pairs (30 December 2026):** hourly bars of USA500, USA30, UK100, XAGUSD, UKOIL.S, USOIL.S from 21 September 2018, AUDUSD.Z and NZDUSD.Z from January 2018, GER40 from 19 November 2021, FRA40 hourly from 2021 (one bar a day before, not used). USA2000 starts in August 2026. All pass the checks below.
+
 ## 5. Quality checks (an import that fails is rejected, never repaired silently)
 1. Timestamps strictly increasing, no duplicates; bars aligned to their timeframe.
 2. low <= open, close <= high; prices positive; bid <= ask; spread within a per-symbol range.

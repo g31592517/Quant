@@ -10,9 +10,9 @@ Published results belong to the authors' data and period. They are not expectati
 | A2 | Dual Moving Average / Channel Trend Following | ABSTRACT | AVAILABLE - hourly bars from 2018, checked | 0 of 24 tests pass; mean -0.15R after costs up to 2025, -0.17R in 2026; about zero before costs. See docs/results/A2_REPORT.md |
 | A3 | Cross-Sectional Momentum | FULL | AVAILABLE TO TEST - the broker lists 51 .Z pairs with 20 currencies; history to be exported | none yet |
 | A4 | Commodity Momentum and Term Structure | INDEX | BLOCKED - no futures curve data | none yet |
-| B5 | Cointegration Pairs Trading | FULL | PARTIAL - EURUSD.Z/GBPUSD.Z from 2024; USA500 and USA30 only 2026 on disk | none yet |
-| B6 | Distance vs Cointegration vs Copula Pairs | FULL | PARTIAL - comparison possible on few pairs only | none yet |
-| B7 | Kalman Filter Dynamic Pairs | INDEX | PARTIAL - as B5 | none yet |
+| B5 | Cointegration Pairs Trading | FULL | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) | -0.29 % a year after costs up to 2025, -0.37 % in 2026; 17 and 7 trades. See docs/results/PAIRS_REPORT.md |
+| B6 | Distance vs Cointegration vs Copula Pairs | FULL | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) | Distance / cointegration / copula after costs: -1.12 / -0.39 / -4.64 % a year up to 2025; +3.08 (p = 0.085) / -2.45 / -4.87 % in 2026. See docs/results/PAIRS_REPORT.md |
+| B7 | Kalman Filter Dynamic Pairs | INDEX | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) | -0.13 % a year after costs up to 2025, -0.56 % in 2026; not better than B5 (p = 0.28 and 0.65). See docs/results/PAIRS_REPORT.md |
 | C8 | FX Carry | ABSTRACT | BLOCKED FOR TRADING - see notes; rates need an external source | none yet |
 | C9 | Commodity Calendar-Spread Mean Reversion | ABSTRACT | BLOCKED - no expiry-level data | none yet |
 | C10 | Short-Term Residual Reversal | FULL | PARTIAL | none yet |
@@ -135,15 +135,15 @@ Published results belong to the authors' data and period. They are not expectati
 | Mathematics | Engle-Granger / Johansen test, hedge ratio by regression, standardised residual. |
 | Trading logic | As published, with re-estimation on past data only and invalidation when the relation breaks. |
 | Data needed | Synchronous bars of both legs, both spreads and swaps. |
-| Instruments | Candidates fixed before testing: USA100/USA500, USA100/USA30, EURUSD/GBPUSD |
+| Instruments | 17 pairs fixed before testing: US indices, European indices, currencies against USD, gold/silver, Brent/WTI |
 | Our version is | adaptation |
-| Data status | PARTIAL - EURUSD.Z/GBPUSD.Z from 2024; USA500 and USA30 only 2026 on disk |
-| Implementation status | not started |
-| Backtest status | none |
-| Our metrics | none yet |
+| Data status | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) |
+| Implementation status | done, two-leg backtester; not compared with MT5 |
+| Backtest status | done: 2019-2025 and 2026 once |
+| Our metrics | -0.29 % a year after costs up to 2025, -0.37 % in 2026; 17 and 7 trades. See docs/results/PAIRS_REPORT.md |
 | Strengths | Little market direction; candidate complement to trend. |
-| Weaknesses | Two spreads and two swaps per trade. |
-| Works when | Not verified for CFDs. |
+| Weaknesses | Two spreads and two swaps per trade; the pairs rarely pass the cointegration tests. |
+| Works when | Not found here. |
 | Struggles when | Relationship breaks. |
 | Limitations | The paper selects from many stock pairs; with three candidates there is no selection effect to reproduce. |
 | Possible complements | A1, A2 |
@@ -163,12 +163,12 @@ Published results belong to the authors' data and period. They are not expectati
 | Data needed | As B5; meaningful selection needs a large universe. |
 | Instruments | As B5; stocks would be needed for a reproduction |
 | Our version is | adaptation |
-| Data status | PARTIAL - comparison possible on few pairs only |
-| Implementation status | after B5 |
-| Backtest status | none |
-| Our metrics | none yet |
-| Strengths | Direct method comparison. |
-| Weaknesses | The copula method kept almost nothing after costs in the original. |
+| Data status | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) |
+| Implementation status | done |
+| Backtest status | done: 2019-2025 and 2026 once |
+| Our metrics | Distance / cointegration / copula after costs: -1.12 / -0.39 / -4.64 % a year up to 2025; +3.08 (p = 0.085) / -2.45 / -4.87 % in 2026. See docs/results/PAIRS_REPORT.md |
+| Strengths | Direct method comparison. Distance is the only pairs method with a gain before costs in both periods worth noting. |
+| Weaknesses | The copula method kept almost nothing after costs in the original and loses most here. |
 | Works when | Published: volatile periods. |
 | Struggles when | Published: fewer opportunities after 2009. |
 | Limitations | Comparative study, not a second cointegration strategy. |
@@ -189,17 +189,17 @@ Published results belong to the authors' data and period. They are not expectati
 | Data needed | As B5 |
 | Instruments | As B5 |
 | Our version is | adaptation |
-| Data status | PARTIAL - as B5 |
-| Implementation status | after B5 |
-| Backtest status | none |
-| Our metrics | none yet |
+| Data status | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) |
+| Implementation status | done; our own rule on the filter of Triantafyllopoulos and Montana (2011) |
+| Backtest status | done: 2019-2025 and 2026 once |
+| Our metrics | -0.13 % a year after costs up to 2025, -0.56 % in 2026; not better than B5 (p = 0.28 and 0.65). See docs/results/PAIRS_REPORT.md |
 | Strengths | Adapts to a changing relation. |
-| Weaknesses | Noise settings are hidden parameters and easy to overfit. |
-| Works when | Unknown. |
+| Weaknesses | The fitted speed runs to the fastest value allowed, so the relation follows the price. |
+| Works when | Not found here. |
 | Struggles when | Unknown. |
 | Limitations | An estimator, not a strategy. Must beat the static B5 baseline on the same trades and costs. |
 | Possible complements | A1, A2 |
-| Notes | The reference filters the spread itself. A verified reference for a dynamic hedge ratio is still open. |
+| Notes | Elliott et al. (2005) filters the spread itself and was not accessible in full. Triantafyllopoulos and Montana (2011, arXiv 0808.1710), read in full, gives the filter but no trading rule. |
 
 ## C8 FX Carry
 

@@ -305,3 +305,21 @@
 {"at": "2026-12-30T08:52:51+00:00", "id": "B5-long|EURUSD/GBPUSD|all to 2025", "p": 0.2478510007856689, "sharpe": 0.11883626883252227, "status": "done"}
 {"at": "2026-12-30T08:52:51+00:00", "id": "B5-long|EURUSD/GBPUSD|to 2009", "p": 0.24903396465770167, "sharpe": 0.17154004123520153, "status": "done"}
 {"at": "2026-12-30T08:52:51+00:00", "id": "B5-long|EURUSD/GBPUSD|2010 to 2025", "p": 0.38201276912141047, "sharpe": 0.07233555120093359, "status": "done"}
+{"at": "2026-12-30T08:53:33+00:00", "block": "holdout", "code": "dcb736a", "id": "B5 cointegration|ea27d506|holdout", "status": "started", "strategy": "B5 cointegration"}
+{"at": "2026-12-30T08:53:39+00:00", "block": "holdout", "code": "dcb736a", "id": "B5 cointegration|ea27d506|holdout", "mean_daily": -1.4774002556551177e-05, "status": "done", "strategy": "B5 cointegration", "trades": 7}
+{"at": "2026-12-30T08:53:39+00:00", "block": "holdout", "code": "dcb736a", "id": "B5 without screening|b971f816|holdout", "status": "started", "strategy": "B5 without screening"}
+{"at": "2026-12-30T08:53:40+00:00", "block": "holdout", "code": "dcb736a", "id": "B5 without screening|b971f816|holdout", "mean_daily": -0.00010065773010047339, "status": "done", "strategy": "B5 without screening", "trades": 42}
+{"at": "2026-12-30T08:53:40+00:00", "block": "holdout", "code": "dcb736a", "id": "B7 Kalman, fitted speed|8a047f4d|holdout", "status": "started", "strategy": "B7 Kalman, fitted speed"}
+{"at": "2026-12-30T08:53:41+00:00", "block": "holdout", "code": "dcb736a", "id": "B7 Kalman, fitted speed|8a047f4d|holdout", "mean_daily": -2.2067671475158117e-05, "status": "done", "strategy": "B7 Kalman, fitted speed", "trades": 5}
+{"at": "2026-12-30T08:53:41+00:00", "block": "holdout", "code": "dcb736a", "id": "B7 Kalman, one-year memory|39c546ba|holdout", "status": "started", "strategy": "B7 Kalman, one-year memory"}
+{"at": "2026-12-30T08:53:42+00:00", "block": "holdout", "code": "dcb736a", "id": "B7 Kalman, one-year memory|39c546ba|holdout", "mean_daily": -2.0119937632565426e-05, "status": "done", "strategy": "B7 Kalman, one-year memory", "trades": 6}
+{"at": "2026-12-30T08:53:42+00:00", "block": "holdout", "code": "dcb736a", "id": "B7 fitted speed, without screening|b52c3ae7|holdout", "status": "started", "strategy": "B7 fitted speed, without screening"}
+{"at": "2026-12-30T08:53:45+00:00", "block": "holdout", "code": "dcb736a", "id": "B7 fitted speed, without screening|b52c3ae7|holdout", "mean_daily": -0.00013531019676146387, "status": "done", "strategy": "B7 fitted speed, without screening", "trades": 83}
+{"at": "2026-12-30T08:53:45+00:00", "block": "holdout", "code": "dcb736a", "id": "B7 one-year memory, without screening|be2d7692|holdout", "status": "started", "strategy": "B7 one-year memory, without screening"}
+{"at": "2026-12-30T08:53:46+00:00", "block": "holdout", "code": "dcb736a", "id": "B7 one-year memory, without screening|be2d7692|holdout", "mean_daily": -8.481003059780234e-05, "status": "done", "strategy": "B7 one-year memory, without screening", "trades": 37}
+{"at": "2026-12-30T08:53:46+00:00", "block": "holdout", "code": "dcb736a", "id": "B6 distance|9a6b3035|holdout", "status": "started", "strategy": "B6 distance"}
+{"at": "2026-12-30T08:53:49+00:00", "block": "holdout", "code": "dcb736a", "id": "B6 distance|9a6b3035|holdout", "mean_daily": 0.00012228614468723462, "status": "done", "strategy": "B6 distance", "trades": 63}
+{"at": "2026-12-30T08:53:49+00:00", "block": "holdout", "code": "dcb736a", "id": "B6 cointegration|2ab3006b|holdout", "status": "started", "strategy": "B6 cointegration"}
+{"at": "2026-12-30T08:53:51+00:00", "block": "holdout", "code": "dcb736a", "id": "B6 cointegration|2ab3006b|holdout", "mean_daily": -9.713837203927422e-05, "status": "done", "strategy": "B6 cointegration", "trades": 27}
+{"at": "2026-12-30T08:53:58+00:00", "block": "holdout", "code": "dcb736a", "id": "B6 copula|f363482c|holdout", "status": "started", "strategy": "B6 copula"}
+{"at": "2026-12-30T08:54:28+00:00", "block": "holdout", "code": "dcb736a", "id": "B6 copula|f363482c|holdout", "mean_daily": -0.0001933387850951386, "status": "done", "strategy": "B6 copula", "trades": 122}
