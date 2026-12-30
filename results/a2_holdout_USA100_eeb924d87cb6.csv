@@ -1,0 +1,2 @@
+signal_id,direction,lots,decided_at,opened_at,closed_at,fill,stop,exit,exit_reason,risk_usd,gross,spread_cost,slippage,swap,commission,net,r,mfe_r,mae_r,days
+A2.sma|eeb924d87cb6|USA100|1797026400,-1,0.28,1797026400,1797202800,1798596000,26485.2,28268.8,27833.7,end,499.408,-376.978,-0.584789,-0,0,-0,-377.563,-0.756021,0.517785,-0.928239,16.125

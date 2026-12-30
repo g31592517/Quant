@@ -7,8 +7,8 @@ Published results belong to the authors' data and period. They are not expectati
 | Id | Strategy | Source read | Data status |
 |---|---|---|---|
 | A1 | Time-Series Momentum (TSMOM) | FULL | PARTIAL - bars on disk from 2021 at best; monthly decisions give few independent observations |
-| A2 | Dual Moving Average / Channel Trend Following | ABSTRACT | AVAILABLE - only OHLC is needed |
-| A3 | Cross-Sectional Momentum | FULL | MISSING BREADTH - to be checked which .Z pairs the broker offers and how far back |
+| A2 | Dual Moving Average / Channel Trend Following | ABSTRACT | AVAILABLE - hourly bars from 2018, checked |
+| A3 | Cross-Sectional Momentum | FULL | AVAILABLE TO TEST - the broker lists 51 .Z pairs with 20 currencies; history to be exported |
 | A4 | Commodity Momentum and Term Structure | INDEX | BLOCKED - no futures curve data |
 | B5 | Cointegration Pairs Trading | FULL | PARTIAL - EURUSD.Z/GBPUSD.Z from 2024; USA500 and USA30 only 2026 on disk |
 | B6 | Distance vs Cointegration vs Copula Pairs | FULL | PARTIAL - comparison possible on few pairs only |
@@ -59,17 +59,17 @@ Published results belong to the authors' data and period. They are not expectati
 | Data needed | Daily OHLC; bid/ask or bars plus a spread series; swaps. |
 | Instruments | XAUUSD, USA100, EURUSD.Z, GBPUSD.Z, USDJPY.Z, USDCAD.Z |
 | Our version is | adaptation |
-| Data status | AVAILABLE - only OHLC is needed |
-| Implementation status | recommended first vertical slice |
-| Backtest status | none |
-| Our metrics | none yet |
-| Strengths | Fully specified, easy to verify by hand, easy to reproduce in MT5's tester. |
-| Weaknesses | Low win rate by design; long losing series. |
-| Works when | Expected in persistent directional markets; to be tested by regime. |
-| Struggles when | Expected in ranges; to be tested by regime. |
+| Data status | AVAILABLE - hourly bars from 2018, checked |
+| Implementation status | done, verified against the MT5 tester |
+| Backtest status | done: 2018-2025 and 2026 once |
+| Our metrics | 0 of 24 tests pass; mean -0.15R after costs up to 2025, -0.17R in 2026; about zero before costs. See docs/results/A2_REPORT.md |
+| Strengths | Simple and fully reproducible. No strength in performance was found. |
+| Weaknesses | No edge before costs; swap of multi-week positions; long losing series. |
+| Works when | No condition found that holds in both periods. Buying did better than selling up to 2025, the reverse in 2026. |
+| Struggles when | EURUSD, GBPUSD and USDCAD up to 2025; clearly worse when selling. |
 | Limitations | The paper used monthly commodity futures data; daily CFDs are a different experiment. Swap is a real cost for multi-week positions. |
 | Possible complements | B5, C10 |
-| Notes | Chosen first because an error in the framework is easiest to see here, not because profit is expected. |
+| Notes | Level 0. Not developed further in this form; stays as baseline for comparisons. |
 
 ## A3 Cross-Sectional Momentum
 
@@ -83,9 +83,9 @@ Published results belong to the authors' data and period. They are not expectati
 | Mathematics | Cross-sectional rank of past excess returns; long-short portfolio. |
 | Trading logic | Monthly: rank, buy the top group, sell the bottom group, equal risk. |
 | Data needed | A broad currency cross-section with forward or interest-rate data. |
-| Instruments | Needs roughly 15 or more currencies; six are at hand. |
+| Instruments | About 19 currencies against USD (.Z pairs) |
 | Our version is | adaptation |
-| Data status | MISSING BREADTH - to be checked which .Z pairs the broker offers and how far back |
+| Data status | AVAILABLE TO TEST - the broker lists 51 .Z pairs with 20 currencies; history to be exported |
 | Implementation status | not started |
 | Backtest status | none |
 | Our metrics | none yet |

@@ -39,7 +39,7 @@ All 12 references exist as cited. Read in full text: A1, A3, B5, B6, C10. Abstra
 ## 4. Roadmap, ordered by available data
 | Step | Content | Needs |
 |---|---|---|
-| **M1** | Vertical slice: A2 trend following, whole chain | a pause of the MT5 terminal for the export |
+| **M1, done** | Vertical slice: A2 trend following, whole chain: [verdict](results/A2_REPORT.md) | - |
 | M2 | A1 TSMOM on the same chain; hypotheses H1-H7 | M1 accepted |
 | M3 | B5 cointegration, then B7 Kalman against it, then B6 | multi-leg fills; USA500 and USA30 history |
 | M4 | A3 and C10 | check of the broker's currency list |

@@ -1,0 +1,3 @@
+signal_id,direction,lots,decided_at,opened_at,closed_at,fill,stop,exit,exit_reason,risk_usd,gross,spread_cost,slippage,swap,commission,net,r,mfe_r,mae_r,days
+A2.sma|eeb924d87cb6|USDCAD.Z|1769810400,-1,0.47,1769810400,1769983200,1772550000,1.36051,1.37482,1.37482,stop,494.42,-482.075,-7.19868,-0,-89.8723,-0,-579.146,-1.17136,0.698213,-1.04043,29.7083
+A2.sma|eeb924d87cb6|USDCAD.Z|1782507600,1,0.59,1782507600,1782680400,1784030400,1.41961,1.40782,1.40782,stop,489.835,-456.218,-37.7178,-0,0,-0,-493.935,-1.00837,0.428474,-1.20991,15.625

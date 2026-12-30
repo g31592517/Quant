@@ -2,7 +2,7 @@
 
 A research environment that tests 12 published quantitative strategies one by one, then in combination, then together with an existing ICT strategy family. It may conclude that a strategy does not work.
 
-**Status: milestone 1 in progress (A2 trend following). Framework built and tested on artificial data; no market result yet. Nothing in the Python code can send an order; the one MQL5 program refuses to run outside the Strategy Tester.**
+**Status: milestone 1 finished. The framework works and agrees with MT5's tester. First strategy, A2 trend following: no evidence of profit, 0 of 24 tests pass ([verdict](docs/results/A2_REPORT.md)). Nothing in the Python code can send an order; the one MQL5 program refuses to run outside the Strategy Tester.**
 
 Start with [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md).
 

@@ -1,0 +1,2 @@
+signal_id,direction,lots,decided_at,opened_at,closed_at,fill,stop,exit,exit_reason,risk_usd,gross,spread_cost,slippage,swap,commission,net,r,mfe_r,mae_r,days
+A2.sma|eeb924d87cb6|XAUUSD|1782507600,-1,0.02,1782507600,1782684000,1786089600,4084.9,4316.51,4316.51,stop,463.224,-462.398,-0.826364,-0,0,-0,-463.224,-1,0.60945,-1.00173,39.4167
