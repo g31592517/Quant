@@ -421,3 +421,326 @@
 {"2026": -1.1554771554116048, "at": "2026-12-30T10:51:30+00:00", "id": "A3 MOM 12/1|long|holdout", "status": "done"}
 {"2026": -0.8446292946292037, "at": "2026-12-30T10:51:30+00:00", "id": "C10a monthly residual|long|holdout", "status": "done"}
 {"2026": 0.6003544375835462, "at": "2026-12-30T10:51:30+00:00", "id": "C10b monthly plain|long|holdout", "status": "done"}
+{"at": "2026-12-30T16:17:34+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B5 cointegration|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:34+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B5 cointegration|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:46+00:00", "id": "M5-rerun|B5 cointegration|seen", "status": "done"}
+{"at": "2026-12-30T16:17:46+00:00", "id": "M5-rerun|B5 cointegration|holdout", "status": "done"}
+{"at": "2026-12-30T16:17:47+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B5 without screening|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:47+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B5 without screening|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A3 MOM 1/1|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A3 MOM 1/1|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A3 MOM 3/1|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A3 MOM 3/1|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A3 MOM 6/1|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A3 MOM 6/1|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A3 MOM 9/1|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A3 MOM 9/1|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A3 MOM 12/1|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A3 MOM 12/1|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|C10a monthly residual|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|C10a monthly residual|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|C10b monthly plain|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|C10b monthly plain|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|C10c weekly residual|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|C10c weekly residual|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|C10d weekly plain|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|C10d weekly plain|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|C10e Nasdaq against S&P 500|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:55+00:00", "code": "82cdd02+changes", "id": "M5-rerun|C10e Nasdaq against S&P 500|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:57+00:00", "id": "M5-rerun|B5 without screening|seen", "status": "done"}
+{"at": "2026-12-30T16:17:57+00:00", "id": "M5-rerun|B5 without screening|holdout", "status": "done"}
+{"at": "2026-12-30T16:17:59+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B7 Kalman, fitted speed|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:17:59+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B7 Kalman, fitted speed|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:04+00:00", "id": "M5-rerun|B7 Kalman, fitted speed|seen", "status": "done"}
+{"at": "2026-12-30T16:18:04+00:00", "id": "M5-rerun|B7 Kalman, fitted speed|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:05+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B7 Kalman, one-year memory|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:05+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B7 Kalman, one-year memory|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 12/1|XAUUSD|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 12/1|XAUUSD|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 6/1|XAUUSD|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 6/1|XAUUSD|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 3/1|XAUUSD|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 3/1|XAUUSD|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 1/1|XAUUSD|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 1/1|XAUUSD|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 12/1|USA100|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 12/1|USA100|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 6/1|USA100|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 6/1|USA100|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 3/1|USA100|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 3/1|USA100|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 1/1|USA100|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 1/1|USA100|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 12/1|EURUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 12/1|EURUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 6/1|EURUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 6/1|EURUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 3/1|EURUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 3/1|EURUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 1/1|EURUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 1/1|EURUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 12/1|GBPUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 12/1|GBPUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 6/1|GBPUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 6/1|GBPUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 3/1|GBPUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 3/1|GBPUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 1/1|GBPUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 1/1|GBPUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 12/1|USDJPY.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 12/1|USDJPY.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 6/1|USDJPY.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 6/1|USDJPY.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 3/1|USDJPY.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 3/1|USDJPY.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 1/1|USDJPY.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 1/1|USDJPY.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 12/1|USDCAD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 12/1|USDCAD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 6/1|USDCAD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 6/1|USDCAD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 3/1|USDCAD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 3/1|USDCAD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 1/1|USDCAD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:07+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A1|TSMOM 1/1|USDCAD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:09+00:00", "id": "M5-rerun|B7 Kalman, one-year memory|seen", "status": "done"}
+{"at": "2026-12-30T16:18:09+00:00", "id": "M5-rerun|B7 Kalman, one-year memory|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:11+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B7 fitted speed, without screening|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:11+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B7 fitted speed, without screening|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:30+00:00", "id": "M5-rerun|B7 fitted speed, without screening|seen", "status": "done"}
+{"at": "2026-12-30T16:18:30+00:00", "id": "M5-rerun|B7 fitted speed, without screening|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B7 one-year memory, without screening|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:31+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B7 one-year memory, without screening|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|A3 MOM 1/1|seen", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|A3 MOM 1/1|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|A3 MOM 3/1|seen", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|A3 MOM 3/1|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|A3 MOM 6/1|seen", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|A3 MOM 6/1|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|A3 MOM 9/1|seen", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|A3 MOM 9/1|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|A3 MOM 12/1|seen", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|A3 MOM 12/1|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|C10a monthly residual|seen", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|C10a monthly residual|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|C10b monthly plain|seen", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|C10b monthly plain|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|C10c weekly residual|seen", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|C10c weekly residual|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|C10d weekly plain|seen", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|C10d weekly plain|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|C10e Nasdaq against S&P 500|seen", "status": "done"}
+{"at": "2026-12-30T16:18:31+00:00", "id": "M5-rerun|C10e Nasdaq against S&P 500|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 12/1|XAUUSD|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 12/1|XAUUSD|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 6/1|XAUUSD|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 6/1|XAUUSD|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 3/1|XAUUSD|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 3/1|XAUUSD|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 1/1|XAUUSD|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 1/1|XAUUSD|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 12/1|USA100|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 12/1|USA100|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 6/1|USA100|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 6/1|USA100|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 3/1|USA100|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 3/1|USA100|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 1/1|USA100|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 1/1|USA100|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 12/1|EURUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 12/1|EURUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 6/1|EURUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 6/1|EURUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 3/1|EURUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 3/1|EURUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 1/1|EURUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 1/1|EURUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 12/1|GBPUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 12/1|GBPUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 6/1|GBPUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 6/1|GBPUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 3/1|GBPUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 3/1|GBPUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 1/1|GBPUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 1/1|GBPUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 12/1|USDJPY.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 12/1|USDJPY.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 6/1|USDJPY.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 6/1|USDJPY.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 3/1|USDJPY.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 3/1|USDJPY.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 1/1|USDJPY.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 1/1|USDJPY.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 12/1|USDCAD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 12/1|USDCAD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 6/1|USDCAD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 6/1|USDCAD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 3/1|USDCAD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 3/1|USDCAD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 1/1|USDCAD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:18:38+00:00", "id": "M5-rerun|A1|TSMOM 1/1|USDCAD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:39+00:00", "id": "M5-rerun|B7 one-year memory, without screening|seen", "status": "done"}
+{"at": "2026-12-30T16:18:39+00:00", "id": "M5-rerun|B7 one-year memory, without screening|holdout", "status": "done"}
+{"at": "2026-12-30T16:18:51+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B6 distance|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:18:51+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B6 distance|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "id": "M5-rerun|B6 distance|seen", "status": "done"}
+{"at": "2026-12-30T16:19:12+00:00", "id": "M5-rerun|B6 distance|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 20/100|XAUUSD|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 20/100|XAUUSD|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 50/200|XAUUSD|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 50/200|XAUUSD|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 20/10|XAUUSD|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 20/10|XAUUSD|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 55/20|XAUUSD|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 55/20|XAUUSD|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 20/100|USA100|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 20/100|USA100|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 50/200|USA100|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 50/200|USA100|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 20/10|USA100|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 20/10|USA100|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 55/20|USA100|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 55/20|USA100|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 20/100|EURUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 20/100|EURUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 50/200|EURUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 50/200|EURUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 20/10|EURUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 20/10|EURUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 55/20|EURUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 55/20|EURUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 20/100|GBPUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 20/100|GBPUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 50/200|GBPUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 50/200|GBPUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 20/10|GBPUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 20/10|GBPUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 55/20|GBPUSD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 55/20|GBPUSD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 20/100|USDJPY.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 20/100|USDJPY.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 50/200|USDJPY.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 50/200|USDJPY.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 20/10|USDJPY.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 20/10|USDJPY.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 55/20|USDJPY.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 55/20|USDJPY.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 20/100|USDCAD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 20/100|USDCAD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 50/200|USDCAD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|SMA 50/200|USDCAD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 20/10|USDCAD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 20/10|USDCAD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 55/20|USDCAD.Z|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|A2|Donchian 55/20|USDCAD.Z|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B6 cointegration|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:12+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B6 cointegration|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:19:20+00:00", "id": "M5-rerun|B6 cointegration|seen", "status": "done"}
+{"at": "2026-12-30T16:19:20+00:00", "id": "M5-rerun|B6 cointegration|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 20/100|XAUUSD|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 20/100|XAUUSD|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 50/200|XAUUSD|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 50/200|XAUUSD|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 20/10|XAUUSD|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 20/10|XAUUSD|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 55/20|XAUUSD|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 55/20|XAUUSD|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 20/100|USA100|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 20/100|USA100|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 50/200|USA100|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 50/200|USA100|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 20/10|USA100|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 20/10|USA100|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 55/20|USA100|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 55/20|USA100|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 20/100|EURUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 20/100|EURUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 50/200|EURUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 50/200|EURUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 20/10|EURUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 20/10|EURUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 55/20|EURUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 55/20|EURUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 20/100|GBPUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 20/100|GBPUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 50/200|GBPUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 50/200|GBPUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 20/10|GBPUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 20/10|GBPUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 55/20|GBPUSD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 55/20|GBPUSD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 20/100|USDJPY.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 20/100|USDJPY.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 50/200|USDJPY.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 50/200|USDJPY.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 20/10|USDJPY.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 20/10|USDJPY.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 55/20|USDJPY.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 55/20|USDJPY.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 20/100|USDCAD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 20/100|USDCAD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 50/200|USDCAD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|SMA 50/200|USDCAD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 20/10|USDCAD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 20/10|USDCAD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 55/20|USDCAD.Z|seen", "status": "done"}
+{"at": "2026-12-30T16:19:28+00:00", "id": "M5-rerun|A2|Donchian 55/20|USDCAD.Z|holdout", "status": "done"}
+{"at": "2026-12-30T16:20:21+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B6 copula|seen", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:20:21+00:00", "code": "82cdd02+changes", "id": "M5-rerun|B6 copula|holdout", "purpose": "missing measurement, rule unchanged", "status": "started"}
+{"at": "2026-12-30T16:25:04+00:00", "id": "M5-rerun|B6 copula|seen", "status": "done"}
+{"at": "2026-12-30T16:25:04+00:00", "id": "M5-rerun|B6 copula|holdout", "status": "done"}
+{"at": "2026-12-30T16:27:15+00:00", "code": "82cdd02+changes", "id": "M5-gaps", "purpose": "missing measurements, no rule changed", "status": "started"}
+{"at": "2026-12-30T16:27:50+00:00", "id": "M5-gaps", "implementations": 29, "status": "done"}
+{"at": "2026-12-30T16:30:11+00:00", "code": "82cdd02+changes", "id": "M5-gaps", "purpose": "missing measurements, no rule changed", "status": "started"}
+{"at": "2026-12-30T16:30:11+00:00", "code": "82cdd02+changes", "id": "M5-benchmark", "purpose": "annual comparison, no new rule", "status": "started"}
+{"at": "2026-12-30T16:30:12+00:00", "code": "82cdd02+changes", "id": "M5-regimes", "purpose": "conditional results", "status": "started", "tests": 319}
+{"at": "2026-12-30T16:30:51+00:00", "enough": 282, "id": "M5-regimes", "passes": 0, "status": "done", "strength": 0}
+{"at": "2026-12-30T16:31:09+00:00", "id": "M5-benchmark", "implementations": 29, "rows": 240, "status": "done"}
+{"at": "2026-12-30T16:31:09+00:00", "id": "M5-gaps", "implementations": 29, "status": "done"}
+{"at": "2026-12-30T16:33:27+00:00", "code": "82cdd02+changes", "id": "M5-regimes", "purpose": "conditional results", "status": "started", "tests": 319}
+{"at": "2026-12-30T16:33:43+00:00", "enough": 282, "id": "M5-regimes", "passes": 0, "status": "done", "strength": 0}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"capital": 100000, "correlation": "252 days, halved, below zero = 0 (CA only)", "costs": "spread and swap as in every single test, half a spread for resizing", "from": "2020-01-01", "gross_cap": 6.0, "margin": "0.25 % currencies and indices, 0.5 % gold, 2 % silver and oil", "members": {"A1": ["A1 12 months"], "A2": ["A2 SMA 20/100", "A2 SMA 50/200", "A2 Donchian 20/10", "A2 Donchian 55/20"], "A3": ["A3 1 month"], "B5": ["B5 cointegration"], "B6": ["B6 distance", "B6 cointegration", "B6 copula"], "B7": ["B7 Kalman, fitted speed"], "C10": ["C10a monthly residual"], "C10f": ["C10f five indices"]}, "method": "EC", "name": "S7 EC", "net_cap_per_market": 1.5, "rebalancing": "first trading day of the month", "set": ["A1", "A2", "A3", "B5", "B6", "B7", "C10"], "target_vol": 0.1, "volatility": {"CA": 252, "EC": null, "ER": "all days", "IV": 63, "RG1": "all days", "RG2": "all days"}, "warm_up_days": 126}, "data": "8cfffbb90ac1", "id": "M5|S7 EC|9b227eef27e0", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "35c846eb2bdd", "name": "S7 ER"}, "data": "8cfffbb90ac1", "id": "M5|S7 ER|35c846eb2bdd", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "69d7c52cbfae", "name": "S7 IV"}, "data": "8cfffbb90ac1", "id": "M5|S7 IV|69d7c52cbfae", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "c6d72915db84", "name": "S7 CA"}, "data": "8cfffbb90ac1", "id": "M5|S7 CA|c6d72915db84", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "eb97b60b3406", "name": "S7 RG1"}, "data": "8cfffbb90ac1", "id": "M5|S7 RG1|eb97b60b3406", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "a40c21ab1b4d", "name": "S7 RG2"}, "data": "8cfffbb90ac1", "id": "M5|S7 RG2|a40c21ab1b4d", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "0c04ecb9a242", "name": "S8 EC"}, "data": "8cfffbb90ac1", "id": "M5|S8 EC|0c04ecb9a242", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "777d8e5136b5", "name": "S8 ER"}, "data": "8cfffbb90ac1", "id": "M5|S8 ER|777d8e5136b5", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "b4a4f3a1d32a", "name": "S8 IV"}, "data": "8cfffbb90ac1", "id": "M5|S8 IV|b4a4f3a1d32a", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "4d3e058798d1", "name": "S8 CA"}, "data": "8cfffbb90ac1", "id": "M5|S8 CA|4d3e058798d1", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "e2e5de975044", "name": "S8 RG1"}, "data": "8cfffbb90ac1", "id": "M5|S8 RG1|e2e5de975044", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "8d452faeb289", "name": "S8 RG2"}, "data": "8cfffbb90ac1", "id": "M5|S8 RG2|8d452faeb289", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "001da9aaa4b8", "name": "ALL28"}, "data": "8cfffbb90ac1", "id": "M5|ALL28|001da9aaa4b8", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "e737f3079540", "name": "WF"}, "data": "8cfffbb90ac1", "id": "M5|WF|e737f3079540", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "873f1ec1dd6c", "name": "V1 trend vote"}, "data": "8cfffbb90ac1", "id": "M5|V1 trend vote|873f1ec1dd6c", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "1f5b43d5d67d", "name": "V2 currency vote"}, "data": "8cfffbb90ac1", "id": "M5|V2 currency vote|1f5b43d5d67d", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "abf9dfa9ebc8", "name": "V3 pairs vote"}, "data": "8cfffbb90ac1", "id": "M5|V3 pairs vote|abf9dfa9ebc8", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "1d0642f68dc2", "name": "A1+A2"}, "data": "8cfffbb90ac1", "id": "M5|A1+A2|1d0642f68dc2", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "969a888bde02", "name": "A1+A3"}, "data": "8cfffbb90ac1", "id": "M5|A1+A3|969a888bde02", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "92f216f52b2c", "name": "A1+B5"}, "data": "8cfffbb90ac1", "id": "M5|A1+B5|92f216f52b2c", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "31fc976c9320", "name": "A1+B6"}, "data": "8cfffbb90ac1", "id": "M5|A1+B6|31fc976c9320", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "48d90c16649e", "name": "A1+B7"}, "data": "8cfffbb90ac1", "id": "M5|A1+B7|48d90c16649e", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "bf9f9ef9b68d", "name": "A1+C10"}, "data": "8cfffbb90ac1", "id": "M5|A1+C10|bf9f9ef9b68d", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "42b0fab8da1c", "name": "A1+C10f"}, "data": "8cfffbb90ac1", "id": "M5|A1+C10f|42b0fab8da1c", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "740727a2dcaf", "name": "A2+A3"}, "data": "8cfffbb90ac1", "id": "M5|A2+A3|740727a2dcaf", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "385b8cc1ffdb", "name": "A2+B5"}, "data": "8cfffbb90ac1", "id": "M5|A2+B5|385b8cc1ffdb", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "e700362f5e41", "name": "A2+B6"}, "data": "8cfffbb90ac1", "id": "M5|A2+B6|e700362f5e41", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "8908b4cf0490", "name": "A2+B7"}, "data": "8cfffbb90ac1", "id": "M5|A2+B7|8908b4cf0490", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "39730cf26db3", "name": "A2+C10"}, "data": "8cfffbb90ac1", "id": "M5|A2+C10|39730cf26db3", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "a5aa382ebf01", "name": "A2+C10f"}, "data": "8cfffbb90ac1", "id": "M5|A2+C10f|a5aa382ebf01", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "0fca1b2ec2aa", "name": "A3+B5"}, "data": "8cfffbb90ac1", "id": "M5|A3+B5|0fca1b2ec2aa", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "942ea2a3b0e1", "name": "A3+B6"}, "data": "8cfffbb90ac1", "id": "M5|A3+B6|942ea2a3b0e1", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "efdde3928be2", "name": "A3+B7"}, "data": "8cfffbb90ac1", "id": "M5|A3+B7|efdde3928be2", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "de994f3e5398", "name": "A3+C10"}, "data": "8cfffbb90ac1", "id": "M5|A3+C10|de994f3e5398", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "d40858980bad", "name": "A3+C10f"}, "data": "8cfffbb90ac1", "id": "M5|A3+C10f|d40858980bad", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "6987a1f3aec1", "name": "B5+B6"}, "data": "8cfffbb90ac1", "id": "M5|B5+B6|6987a1f3aec1", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "ce04a4ff3bd4", "name": "B5+B7"}, "data": "8cfffbb90ac1", "id": "M5|B5+B7|ce04a4ff3bd4", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "4697a35830cd", "name": "B5+C10"}, "data": "8cfffbb90ac1", "id": "M5|B5+C10|4697a35830cd", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "5c41499453aa", "name": "B5+C10f"}, "data": "8cfffbb90ac1", "id": "M5|B5+C10f|5c41499453aa", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "870bbae45977", "name": "B6+B7"}, "data": "8cfffbb90ac1", "id": "M5|B6+B7|870bbae45977", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "8230c10f4905", "name": "B6+C10"}, "data": "8cfffbb90ac1", "id": "M5|B6+C10|8230c10f4905", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "f4d0d9fff63a", "name": "B6+C10f"}, "data": "8cfffbb90ac1", "id": "M5|B6+C10f|f4d0d9fff63a", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "a39c3231881c", "name": "B7+C10"}, "data": "8cfffbb90ac1", "id": "M5|B7+C10|a39c3231881c", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "7cc0730c26f0", "name": "B7+C10f"}, "data": "8cfffbb90ac1", "id": "M5|B7+C10f|7cc0730c26f0", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
+{"at": "2026-12-30T16:34:17+00:00", "code": "82cdd02+changes", "config": {"hash": "de4d7c50ce07", "name": "C10+C10f"}, "data": "8cfffbb90ac1", "id": "M5|C10+C10f|de4d7c50ce07", "purpose": "exploratory portfolio, 2026 is development data", "status": "started"}
