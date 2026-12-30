@@ -369,3 +369,17 @@
 {"at": "2026-12-30T09:45:20+00:00", "free": 0.247688581, "id": "C10d weekly plain|seen", "net": -0.528386939, "status": "done"}
 {"at": "2026-12-30T09:45:20+00:00", "free": -0.06793347899999999, "id": "C10e Nasdaq against S&P 500|seen", "net": -0.179235027, "status": "done"}
 {"at": "2026-12-30T09:45:20+00:00", "free": 0.27045301699999996, "id": "A3 MOM 1/1 with TRY and RUB|seen", "net": -0.732325867, "status": "done"}
+{"at": "2026-12-30T10:50:33+00:00", "block": "seen", "code": "0742847", "id": "A3 MOM 1/1|long|seen", "status": "started", "strategy": "A3 MOM 1/1"}
+{"at": "2026-12-30T10:50:33+00:00", "block": "seen", "code": "0742847", "id": "A3 MOM 3/1|long|seen", "status": "started", "strategy": "A3 MOM 3/1"}
+{"at": "2026-12-30T10:50:33+00:00", "block": "seen", "code": "0742847", "id": "A3 MOM 6/1|long|seen", "status": "started", "strategy": "A3 MOM 6/1"}
+{"at": "2026-12-30T10:50:33+00:00", "block": "seen", "code": "0742847", "id": "A3 MOM 9/1|long|seen", "status": "started", "strategy": "A3 MOM 9/1"}
+{"at": "2026-12-30T10:50:33+00:00", "block": "seen", "code": "0742847", "id": "A3 MOM 12/1|long|seen", "status": "started", "strategy": "A3 MOM 12/1"}
+{"at": "2026-12-30T10:50:33+00:00", "block": "seen", "code": "0742847", "id": "C10a monthly residual|long|seen", "status": "started", "strategy": "C10a monthly residual"}
+{"at": "2026-12-30T10:50:33+00:00", "block": "seen", "code": "0742847", "id": "C10b monthly plain|long|seen", "status": "started", "strategy": "C10b monthly plain"}
+{"2010 to 2025, after the paper": -2.0262375060640543, "All to 2025": -0.9124626868868394, "To 2009, the paper's years": 0.24481856276683778, "at": "2026-12-30T10:50:42+00:00", "id": "A3 MOM 1/1|long|seen", "status": "done"}
+{"2010 to 2025, after the paper": -1.4148547810155498, "All to 2025": 0.7829554352227895, "To 2009, the paper's years": 1.835986462677283, "at": "2026-12-30T10:50:42+00:00", "id": "A3 MOM 3/1|long|seen", "status": "done"}
+{"2010 to 2025, after the paper": -1.9819971669792076, "All to 2025": -1.71916056479705, "To 2009, the paper's years": -0.6282168705876948, "at": "2026-12-30T10:50:42+00:00", "id": "A3 MOM 6/1|long|seen", "status": "done"}
+{"2010 to 2025, after the paper": -1.6161549444894423, "All to 2025": -0.8038156562450773, "To 2009, the paper's years": 0.09039808973985962, "at": "2026-12-30T10:50:42+00:00", "id": "A3 MOM 9/1|long|seen", "status": "done"}
+{"2010 to 2025, after the paper": -0.5372434734044409, "All to 2025": -0.6034551341478246, "To 2009, the paper's years": -0.3713397839939933, "at": "2026-12-30T10:50:42+00:00", "id": "A3 MOM 12/1|long|seen", "status": "done"}
+{"2010 to 2025, after the paper": 0.5637082336923981, "All to 2025": -0.2127016760782643, "To 2009, the paper's years": -0.6291603282161385, "at": "2026-12-30T10:50:42+00:00", "id": "C10a monthly residual|long|seen", "status": "done"}
+{"2010 to 2025, after the paper": 1.104659309579774, "All to 2025": 0.54170726968911, "To 2009, the paper's years": -0.13528871894887043, "at": "2026-12-30T10:50:42+00:00", "id": "C10b monthly plain|long|seen", "status": "done"}
