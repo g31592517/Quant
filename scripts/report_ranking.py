@@ -12,7 +12,7 @@ from scripts.run_ranking import COSTS
 
 
 def series(d):
-    return pd.Series(d, index=pd.DatetimeIndex(list(d)), dtype=float)
+    return pd.Series(list(d.values()), index=pd.DatetimeIndex(list(d)), dtype=float)
 
 
 def main(block):
