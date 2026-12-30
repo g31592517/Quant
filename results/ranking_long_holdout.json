@@ -1,0 +1,247 @@
+{
+"data": {
+"EURUSD.Z": {
+"first_bar": "1971-01-04",
+"usable_from": "1971-01",
+"bars": 14435,
+"unchanged_closes": 0.009282992726013163,
+"flat_bars": 0.07003810183581573,
+"largest_daily_move": 0.0620778385332903,
+"closes_outside_range": 0
+},
+"GBPUSD.Z": {
+"first_bar": "1993-05-12",
+"usable_from": "1993-06",
+"bars": 8724,
+"unchanged_closes": 0.004585052728106373,
+"flat_bars": 0.00011462631820265933,
+"largest_daily_move": 0.08340002017417036,
+"closes_outside_range": 0
+},
+"AUDUSD.Z": {
+"first_bar": "1993-04-27",
+"usable_from": "1993-05",
+"bars": 8746,
+"unchanged_closes": 0.0044591813400411615,
+"flat_bars": 0.0001143379830779785,
+"largest_daily_move": 0.08396827865028778,
+"closes_outside_range": 0
+},
+"NZDUSD.Z": {
+"first_bar": "1994-02-01",
+"usable_from": "1994-02",
+"bars": 8556,
+"unchanged_closes": 0.006077606358111267,
+"flat_bars": 0.0005843852267414679,
+"largest_daily_move": 0.06786193029490617,
+"closes_outside_range": 0
+},
+"USDJPY.Z": {
+"first_bar": "1971-01-04",
+"usable_from": "1971-09",
+"bars": 14279,
+"unchanged_closes": 0.02381119125989215,
+"flat_bars": 0.2704671195461867,
+"largest_daily_move": 0.09067039487144501,
+"closes_outside_range": 0
+},
+"USDCAD.Z": {
+"first_bar": "1993-04-28",
+"usable_from": "1993-05",
+"bars": 8743,
+"unchanged_closes": 0.006862632963513668,
+"flat_bars": 0.00011437721605856113,
+"largest_daily_move": 0.037862090680100824,
+"closes_outside_range": 0
+},
+"USDCHF.Z": {
+"first_bar": "1971-01-04",
+"usable_from": "2014-04",
+"bars": 3306,
+"unchanged_closes": 0.0024198427102238356,
+"flat_bars": 0.00030248033877797946,
+"largest_daily_move": 0.12592163523370992,
+"closes_outside_range": 0
+},
+"USDSEK.Z": {
+"first_bar": "1998-04-15",
+"usable_from": "1998-05",
+"bars": 7444,
+"unchanged_closes": 0.0008060182697474476,
+"flat_bars": 0.0005373455131649651,
+"largest_daily_move": 0.051693660121351126,
+"closes_outside_range": 0
+},
+"USDNOK.Z": {
+"first_bar": "2006-02-06",
+"usable_from": "2013-05",
+"bars": 3544,
+"unchanged_closes": 0.0,
+"flat_bars": 0.0002821670428893905,
+"largest_daily_move": 0.07616349231334274,
+"closes_outside_range": 0
+},
+"USDDKK.Z": {
+"first_bar": "2006-02-03",
+"usable_from": "2006-02",
+"bars": 5409,
+"unchanged_closes": 0.0005546311702717693,
+"flat_bars": 0.00036975411351451286,
+"largest_daily_move": 0.03397461134003488,
+"closes_outside_range": 0
+},
+"USDPLN.Z": {
+"first_bar": "2013-03-19",
+"usable_from": "2013-04",
+"bars": 3562,
+"unchanged_closes": 0.0016844469399213925,
+"flat_bars": 0.00028074115665356543,
+"largest_daily_move": 0.04352684120317685,
+"closes_outside_range": 0
+},
+"USDHUF.Z": {
+"first_bar": "2015-01-01",
+"usable_from": "2015-01",
+"bars": 3107,
+"unchanged_closes": 0.001287415513356936,
+"flat_bars": 0.000321853878339234,
+"largest_daily_move": 0.043636343201384764,
+"closes_outside_range": 0
+},
+"USDCZK.Z": {
+"first_bar": "2015-01-02",
+"usable_from": "2015-01",
+"bars": 3107,
+"unchanged_closes": 0.000643707756678468,
+"flat_bars": 0.0009655616350177019,
+"largest_daily_move": 0.034121390071162105,
+"closes_outside_range": 0
+},
+"USDMXN.Z": {
+"first_bar": "2007-07-23",
+"usable_from": "2016-07",
+"bars": 2718,
+"unchanged_closes": 0.0,
+"flat_bars": 0.0003679175864606328,
+"largest_daily_move": 0.08261003425981106,
+"closes_outside_range": 0
+},
+"USDZAR.Z": {
+"first_bar": "2006-01-13",
+"usable_from": "2016-10",
+"bars": 2652,
+"unchanged_closes": 0.0003770739064856712,
+"flat_bars": 0.0003770739064856712,
+"largest_daily_move": 0.049618201000720674,
+"closes_outside_range": 0
+},
+"USDSGD.Z": {
+"first_bar": "2006-01-10",
+"usable_from": "2015-09",
+"bars": 2937,
+"unchanged_closes": 0.0010214504596527069,
+"flat_bars": 0.0,
+"largest_daily_move": 0.016959064327485285,
+"closes_outside_range": 0
+},
+"USDCNH.Z": {
+"first_bar": "2015-11-17",
+"usable_from": "2016-08",
+"bars": 2697,
+"unchanged_closes": 0.0003707823507601038,
+"flat_bars": 0.0003707823507601038,
+"largest_daily_move": 0.020941944057489836,
+"closes_outside_range": 0
+},
+"USDHKD.Z": {
+"first_bar": "2007-07-10",
+"usable_from": "2012-01",
+"bars": 3890,
+"unchanged_closes": 0.0071979434447300775,
+"flat_bars": 0.0002570694087403599,
+"largest_daily_move": 0.0045916949104996,
+"closes_outside_range": 0
+},
+"USDTHB.Z": {
+"first_bar": "2021-07-26",
+"usable_from": "2021-08",
+"bars": 1404,
+"unchanged_closes": 0.002136752136752137,
+"flat_bars": 0.0,
+"largest_daily_move": 0.024145733680863812,
+"closes_outside_range": 0
+}
+},
+"rows": [
+{
+"rule": "A3 MOM 1/1",
+"period": "2026",
+"from": "2026-01",
+"months": 12,
+"mean_year": -0.02847961704998031,
+"sharpe": -0.6631704894517034,
+"t": -0.6003544375835462,
+"p": 0.725864977012869
+},
+{
+"rule": "A3 MOM 3/1",
+"period": "2026",
+"from": "2026-01",
+"months": 12,
+"mean_year": 0.003879420379681809,
+"sharpe": 0.06024606677676403,
+"t": 0.06785910240667455,
+"p": 0.4729488976112087
+},
+{
+"rule": "A3 MOM 6/1",
+"period": "2026",
+"from": "2026-01",
+"months": 12,
+"mean_year": 0.007449931464688274,
+"sharpe": 0.131772671272933,
+"t": 0.20769147712008898,
+"p": 0.41773493642473186
+},
+{
+"rule": "A3 MOM 9/1",
+"period": "2026",
+"from": "2026-01",
+"months": 12,
+"mean_year": -0.009963417579246537,
+"sharpe": -0.1424357948415059,
+"t": -0.2452174089930411,
+"p": 0.5968559512991598
+},
+{
+"rule": "A3 MOM 12/1",
+"period": "2026",
+"from": "2026-01",
+"months": 12,
+"mean_year": -0.036201618983370265,
+"sharpe": -0.5843038517602027,
+"t": -1.1554771554116048,
+"p": 0.8760524588355265
+},
+{
+"rule": "C10a monthly residual",
+"period": "2026",
+"from": "2026-01",
+"months": 12,
+"mean_year": -0.02133243814982258,
+"sharpe": -0.5697878175124524,
+"t": -0.8446292946292037,
+"p": 0.8008410761771602
+},
+{
+"rule": "C10b monthly plain",
+"period": "2026",
+"from": "2026-01",
+"months": 12,
+"mean_year": 0.02847961704998031,
+"sharpe": 0.6631704894517034,
+"t": 0.6003544375835462,
+"p": 0.274135022987131
+}
+]
+}

@@ -64,6 +64,8 @@ Order-book depth and aggressor side: not verified for HFM, assumed absent. Such 
 
 **Added for the pairs (30 December 2026):** hourly bars of USA500, USA30, UK100, XAGUSD, UKOIL.S, USOIL.S from 21 September 2018, AUDUSD.Z and NZDUSD.Z from January 2018, GER40 from 19 November 2021, FRA40 hourly from 2021 (one bar a day before, not used). USA2000 starts in August 2026. All pass the checks below.
 
+**Added for the ranking (30 December 2026):** hourly bars from January 2018 of CHF, SEK, NOK, DKK, PLN, HUF, CZK, MXN, ZAR, SGD, CNH, HKD against USD, THB from July 2021, TRY and RUB (closing only). Daily bars as far back as the broker has them, usable dates in [A3-C10_long_seen](results/A3-C10_long_seen.md).
+
 ## 5. Quality checks (an import that fails is rejected, never repaired silently)
 1. Timestamps strictly increasing, no duplicates; bars aligned to their timeframe.
 2. low <= open, close <= high; prices positive; bid <= ask; spread within a per-symbol range.

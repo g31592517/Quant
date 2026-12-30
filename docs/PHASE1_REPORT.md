@@ -42,7 +42,7 @@ All 12 references exist as cited. Read in full text: A1, A3, B5, B6, C10. Abstra
 | **M1, done** | Vertical slice: A2 trend following, whole chain: [verdict](results/A2_REPORT.md) | - |
 | **M2, done** | A1 TSMOM on the same chain: [verdict](results/A1_REPORT.md); hypotheses H1-H7: [verdict](results/H1-H7_REPORT.md) | M1 accepted |
 | **M3, done** | B5 cointegration, then B7 Kalman against it, then B6: [verdict](results/PAIRS_REPORT.md) | multi-leg fills; USA500 and USA30 history |
-| M4 | A3 and C10 | check of the broker's currency list |
+| **M4, done** | A3 and C10: [verdict](results/A3-C10_REPORT.md) | check of the broker's currency list |
 | M5 | C8 and C11 as paper research | public rates and price indices |
 | M6 | A4, C9, D12 | a decision on futures data (cost, or the authors' public set for C9) |
 | M7 | Phase 4 combinations | at least two strategies at level 2 or higher |
