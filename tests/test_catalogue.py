@@ -1,5 +1,6 @@
 import unittest
 
+from tools import build_full_report
 from tools.render_catalogue import FIELDS, OUT, load, render
 
 
@@ -16,6 +17,11 @@ class TestCatalogue(unittest.TestCase):
 
     def test_document_is_current(self):
         self.assertEqual(OUT.read_text(encoding="utf-8"), render(load()))
+
+    def test_full_report_is_current_and_complete(self):
+        self.assertEqual(build_full_report.OUT.read_text(encoding="utf-8"), build_full_report.render(), "run tools/build_full_report.py")
+        docs = {p.relative_to(build_full_report.ROOT).as_posix() for p in (build_full_report.ROOT / "docs").rglob("*.md")}
+        self.assertEqual(docs - set(build_full_report.ANCHOR), set())
 
 
 if __name__ == "__main__":
