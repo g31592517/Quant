@@ -47,7 +47,8 @@ def run(bars: pd.DataFrame, dec: pd.DataFrame, inst: Instrument, costs: Costs = 
     o, h, l, c = (bars[k].to_numpy(float).tolist() for k in ("open", "high", "low", "close"))
     pts = bars.spread.to_numpy(float)
     if costs.use_floor:
-        pts = np.maximum(pts, inst.floor_spread_pts)
+        floor_pts = inst.floor_spread_pts * (np.array(o) / inst.ref_price if costs.scale_to_price else 1.0)
+        pts = np.maximum(pts, floor_pts)
     base = pts * inst.point
     sp, sl = (base * costs.spread_x).tolist(), (base * costs.slippage_spreads).tolist()
     nt = nights(bars.server_time.to_numpy(), inst.triple_weekday).tolist()
@@ -88,7 +89,7 @@ def run(bars: pd.DataFrame, dec: pd.DataFrame, inst: Instrument, costs: Costs = 
 
     for i in range(len(o)):
         if pos and nt[i]:
-            pos["swap"] += inst.swap_usd(pos["dir"], pos["lots"], o[i], nt[i]) * costs.swap_x
+            pos["swap"] += inst.swap_usd(pos["dir"], pos["lots"], o[i], nt[i], costs.scale_to_price) * costs.swap_x
         j = plan[i]
         if j >= 0:
             e = entry[j]

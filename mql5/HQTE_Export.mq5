@@ -6,7 +6,8 @@
 #property version "1.00"
 
 input string InSymbols = "XAUUSD,USA100,EURUSD.Z,GBPUSD.Z,USDJPY.Z,USDCAD.Z,EURUSD,GBPUSD,USDJPY,USDCAD,USA500,USA30,XAGUSD";
-input int    InSeconds = 90;      // longest wait per symbol for the download
+input datetime InFrom  = D'2018.01.01';
+input int    InSeconds = 120;     // longest wait per symbol for the download
 
 string Spec(const string s)
   {
@@ -34,12 +35,14 @@ void OnStart()
      {
       const string s = list[k];
       if(!SymbolSelect(s, true)) { FileWriteString(log, s + ";error=unknown symbol\n"); continue; }
-      MqlRates r[]; int last = -1, same = 0, got = 0; const uint t0 = GetTickCount();
+      MqlRates r[]; int last = -1, same = 0, got = 0; bool full = false; const uint t0 = GetTickCount();
       while(!IsStopped() && GetTickCount() - t0 < (uint)InSeconds * 1000)
         {
-         got = CopyRates(s, PERIOD_H1, 0, 200000, r);
+         got = CopyRates(s, PERIOD_H1, InFrom, TimeCurrent(), r);
          same = (got == last && got > 0) ? same + 1 : 0; last = got;
-         if(same >= 5 && SeriesInfoInteger(s, PERIOD_H1, SERIES_SYNCHRONIZED)) break;
+         const datetime srv = (datetime)SeriesInfoInteger(s, PERIOD_H1, SERIES_SERVER_FIRSTDATE);
+         full = got > 1 && srv > 0 && r[0].time <= MathMax(InFrom, srv) + 7 * 86400 && r[got - 1].time >= TimeCurrent() - 7 * 86400;
+         if(full && same >= 3) break;
          Sleep(1000);
         }
       if(got < 2) { FileWriteString(log, s + ";error=no bars\n"); continue; }
@@ -49,7 +52,7 @@ void OnStart()
          FileWriteString(f, StringFormat("%I64d,%s,%s,%s,%s,%I64d,%d,%I64d\n", (long)r[i].time, DoubleToString(r[i].open, dg), DoubleToString(r[i].high, dg),
                          DoubleToString(r[i].low, dg), DoubleToString(r[i].close, dg), r[i].tick_volume, r[i].spread, r[i].real_volume));
       FileClose(f);
-      FileWriteString(log, s + ";bars=" + IntegerToString(got - 1) + ";complete=" + (same >= 5 ? "1" : "0") + ";server_first=" +
+      FileWriteString(log, s + ";bars=" + IntegerToString(got - 1) + ";complete=" + (full && same >= 3 ? "1" : "0") + ";server_first=" +
                       IntegerToString(SeriesInfoInteger(s, PERIOD_H1, SERIES_SERVER_FIRSTDATE)) + Spec(s) + "\n");
       FileFlush(log);
      }

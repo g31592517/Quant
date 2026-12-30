@@ -6,6 +6,7 @@ U=$(id -u hqte); cd /home/hqte || exit 1
 run(){ systemd-run --quiet --collect --uid=hqte --gid=hqte --slice=user-$U.slice -E XDG_RUNTIME_DIR=/run/user/$U -E HOME=/home/hqte --working-directory=/home/hqte "$@"; }
 now(){ run --pipe --wait "$@"; }
 T='/wine/drive_c/Program Files/MetaTrader 5'
+who(){ local x; x=$(cat "/home/hqte/mt5/drive_c/Program Files/MetaTrader 5/logs/"*.log | tr -d '\000\r' | grep -a "authorized on" | grep -a -i demo | tail -1 | sed -E "s/^.*'([0-9]+)': authorized on ([A-Za-z0-9-]+).*$/\1 \2/"); [ -n "$x" ] && printf '[Common]\\r\\nLogin=%s\\r\\nServer=%s\\r\\nKeepPrivate=1\\r\\n' $x; }
 EX=(podman exec -e DISPLAY=:9 -e WINEDLLOVERRIDES="mscoree,mshtml=" -e "T=$T" hqte-mt5 bash -c)
 case "$1" in
  up) systemctl is-active -q hqte-mt5 || run --unit=hqte-mt5 podman run --rm --replace --name hqte-mt5 --cgroups=disabled --network slirp4netns:allow_host_loopback=false \
@@ -21,17 +22,19 @@ case "$1" in
     F=/home/hqte/mt5/hqte_login.ini; IFS= read -r L; IFS= read -r P; IFS= read -r S; umask 077
     printf '[Common]\r\nLogin=%s\r\nPassword=%s\r\nServer=%s\r\nKeepPrivate=1\r\nNewsEnable=0\r\n[Charts]\r\nMaxBars=2000000\r\n[Experts]\r\nAllowLiveTrading=0\r\n' "$L" "$P" "$S" > $F; unset P; chown hqte: $F
     run "${EX[@]}" 'cd "$T" && exec wine terminal64.exe /portable "/config:Z:\\wine\\hqte_login.ini"'
-    for i in $(seq 1 ${TRIES:-45}); do sleep 2; G=$(cat "$LOGS"/*.log 2>/dev/null | tr -d '\000' | grep -a -E "authorized on|authorization on" | tail -n +$((OLD+1)) | tail -1); [ -n "$G" ] && break; done
+    for i in $(seq 1 ${TRIES:-90}); do sleep 2; G=$(cat "$LOGS"/*.log 2>/dev/null | tr -d '\000' | grep -a -E "authorized on|authorization on" | tail -n +$((OLD+1)) | tail -1); [ -n "$G" ] && break; done
     shred -u $F; echo "${G:-no answer from the terminal yet}" | sed -E "s/'[0-9]+'/'***'/g; s/[0-9]{6,}/***/g" ;;
  stop-mt5) now "${EX[@]}" 'live(){ ps -eo stat,args | grep -v "^Z" | grep -qE "^[^ ]+ +C:.*terminal64[.]exe"; }; live || { echo closed; exit 0; }; wine taskkill /IM terminal64.exe >/dev/null 2>&1; for i in $(seq 1 20); do live || break; sleep 1; done; live && { wine taskkill /F /IM terminal64.exe >/dev/null 2>&1; sleep 2; }; live && echo "still running" || echo closed' ;;
  compile) # the two programs of this project from /share
     now "${EX[@]}" 'mkdir -p "$T/MQL5/Scripts/HQTE" "$T/MQL5/Experts/HQTE"; cp /share/HQTE_Export.mq5 "$T/MQL5/Scripts/HQTE/"; cp /share/HQTE_A2_Parity.mq5 "$T/MQL5/Experts/HQTE/"; cd "$T"
       for f in Scripts/HQTE/HQTE_Export Experts/HQTE/HQTE_A2_Parity; do rm -f "MQL5/$f.ex5"; w=$(echo "MQL5/$f.mq5" | tr / "\\"); timeout 60 wine MetaEditor64.exe /portable "/compile:$w" "/log:hqte_compile.log"; tr -d "\000" < hqte_compile.log | tail -1; ls -la "MQL5/$f.ex5"; done' ;;
  export) # hourly bars through the read-only script; the terminal closes afterwards
-    now "${EX[@]}" 'cd "$T"; rm -rf MQL5/Files/HQTE; printf "[Charts]\r\nMaxBars=2000000\r\n[StartUp]\r\nScript=HQTE\\\\HQTE_Export\r\nSymbol=EURUSD.Z\r\nPeriod=H1\r\nShutdownTerminal=1\r\n" > /wine/hqte_export.ini
+    umask 077; who > /home/hqte/mt5/hqte_who.txt; chown hqte: /home/hqte/mt5/hqte_who.txt; [ -s /home/hqte/mt5/hqte_who.txt ] || { echo 'no successful demo login yet'; exit 1; }
+    now "${EX[@]}" 'cd "$T"; rm -rf MQL5/Files/HQTE; printf "$(cat /wine/hqte_who.txt)[Charts]\r\nMaxBars=2000000\r\n[StartUp]\r\nScript=HQTE\\\\HQTE_Export\r\nSymbol=EURUSD\r\nPeriod=H1\r\nShutdownTerminal=1\r\n" > /wine/hqte_export.ini
       timeout ${LIMIT:-900} wine terminal64.exe /portable "/config:Z:\\wine\\hqte_export.ini"; tail -1 MQL5/Files/HQTE/manifest.txt; rm -rf /share/HQTE; cp -r MQL5/Files/HQTE /share/' ;;
  tester) # one Strategy Tester pass: tester <symbol> <from yyyy.mm.dd> <to>
-    printf '[Tester]\r\nExpert=HQTE\\HQTE_A2_Parity\r\nSymbol=%s\r\nPeriod=H1\r\nModel=1\r\nExecutionMode=0\r\nForwardMode=0\r\nVisual=0\r\nOptimization=0\r\nFromDate=%s\r\nToDate=%s\r\nDeposit=100000\r\nCurrency=USD\r\nLeverage=400\r\nUseLocal=1\r\nUseRemote=0\r\nUseCloud=0\r\nShutdownTerminal=1\r\n' "$2" "$3" "$4" > /home/hqte/mt5/hqte_tester.ini; chown hqte: /home/hqte/mt5/hqte_tester.ini
+    umask 077; printf "$(who)" > /home/hqte/mt5/hqte_tester.ini
+    printf '[Tester]\r\nExpert=HQTE\\HQTE_A2_Parity\r\nSymbol=%s\r\nPeriod=H1\r\nModel=1\r\nExecutionMode=0\r\nForwardMode=0\r\nVisual=0\r\nOptimization=0\r\nFromDate=%s\r\nToDate=%s\r\nDeposit=100000\r\nCurrency=USD\r\nLeverage=400\r\nUseLocal=1\r\nUseRemote=0\r\nUseCloud=0\r\nShutdownTerminal=1\r\n' "$2" "$3" "$4" >> /home/hqte/mt5/hqte_tester.ini; chown hqte: /home/hqte/mt5/hqte_tester.ini
     now "${EX[@]}" 'cd "$T"; F=$(find /wine/drive_c/users -type d -path "*Terminal/Common" 2>/dev/null | head -1)/Files; rm -f "$F/HQTE_parity.csv"; timeout ${LIMIT:-900} wine terminal64.exe /portable "/config:Z:\\wine\\hqte_tester.ini"; F=$(find /wine/drive_c/users -name HQTE_parity.csv 2>/dev/null | head -1); [ -n "$F" ] && cp "$F" /share/ && wc -l /share/HQTE_parity.csv || echo "no result file"' ;;
  status) now podman ps --format '{{.Names}} {{.Status}}'; systemctl show user-$U.slice -p MemoryCurrent -p MemoryMax -p CPUQuotaPerSecUSec | tr '\n' ' '; echo; ps -u hqte -o pid,pcpu,rss,etimes,args --sort=-rss | cut -c1-130 | head -14 ;;
  *) echo "up | down | sh | bg | shot | login | stop-mt5 | compile | export | tester | status"; exit 1 ;;

@@ -27,6 +27,8 @@ Calculated from these values (365 nights, prices of that day):
 
 **Consequence:** for short holding the spread decides; for weeks and months the swap does. A trend system that is long gold pays about 6.6 % a year on the position's full value (USA100: 8.0 %), whatever the leverage. No side of the four pairs earns swap.
 
+**Change of 30 December 2026, before any strategy was run.** Costs are applied as a constant share of the position's value, not as constant points: 65.66 points a night are 6.6 % a year at the gold price of the day they were measured, but about 17 % at the price of 2019. The smallest spread used is scaled the same way; a larger spread stored in the bar always wins. Real financing was probably cheaper in 2020 and 2021, when interest rates were near zero, so this is still cautious. The old way is kept as a sensitivity case.
+
 ## 2. Unknown
 - Commission of the `.Z` group: the tester shows 0, but the group is described as zero-spread and normally carries one. **Base case: 0 as measured. Stress case: 7 USD per lot round turn (our assumption, not a broker figure).** The user can read the real value from the account's contract terms.
 - Historical spreads before 2026: only as far as stored in the bars, to be checked at import. Slippage: no live fills exist.

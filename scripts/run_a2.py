@@ -19,7 +19,7 @@ from hqte.strategies.trend import CONFIGS, atr, decide
 
 SETS = {"base": Costs(), "free": FREE, "spread x1.5": Costs(1.5), "spread x2": Costs(2), "spread x3": Costs(3),
         "slip 0.5": Costs(slippage_spreads=0.5), "slip 1": Costs(slippage_spreads=1), "swap x1.5": Costs(swap_x=1.5),
-        "commission 7": Costs(commission_per_lot=7)}
+        "commission 7": Costs(commission_per_lot=7), "today's fees in all years": Costs(scale_to_price=False)}
 ts = lambda x: int(pd.Timestamp(x).timestamp())
 BLOCKS = {"seen": (None, ts("2026-01-01")), "holdout": (ts("2026-01-01"), None)}
 
