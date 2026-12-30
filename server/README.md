@@ -5,7 +5,7 @@ Decision of 30 December 2026 by the user: MT5 for this project does not run on t
 | Rule | How |
 |---|---|
 | Own user | `hqte`, no password, no login; cannot read the other application's files |
-| Own container | rootless Podman, all capabilities dropped, image built from `Containerfile` (Ubuntu + WineHQ stable + virtual screen) |
+| Own container | rootless Podman, all capabilities dropped, image built from `Containerfile` (Ubuntu + WineHQ staging and Windows 11 mode, as in MetaQuotes' own Linux script + virtual screen) |
 | Own network | user-mode network, no published port, the host's local services are not reachable. Needed as well because MT5's tester agents use ports from 3000 upwards |
 | Limits | slice of the user `hqte`: 2 of 4 cores, 3.5 GB memory, lowest priority |
 | Host changes | 13 new packages (Podman and helpers), nothing upgraded, no service restarted, no firewall rule, no 32-bit packages on the host |
