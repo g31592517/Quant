@@ -24,7 +24,7 @@ PARTS = [
         (R + "M5_REGIMES.md", "Results by market regime"), (R + "M5_PORTFOLIOS.md", "Correlations and portfolios"), (R + "M5_MEASUREMENTS.md", "Measurements that were missing")]),
     ("Part C. Rules fixed before the results", [
         ("docs/M2_PROTOCOL.md", "Protocol for A1 and H1 to H7"), ("docs/M3_PROTOCOL.md", "Protocol for pairs trading"),
-        ("docs/M4_PROTOCOL.md", "Protocol for A3 and C10"), ("docs/M5_3B_PROTOCOL.md", "Protocol of Phase 3B"),
+        ("docs/M4_PROTOCOL.md", "Protocol for A3 and C10"), ("docs/M5_3B_PROTOCOL.md", "Protocol of Phase 3B"), ("docs/RISK_PROFILE_PROTOCOL.md", "Protocol of the four risk profiles"),
         ("docs/FORWARD_PROTOCOL.md", "Protocol of the forward record")]),
     ("Part D. All result tables, losing tests included", [
         (R + "A2_seen.md", "A2 to 2025"), (R + "A2_holdout.md", "A2 in 2026"), (R + "A1_seen.md", "A1 to 2025"), (R + "A1_holdout.md", "A1 in 2026"),
