@@ -57,7 +57,9 @@ def run(bars: pd.DataFrame, dec: pd.DataFrame, inst: Instrument, costs: Costs = 
 
     at = dec.closed_at.to_numpy("int64")
     keep = np.ones(len(dec), bool) if start is None else at >= start
-    where = np.searchsorted(t, at, side="left")
+    tradable = bars.server_time.to_numpy("int64") // 3600 % 24 >= inst.first_hour
+    following = np.append(np.minimum.accumulate(np.where(tradable, np.arange(len(t)), len(t))[::-1])[::-1], len(t))
+    where = following[np.searchsorted(t, at, side="left")]  # the next bar in which an order is accepted
     plan = [-1] * (len(t) + 1)
     for j in np.flatnonzero(keep):
         if where[j] < len(t):

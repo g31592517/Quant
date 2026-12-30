@@ -19,6 +19,7 @@ class Instrument:
     triple_weekday: int      # Monday = 0
     quote_is_usd: bool       # False: profit in the quote currency, divided by the price
     ref_price: float         # price on the day the costs were measured
+    first_hour: int = 0      # server hour in which trading opens; earlier bars show prices but no order is accepted
 
     def usd(self, amount_quote: float, price: float) -> float:
         return amount_quote if self.quote_is_usd else amount_quote / price
@@ -45,8 +46,8 @@ class Costs:
 FREE = Costs(spread_x=0.0, swap_x=0.0)
 _fx = dict(contract=100_000, vol_min=0.01, vol_step=0.01, vol_max=60, swap_in_points=True, triple_weekday=2)
 INSTRUMENTS = {i.symbol: i for i in (
-    Instrument("XAUUSD", 0.01, 100, 0.01, 0.01, 100, 35, -65.66, 0.0, True, 2, True, 3633.83),
-    Instrument("USA100", 0.01, 1, 0.01, 0.01, 120, 210, -6.14, 0.0, False, 4, True, 27996.0),
+    Instrument("XAUUSD", 0.01, 100, 0.01, 0.01, 100, 35, -65.66, 0.0, True, 2, True, 3633.83, first_hour=1),
+    Instrument("USA100", 0.01, 1, 0.01, 0.01, 120, 210, -6.14, 0.0, False, 4, True, 27996.0, first_hour=1),
     Instrument("EURUSD.Z", 1e-5, floor_spread_pts=17, swap_long=-7.43, swap_short=0.0, quote_is_usd=True, ref_price=1.07015, **_fx),
     Instrument("GBPUSD.Z", 1e-5, floor_spread_pts=22, swap_long=-4.43, swap_short=-2.90, quote_is_usd=True, ref_price=1.28, **_fx),
     Instrument("USDJPY.Z", 1e-3, floor_spread_pts=23, swap_long=0.0, swap_short=-24.16, quote_is_usd=False, ref_price=161.974, **_fx),

@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import replace
 
 import numpy as np
 import pandas as pd
@@ -9,7 +10,7 @@ from hqte.stats.metrics import trade_metrics
 from hqte.strategies.trend import CONFIGS, decide
 from tests.helpers import daily_of, make_bars, walk
 
-GOLD = INSTRUMENTS["XAUUSD"]
+GOLD = replace(INSTRUMENTS["XAUUSD"], first_hour=0)
 FLAT = Costs(scale_to_price=False)
 
 
@@ -61,6 +62,12 @@ class TestFills(unittest.TestCase):
         b = make_bars([[1816.915] * 4] * 3, "2024-01-02", spread=5)  # half the reference price: floor 17.5 points
         x = run(b, decisions(b, {0: {"entry": 1}}), GOLD, fixed_lots=1.0).trades.iloc[0]
         self.assertAlmostEqual(x.fill, 1816.915 + 0.175)
+
+    def test_waits_for_the_opening_hour(self):
+        b = make_bars([[100 + k, 101 + k, 99 + k, 100 + k] for k in range(5)], "2024-01-02 22:00", 3600, spread=0)
+        d = decisions(b, {1: {"entry": 1}}).iloc[[1]]                # decided at midnight; bars at 00:00 and 01:00
+        self.assertAlmostEqual(run(b, d, GOLD, FREE, fixed_lots=1.0).trades.iloc[0].fill, 102.0)
+        self.assertAlmostEqual(run(b, d, INSTRUMENTS["XAUUSD"], FREE, fixed_lots=1.0).trades.iloc[0].fill, 103.0)
 
     def test_swap_nights(self):
         t = pd.date_range("2024-01-01", periods=9, freq="D").astype("int64").to_numpy() // 10**9 if False else \

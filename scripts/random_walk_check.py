@@ -1,6 +1,7 @@
 """Acceptance test 3: share of costless random walks that look significant at 5 %. Usage: part, walks."""
 import json
 import sys
+from dataclasses import replace
 
 import numpy as np
 
@@ -11,7 +12,7 @@ from hqte.strategies.trend import CONFIGS, decide
 from tests.helpers import daily_of, make_bars, walk
 
 part, n = int(sys.argv[1]), int(sys.argv[2])
-gold, out = unlimited(INSTRUMENTS["XAUUSD"]), []
+gold, out = replace(unlimited(INSTRUMENTS["XAUUSD"]), first_hour=0), []
 for k in range(n):
     rng = np.random.default_rng([part, k])
     b = make_bars(walk(rng, 2100), "2018-09-21")

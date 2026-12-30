@@ -1,5 +1,6 @@
 """Acceptance: chance looks like chance, a real trend is found."""
 import unittest
+from dataclasses import replace
 
 import numpy as np
 
@@ -9,7 +10,7 @@ from hqte.stats.metrics import benjamini_hochberg, bootstrap_mean, deflated_shar
 from hqte.strategies.trend import CONFIGS, decide
 from tests.helpers import daily_of, make_bars, walk
 
-GOLD = unlimited(INSTRUMENTS["XAUUSD"])
+GOLD = replace(unlimited(INSTRUMENTS["XAUUSD"]), first_hour=0)
 
 
 class TestStats(unittest.TestCase):
