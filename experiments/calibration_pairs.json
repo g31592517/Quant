@@ -1,0 +1,26 @@
+{
+ "unrelated_prices": {
+  "450 runs each": {
+   "B5 without screening": {
+    "false_profit": 0.027,
+    "false_loss": 0.022,
+    "mean_t": -0.036
+   },
+   "B7 one-year memory, without screening": {
+    "false_profit": 0.022,
+    "false_loss": 0.02,
+    "mean_t": -0.033
+   },
+   "B6 distance": {
+    "false_profit": 0.024,
+    "false_loss": 0.04,
+    "mean_t": 0.019
+   }
+  },
+  "all nine rules, 40 runs": {
+   "usable_tests": 311,
+   "false_profit": 0.039
+  }
+ },
+ "related_prices, 8 runs": "t above 1.96 in all runs for seven rules, 7 of 8 for B7 fitted, 3 of 8 for the copula"
+}

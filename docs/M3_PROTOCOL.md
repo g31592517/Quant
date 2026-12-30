@@ -55,4 +55,6 @@ Trade by hand including both spreads and swaps; trades add up to the daily resul
 Index CFDs fall on ex-dividend days; the broker's dividend adjustments are not in the data. The gain of a leg quoted in EUR or GBP is taken as a share of its value; the small currency effect on the gain is left out. No stocks: the broker lists about 150, but only those that exist today.
 
 ## Changes after this commit
-None.
+1. Before any market result, no rule changed. **USA2000 has no history before August 2026** at this broker: its three pairs drop out, 14 of 17 remain. GER40 starts in November 2021, FRA40 has hourly bars from 2021. Usable windows start one year later.
+2. Calibration: on unrelated artificial prices 2.2 to 2.7 % false profits in 450 runs of three rules (2.5 % expected). On related prices every method earns; the copula method is the weakest (`experiments/calibration_pairs.json`).
+3. Known before the run: holding Brent (UKOIL.S) short costs 41 % a year at today's swap, WTI 10 %. Such oil swaps change with the futures curve, so today's value is doubtful for earlier years; the column "no swap" shows its weight.
