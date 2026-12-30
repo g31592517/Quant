@@ -112,7 +112,7 @@ All computed since Phase 3B, except:
 """
 
 
-def body(path):
+def body(path, ANCHOR=ANCHOR):
     """The text of one report: headings two levels deeper, links to other reports turned into jumps inside this file."""
     here, out, code = str(PurePosixPath(path).parent), [], False
 

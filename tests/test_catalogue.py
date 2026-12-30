@@ -1,6 +1,7 @@
+import re
 import unittest
 
-from tools import build_full_report
+from tools import build_full_report, build_phase3b_report
 from tools.render_catalogue import FIELDS, OUT, load, render
 
 
@@ -22,6 +23,15 @@ class TestCatalogue(unittest.TestCase):
         self.assertEqual(build_full_report.OUT.read_text(encoding="utf-8"), build_full_report.render(), "run tools/build_full_report.py")
         docs = {p.relative_to(build_full_report.ROOT).as_posix() for p in (build_full_report.ROOT / "docs").rglob("*.md")}
         self.assertEqual(docs - set(build_full_report.ANCHOR), set())
+
+    def test_phase3b_report_is_current(self):
+        text = build_phase3b_report.OUT.read_text(encoding="utf-8")
+        self.assertEqual(text, build_phase3b_report.render(), "run python -m tools.build_phase3b_report")
+        ids = re.findall(r'<a id="([^"]+)">', text)
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(set(re.findall(r"\]\(#([^)]+)\)", text)) - set(ids), set())
+        for target in re.findall(r"\]\((?!#|https?:)([^)#\s]+)\)", text):
+            self.assertTrue((build_full_report.ROOT / target).exists(), target)
 
 
 if __name__ == "__main__":
