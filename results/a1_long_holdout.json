@@ -1,0 +1,262 @@
+{
+"data": {
+"EURUSD.Z": {
+"first_bar": "1971-01-04",
+"usable_from": "1971-01",
+"bars": 14435,
+"unchanged_closes": 0.009282992726013163,
+"flat_bars": 0.07003810183581573,
+"largest_daily_move": 0.0620778385332903,
+"closes_outside_range": 0
+},
+"GBPUSD.Z": {
+"first_bar": "1993-05-12",
+"usable_from": "1993-06",
+"bars": 8724,
+"unchanged_closes": 0.004585052728106373,
+"flat_bars": 0.00011462631820265933,
+"largest_daily_move": 0.08340002017417036,
+"closes_outside_range": 0
+},
+"USDJPY.Z": {
+"first_bar": "1971-01-04",
+"usable_from": "1971-09",
+"bars": 14279,
+"unchanged_closes": 0.02381119125989215,
+"flat_bars": 0.2704671195461867,
+"largest_daily_move": 0.09067039487144501,
+"closes_outside_range": 0
+},
+"USDCAD.Z": {
+"first_bar": "1993-04-28",
+"usable_from": "1993-05",
+"bars": 8743,
+"unchanged_closes": 0.006862632963513668,
+"flat_bars": 0.00011437721605856113,
+"largest_daily_move": 0.037862090680100824,
+"closes_outside_range": 0
+}
+},
+"rows": [
+{
+"config": "TSMOM 12/1",
+"period": "2026",
+"market": "equal weight",
+"months": 11,
+"mean_year": -0.02413014457831076,
+"sharpe": -0.0993735981002315,
+"t": -0.24381557482884775,
+"p": 0.5963131713390362,
+"always_long_sharpe": -1.0365406097838767
+},
+{
+"config": "TSMOM 12/1",
+"period": "2026",
+"market": "EURUSD.Z",
+"months": 11,
+"mean_year": 0.365602021350069,
+"sharpe": 0.8763274166546806,
+"t": 0.6960348503037429,
+"p": 0.24320350243657796,
+"always_long_sharpe": -1.6263535782982799
+},
+{
+"config": "TSMOM 12/1",
+"period": "2026",
+"market": "GBPUSD.Z",
+"months": 11,
+"mean_year": -0.42412658001610737,
+"sharpe": -1.099251571105048,
+"t": -1.2614800364872847,
+"p": 0.8964320259230418,
+"always_long_sharpe": -0.5810788089542857
+},
+{
+"config": "TSMOM 12/1",
+"period": "2026",
+"market": "USDJPY.Z",
+"months": 11,
+"mean_year": 0.1112734804861473,
+"sharpe": 0.3600951627880726,
+"t": 0.5963905511368682,
+"p": 0.2754571756261302,
+"always_long_sharpe": 0.18247108644104407
+},
+{
+"config": "TSMOM 12/1",
+"period": "2026",
+"market": "USDCAD.Z",
+"months": 11,
+"mean_year": -0.1492695001333519,
+"sharpe": -0.2444715117181452,
+"t": -0.3927422131704403,
+"p": 0.6527450554349614,
+"always_long_sharpe": 0.6424825453794378
+},
+{
+"config": "TSMOM 6/1",
+"period": "2026",
+"market": "equal weight",
+"months": 11,
+"mean_year": -0.22991711959719185,
+"sharpe": -0.8589367026179745,
+"t": -0.703101564806014,
+"p": 0.759003771470743,
+"always_long_sharpe": -1.0365406097838767
+},
+{
+"config": "TSMOM 6/1",
+"period": "2026",
+"market": "EURUSD.Z",
+"months": 11,
+"mean_year": -0.11668581148997711,
+"sharpe": -0.27124599850517,
+"t": -0.19151071121417756,
+"p": 0.5759372552434104,
+"always_long_sharpe": -1.6263535782982799
+},
+{
+"config": "TSMOM 6/1",
+"period": "2026",
+"market": "GBPUSD.Z",
+"months": 11,
+"mean_year": -0.429861253223612,
+"sharpe": -1.1157983771975717,
+"t": -1.2114603123104797,
+"p": 0.8871404818159492,
+"always_long_sharpe": -0.5810788089542857
+},
+{
+"config": "TSMOM 6/1",
+"period": "2026",
+"market": "USDJPY.Z",
+"months": 11,
+"mean_year": 0.04723822591210017,
+"sharpe": 0.15212953047736308,
+"t": 0.2457815267747881,
+"p": 0.4029256789954754,
+"always_long_sharpe": 0.18247108644104407
+},
+{
+"config": "TSMOM 6/1",
+"period": "2026",
+"market": "USDCAD.Z",
+"months": 11,
+"mean_year": -0.42035963958727873,
+"sharpe": -0.7019136815582961,
+"t": -0.9419556602752029,
+"p": 0.8268923293227989,
+"always_long_sharpe": 0.6424825453794378
+},
+{
+"config": "TSMOM 3/1",
+"period": "2026",
+"market": "equal weight",
+"months": 11,
+"mean_year": -0.043318731790800626,
+"sharpe": -0.15262740030992533,
+"t": -0.18933664760767907,
+"p": 0.5750855129460168,
+"always_long_sharpe": -1.0365406097838767
+},
+{
+"config": "TSMOM 3/1",
+"period": "2026",
+"market": "EURUSD.Z",
+"months": 11,
+"mean_year": 0.41735479851583723,
+"sharpe": 1.0112239523074182,
+"t": 0.9109786042695327,
+"p": 0.18115332355396602,
+"always_long_sharpe": -1.6263535782982799
+},
+{
+"config": "TSMOM 3/1",
+"period": "2026",
+"market": "GBPUSD.Z",
+"months": 11,
+"mean_year": 0.09265305622280433,
+"sharpe": 0.22839467169645614,
+"t": 0.2809456696372303,
+"p": 0.38937603569867785,
+"always_long_sharpe": -0.5810788089542857
+},
+{
+"config": "TSMOM 3/1",
+"period": "2026",
+"market": "USDJPY.Z",
+"months": 11,
+"mean_year": -0.11657792868996567,
+"sharpe": -0.377480083854149,
+"t": -0.7090779298296572,
+"p": 0.7608619410062869,
+"always_long_sharpe": 0.18247108644104407
+},
+{
+"config": "TSMOM 3/1",
+"period": "2026",
+"market": "USDCAD.Z",
+"months": 11,
+"mean_year": -0.5667048532118781,
+"sharpe": -0.9642472991114499,
+"t": -1.5052989254584757,
+"p": 0.9338763793299376,
+"always_long_sharpe": 0.6424825453794378
+},
+{
+"config": "TSMOM 1/1",
+"period": "2026",
+"market": "equal weight",
+"months": 11,
+"mean_year": -0.2520155344349765,
+"sharpe": -0.7276628284689101,
+"t": -1.1373862016630325,
+"p": 0.8723115635034306,
+"always_long_sharpe": -1.0365406097838767
+},
+{
+"config": "TSMOM 1/1",
+"period": "2026",
+"market": "EURUSD.Z",
+"months": 11,
+"mean_year": 0.3750380893960378,
+"sharpe": 0.9006040746142705,
+"t": 1.4340818572763268,
+"p": 0.07577445231280872,
+"always_long_sharpe": -1.6263535782982799
+},
+{
+"config": "TSMOM 1/1",
+"period": "2026",
+"market": "GBPUSD.Z",
+"months": 11,
+"mean_year": -0.5133508544580018,
+"sharpe": -1.3661507282285072,
+"t": -1.6011562099707204,
+"p": 0.9453288374949554,
+"always_long_sharpe": -0.5810788089542857
+},
+{
+"config": "TSMOM 1/1",
+"period": "2026",
+"market": "USDJPY.Z",
+"months": 11,
+"mean_year": -0.35329806979002576,
+"sharpe": -1.2105127954620152,
+"t": -1.6722272880354727,
+"p": 0.952760244263551,
+"always_long_sharpe": 0.18247108644104407
+},
+{
+"config": "TSMOM 1/1",
+"period": "2026",
+"market": "USDCAD.Z",
+"months": 11,
+"mean_year": -0.5164513028879163,
+"sharpe": -0.8724619968412477,
+"t": -0.9841278014856787,
+"p": 0.8374736605367856,
+"always_long_sharpe": 0.6424825453794378
+}
+]
+}

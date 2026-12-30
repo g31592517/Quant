@@ -40,7 +40,7 @@ All 12 references exist as cited. Read in full text: A1, A3, B5, B6, C10. Abstra
 | Step | Content | Needs |
 |---|---|---|
 | **M1, done** | Vertical slice: A2 trend following, whole chain: [verdict](results/A2_REPORT.md) | - |
-| M2 | A1 TSMOM on the same chain; hypotheses H1-H7 | M1 accepted |
+| **M2, done** | A1 TSMOM on the same chain: [verdict](results/A1_REPORT.md); hypotheses H1-H7: [verdict](results/H1-H7_REPORT.md) | M1 accepted |
 | M3 | B5 cointegration, then B7 Kalman against it, then B6 | multi-leg fills; USA500 and USA30 history |
 | M4 | A3 and C10 | check of the broker's currency list |
 | M5 | C8 and C11 as paper research | public rates and price indices |

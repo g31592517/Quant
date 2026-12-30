@@ -6,7 +6,7 @@ Published results belong to the authors' data and period. They are not expectati
 
 | Id | Strategy | Source read | Data status | Our backtest |
 |---|---|---|---|---|
-| A1 | Time-Series Momentum (TSMOM) | FULL | AVAILABLE - hourly bars of six markets from 2018; daily bars of the four pairs from 1971 to 1993 | none yet |
+| A1 | Time-Series Momentum (TSMOM) | FULL | AVAILABLE - hourly bars of six markets from 2018; daily bars of the four pairs from 1971 or 1993 | 0 of 24 tests pass; portfolio Sharpe -0.22 after costs up to 2025, -0.44 in 2026. Paper's form on four pairs without costs: +0.51 to 2009, -0.03 from 2010. See docs/results/A1_REPORT.md |
 | A2 | Dual Moving Average / Channel Trend Following | ABSTRACT | AVAILABLE - hourly bars from 2018, checked | 0 of 24 tests pass; mean -0.15R after costs up to 2025, -0.17R in 2026; about zero before costs. See docs/results/A2_REPORT.md |
 | A3 | Cross-Sectional Momentum | FULL | AVAILABLE TO TEST - the broker lists 51 .Z pairs with 20 currencies; history to be exported | none yet |
 | A4 | Commodity Momentum and Term Structure | INDEX | BLOCKED - no futures curve data | none yet |
@@ -33,10 +33,10 @@ Published results belong to the authors' data and period. They are not expectati
 | Data needed | Daily bars with 12 months of warm-up; financing rates. |
 | Instruments | Adaptation on XAUUSD, USA100 and four USD pairs. No bonds available. |
 | Our version is | adaptation |
-| Data status | AVAILABLE - hourly bars of six markets from 2018; daily bars of the four pairs from 1971 to 1993 |
+| Data status | AVAILABLE - hourly bars of six markets from 2018; daily bars of the four pairs from 1971 or 1993 |
 | Implementation status | done; same engine as A2, signals not compared with MT5 separately |
-| Backtest status | none |
-| Our metrics | none yet |
+| Backtest status | done: 2018-2025 and 2026 once, traded form; 1971-2025 and 2026 in the paper's form |
+| Our metrics | 0 of 24 tests pass; portfolio Sharpe -0.22 after costs up to 2025, -0.44 in 2026. Paper's form on four pairs without costs: +0.51 to 2009, -0.03 from 2010. See docs/results/A1_REPORT.md |
 | Strengths | Simple, few parameters, spread hardly matters. |
 | Weaknesses | No edge visible here; swap takes more than the small gain before costs. The published result comes from diversification over 58 markets. |
 | Works when | Published: strongest in extreme markets. Ours: buying gained and selling lost up to 2025, the reverse in 2026. |
@@ -277,7 +277,7 @@ Published results belong to the authors' data and period. They are not expectati
 | Struggles when | Unknown outside stocks. |
 | Limitations | An equity result; its transfer to FX, gold or indices is an open question. |
 | Possible complements | A1, A2 |
-| Notes | First examined as hypothesis H4 of the market-behaviour track. |
+| Notes | Candidate from H2: Nasdaq, day after a volatility jump, opposite side of that day (docs/results/H1-H7_REPORT.md); test with the rule unchanged. First examined as hypothesis H4 of the market-behaviour track. |
 
 ## C11 FX Value
 

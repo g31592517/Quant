@@ -24,7 +24,7 @@ Source: broker HFM (demo), files of the installed MT5 terminal, listed 30 Decemb
 - Recorded gap: 12 August 2026, 1.5 to 2.5 hours in every market (broker outage). Missing weekdays: 1 January, and 3 April for gold.
 - On six days of 2026 for gold and a few for the Nasdaq and USDJPY, MT5 replaces the recorded ticks with generated ones.
 
-**Update after the export of 30 December 2026** (see [DATA_QUALITY](DATA_QUALITY.md)): the server holds hourly bars of all six main markets without a missing year: gold and USA100 from 21 September 2018, the four .Z pairs from January 2018. For the pairs the server names first dates from 1971 to 1993, probably daily bars; to be checked for A1. The broker lists 318 symbols, among them 51 .Z pairs with 20 currencies, 12 spot indices, about 150 stocks and three bond CFDs.
+**Update after the export of 30 December 2026** (see [DATA_QUALITY](DATA_QUALITY.md)): the server holds hourly bars of all six main markets without a missing year: gold and USA100 from 21 September 2018, the four .Z pairs from January 2018. The four pairs also have daily bars: EURUSD and USDJPY from January 1971, USDCAD and GBPUSD from spring 1993; usable from the months named in [A1_REPORT](results/A1_REPORT.md). Their daily closes equal the hourly export on all common days. The broker lists 318 symbols, among them 51 .Z pairs with 20 currencies, 12 spot indices, about 150 stocks and three bond CFDs.
 
 ## 2. What a sample of this length can show
 Approximate yearly Sharpe ratio a strategy needs before it differs from zero at the 5 % level (1.96 / square root of years; independent returns, a single test, no selection):
