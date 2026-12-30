@@ -1,14 +1,12 @@
 #!/bin/bash
 # Runs on the server as root: hq.sh <up|down|sh "command"|bg "command"|shot|login|status>
 # MT5 lives in a rootless container of the user hqte: own network, no published port, own files.
-# Everything runs inside hqte.slice (2 of 4 cores, 3.5 GB, lowest priority), so other services keep their share.
+# Everything runs in the user's own slice (2 of 4 cores, 3.5 GB, lowest priority; set with systemctl set-property).
 U=$(id -u hqte); cd /home/hqte || exit 1
-SL=/etc/systemd/system/hqte.slice
-[ -f $SL ] || { printf '[Unit]\nDescription=HQTE research, limited\n[Slice]\nCPUQuota=200%%\nCPUWeight=20\nIOWeight=20\nMemoryMax=3500M\nMemorySwapMax=512M\nTasksMax=2000\n' > $SL; systemctl daemon-reload; }
-run(){ systemd-run --quiet --collect --uid=hqte --gid=hqte --slice=hqte.slice -E XDG_RUNTIME_DIR=/run/user/$U -E HOME=/home/hqte --working-directory=/home/hqte "$@"; }
+run(){ systemd-run --quiet --collect --uid=hqte --gid=hqte --slice=user-$U.slice -E XDG_RUNTIME_DIR=/run/user/$U -E HOME=/home/hqte --working-directory=/home/hqte "$@"; }
 now(){ run --pipe --wait "$@"; }
 T='/wine/drive_c/Program Files/MetaTrader 5'
-EX=(podman exec -e DISPLAY=:9 -e "T=$T" hqte-mt5 bash -c)
+EX=(podman exec -e DISPLAY=:9 -e WINEDLLOVERRIDES="mscoree,mshtml=" -e "T=$T" hqte-mt5 bash -c)
 case "$1" in
  up) systemctl is-active -q hqte-mt5 || run --unit=hqte-mt5 podman run --rm --replace --name hqte-mt5 --cgroups=disabled --network slirp4netns:allow_host_loopback=false \
        --cap-drop=all --security-opt=no-new-privileges --userns=keep-id:uid=1000,gid=1000 -v /home/hqte/mt5:/wine -v /home/hqte/share:/share \
@@ -23,6 +21,6 @@ case "$1" in
     run "${EX[@]}" 'cd "$T" && exec wine terminal64.exe /portable "/config:Z:\\wine\\hqte_login.ini"'
     for i in $(seq 1 45); do sleep 2; G=$(cat "/home/hqte/mt5/drive_c/Program Files/MetaTrader 5/logs/"*.log 2>/dev/null | tr -d '\000' | grep -a -E "authorized on|authorization on .*failed|no connection to" | tail -1); [ -n "$G" ] && break; done
     shred -u $F; echo "${G:-no answer from the terminal yet}" | sed -E "s/'[0-9]+'/'***'/g; s/[0-9]{6,}/***/g" ;;
- status) now podman ps --format '{{.Names}} {{.Status}}'; systemctl show hqte.slice -p MemoryCurrent -p MemoryMax -p CPUQuotaPerSecUSec | tr '\n' ' '; echo; systemd-cgls --no-pager -u hqte.slice | cut -c1-130 | head -25 ;;
+ status) now podman ps --format '{{.Names}} {{.Status}}'; systemctl show user-$U.slice -p MemoryCurrent -p MemoryMax -p CPUQuotaPerSecUSec | tr '\n' ' '; echo; ps -u hqte -o pid,pcpu,rss,etimes,args --sort=-rss | cut -c1-130 | head -14 ;;
  *) echo "up | down | sh | bg | shot | login | status"; exit 1 ;;
 esac

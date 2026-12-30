@@ -4,7 +4,7 @@ RUN dpkg --add-architecture i386 && apt-get update -q && apt-get install -yq --n
  && install -d -m 755 /etc/apt/keyrings && curl -fsSL https://dl.winehq.org/wine-builds/winehq.key -o /etc/apt/keyrings/winehq-archive.key \
  && curl -fsSL https://dl.winehq.org/wine-builds/ubuntu/dists/noble/winehq-noble.sources -o /etc/apt/sources.list.d/winehq-noble.sources \
  && apt-get update -q && apt-get install -yq --install-recommends winehq-stable && apt-get clean && rm -rf /var/lib/apt/lists/*
-RUN useradd -m -u 1000 mt5 && install -d -o mt5 -g mt5 /wine /share
+RUN userdel -r ubuntu 2>/dev/null; useradd -m -u 1000 mt5 && install -d -o mt5 -g mt5 /wine /share
 USER mt5
 ENV WINEPREFIX=/wine HOME=/home/mt5
 WORKDIR /home/mt5
