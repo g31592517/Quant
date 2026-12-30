@@ -3,7 +3,7 @@
 //| to MQL5\Files. Read-only: contains no trade function. Demo only. |
 //| Writes no login, name or balance.                                |
 //+------------------------------------------------------------------+
-#property version "1.00"
+#property version "1.10"
 
 input string InSymbols = "XAUUSD,USA100,EURUSD.Z,GBPUSD.Z,USDJPY.Z,USDCAD.Z,EURUSD,GBPUSD,USDJPY,USDCAD,USA500,USA30,XAGUSD";
 input datetime InFrom  = D'2018.01.01';
@@ -49,12 +49,14 @@ void OnStart()
         }
       if(got < 2) { FileWriteString(log, s + ";error=no bars\n"); continue; }
       const int f = FileOpen("HQTE\\" + s + (InPeriod == PERIOD_D1 ? "_D1.csv" : "_H1.csv"), FILE_WRITE | FILE_TXT | FILE_ANSI); const int dg = (int)SymbolInfoInteger(s, SYMBOL_DIGITS);
+      // the newest bar is left out while it is still forming; in a closed market it is finished
+      const int ready = r[got - 1].time + PeriodSeconds(InPeriod) <= TimeCurrent() ? got : got - 1;
       FileWriteString(f, "time,open,high,low,close,tick_volume,spread,real_volume\n");
-      for(int i = 0; i < got - 1; i++)          // the newest bar is still forming
+      for(int i = 0; i < ready; i++)
          FileWriteString(f, StringFormat("%I64d,%s,%s,%s,%s,%I64d,%d,%I64d\n", (long)r[i].time, DoubleToString(r[i].open, dg), DoubleToString(r[i].high, dg),
                          DoubleToString(r[i].low, dg), DoubleToString(r[i].close, dg), r[i].tick_volume, r[i].spread, r[i].real_volume));
       FileClose(f);
-      FileWriteString(log, s + ";bars=" + IntegerToString(got - 1) + ";complete=" + (full && same >= 3 ? "1" : "0") + ";server_first=" +
+      FileWriteString(log, s + ";bars=" + IntegerToString(ready) + ";complete=" + (full && same >= 3 ? "1" : "0") + ";server_first=" +
                       IntegerToString(SeriesInfoInteger(s, InPeriod, SERIES_SERVER_FIRSTDATE)) + Spec(s) + "\n");
       FileFlush(log);
      }

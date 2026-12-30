@@ -1,0 +1,7 @@
+[Unit]
+Description=HQTE forward record (no orders)
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /home/hqte/record/run.sh
+TimeoutStartSec=3600

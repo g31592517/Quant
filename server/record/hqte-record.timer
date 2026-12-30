@@ -1,0 +1,11 @@
+[Unit]
+Description=HQTE forward record, every weekday at 16:10 New York
+
+[Timer]
+OnCalendar=Mon..Fri 16:10 America/New_York
+AccuracySec=10s
+# after a downtime the missed run follows at the next start
+Persistent=true
+
+[Install]
+WantedBy=timers.target

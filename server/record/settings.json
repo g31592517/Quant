@@ -1,0 +1,38 @@
+{
+ "USA100": {
+  "point": 0.01,
+  "floor_spread_pts": 210.0,
+  "ref_price": 27996.0,
+  "min_hours": 15
+ },
+ "USA500": {
+  "point": 0.01,
+  "floor_spread_pts": 69.0,
+  "ref_price": 7400.51,
+  "min_hours": 15
+ },
+ "USA30": {
+  "point": 0.01,
+  "floor_spread_pts": 380.0,
+  "ref_price": 50487.8,
+  "min_hours": 15
+ },
+ "GER40": {
+  "point": 0.01,
+  "floor_spread_pts": 130.0,
+  "ref_price": 26621.45,
+  "min_hours": 12
+ },
+ "FRA40": {
+  "point": 0.01,
+  "floor_spread_pts": 140.0,
+  "ref_price": 8408.7,
+  "min_hours": 12
+ },
+ "UK100": {
+  "point": 0.01,
+  "floor_spread_pts": 140.0,
+  "ref_price": 10988.5,
+  "min_hours": 12
+ }
+}
