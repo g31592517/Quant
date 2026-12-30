@@ -21,9 +21,9 @@ case "$1" in
     F=/home/hqte/mt5/hqte_login.ini; IFS= read -r L; IFS= read -r P; IFS= read -r S; umask 077
     printf '[Common]\r\nLogin=%s\r\nPassword=%s\r\nServer=%s\r\nKeepPrivate=1\r\nNewsEnable=0\r\n[Charts]\r\nMaxBars=2000000\r\n[Experts]\r\nAllowLiveTrading=0\r\n' "$L" "$P" "$S" > $F; unset P; chown hqte: $F
     run "${EX[@]}" 'cd "$T" && exec wine terminal64.exe /portable "/config:Z:\\wine\\hqte_login.ini"'
-    for i in $(seq 1 45); do sleep 2; G=$(cat "$LOGS"/*.log 2>/dev/null | tr -d '\000' | grep -a -E "authorized on|authorization on" | tail -n +$((OLD+1)) | tail -1); [ -n "$G" ] && break; done
+    for i in $(seq 1 ${TRIES:-45}); do sleep 2; G=$(cat "$LOGS"/*.log 2>/dev/null | tr -d '\000' | grep -a -E "authorized on|authorization on" | tail -n +$((OLD+1)) | tail -1); [ -n "$G" ] && break; done
     shred -u $F; echo "${G:-no answer from the terminal yet}" | sed -E "s/'[0-9]+'/'***'/g; s/[0-9]{6,}/***/g" ;;
- stop-mt5) now "${EX[@]}" 'wine taskkill /IM terminal64.exe >/dev/null 2>&1; for i in $(seq 1 20); do pgrep -f "[t]erminal64.exe" >/dev/null || break; sleep 1; done; pgrep -f "[t]erminal64.exe" >/dev/null && echo "still running" || echo closed' ;;
+ stop-mt5) now "${EX[@]}" 'live(){ ps -eo stat,args | grep -v "^Z" | grep -qE "^[^ ]+ +C:.*terminal64[.]exe"; }; live || { echo closed; exit 0; }; wine taskkill /IM terminal64.exe >/dev/null 2>&1; for i in $(seq 1 20); do live || break; sleep 1; done; live && { wine taskkill /F /IM terminal64.exe >/dev/null 2>&1; sleep 2; }; live && echo "still running" || echo closed' ;;
  compile) # the two programs of this project from /share
     now "${EX[@]}" 'mkdir -p "$T/MQL5/Scripts/HQTE" "$T/MQL5/Experts/HQTE"; cp /share/HQTE_Export.mq5 "$T/MQL5/Scripts/HQTE/"; cp /share/HQTE_A2_Parity.mq5 "$T/MQL5/Experts/HQTE/"; cd "$T"
       for f in Scripts/HQTE/HQTE_Export Experts/HQTE/HQTE_A2_Parity; do rm -f "MQL5/$f.ex5"; w=$(echo "MQL5/$f.mq5" | tr / "\\"); timeout 60 wine MetaEditor64.exe /portable "/compile:$w" "/log:hqte_compile.log"; tr -d "\000" < hqte_compile.log | tail -1; ls -la "MQL5/$f.ex5"; done' ;;
