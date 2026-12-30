@@ -37,16 +37,16 @@ class Policy:
 
 class Live:
     """An open setup."""
-    __slots__ = ("s", "lots", "risk", "open_cost", "swap_x", "at", "budget")
+    __slots__ = ("s", "lots", "risk", "open_cost", "budget", "v")
 
     def __init__(self, s, lots, risk, open_cost, swap_x, budget):
-        self.s, self.lots, self.risk, self.open_cost, self.swap_x, self.at, self.budget = s, lots, risk, open_cost, swap_x, 0, budget
+        self.s, self.lots, self.risk, self.open_cost, self.budget = s, lots, risk, open_cost, budget
+        self.v = lots @ s.path + swap_x * (lots @ s.swap)          # value at every hour, calculated once
 
     def marks(self, t):
         """Value at moments t: last known hourly value, without the cost of closing."""
         k = np.searchsorted(self.s.hours, t, side="right") - 1
-        v = self.lots @ self.s.path + self.swap_x * (self.lots @ self.s.swap)
-        return np.where(k >= 0, v[np.maximum(k, 0)] if len(v) else 0.0, 0.0) - self.open_cost
+        return np.where(k >= 0, self.v[np.maximum(k, 0)] if len(self.v) else 0.0, 0.0) - self.open_cost
 
 
 def account(setups, profile: Profile, start: float, form: AccountForm, volumes: dict, rules: dict, server, costs=Costs(), policy=Policy(), shares=None, order=None, margin=lambda s: 0.0025, ledger=False) -> dict:
@@ -82,7 +82,7 @@ def account(setups, profile: Profile, start: float, form: AccountForm, volumes: 
         paid["commission"] -= fees(s, x.lots)
         peak_cash = max(peak_cash, cash)
         fall_cash = max(fall_cash, 1 - cash / peak_cash)
-        v = x.lots @ s.path + costs.swap_x * (x.lots @ s.swap) if len(s.hours) else np.zeros(1)
+        v = x.v
         r = results.setdefault(s.parent, [0.0, 0.0, 0.0, s.opened, s.closed, 0.0, 0.0])
         r[0] += net
         r[1] += gross

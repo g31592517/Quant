@@ -30,6 +30,8 @@ Calculated from these values (365 nights, prices of that day):
 **Change of 30 December 2026, before any strategy was run.** Costs are applied as a constant share of the position's value, not as constant points: 65.66 points a night are 6.6 % a year at the gold price of the day they were measured, but about 17 % at the price of 2019. The smallest spread used is scaled the same way; a larger spread stored in the bar always wins. Real financing was probably cheaper in 2020 and 2021, when interest rates were near zero, so this is still cautious. The old way is kept as a sensitivity case.
 
 ## 2. Unknown
+- **Contract of the S&P 500 index:** contract size, swap and spread fit 1 USD per point and lot like the other indices, but the reported tick value says 10 USD. 1 is used everywhere. If 10 were right, the swap of this index would be 0.8 % instead of 8 % a year; the tests that hold it overnight for one day or in a hedge would change little.
+- **Cent account:** its contract sizes at this broker were not verified. Simulations with it are a scenario.
 - Commission of the `.Z` group: the tester shows 0, but the group is described as zero-spread and normally carries one. **Base case: 0 as measured. Stress case: 7 USD per lot round turn (our assumption, not a broker figure).** The user can read the real value from the account's contract terms.
 - Historical spreads before 2026: only as far as stored in the bars, to be checked at import. Slippage: no live fills exist.
 

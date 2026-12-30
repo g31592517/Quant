@@ -136,6 +136,11 @@ class TestSize(unittest.TestCase):
         self.assertEqual(size(1.0, np.array([0.010, 0.019]), b, [LOT, LOT], 0.1).reason, "rounding distorts the ratio of the legs")
         self.assertTrue(size(10.0, np.array([0.010, 0.019]), b, [LOT, LOT], 0.1).ok)
 
+    def test_unmeasurable_risk_is_refused(self):
+        for cov in (np.full((1, 1), np.nan), np.zeros((1, 1))):
+            b = Basis("estimate", cov=cov, value=np.array([100_000.0]), cost=np.array([10.0]), horizon=1.0)
+            self.assertEqual(size(1000.0, np.ones(1), b, [LOT], 0.1).reason, "risk cannot be measured")
+
     def test_estimate_by_hand_and_never_above_budget(self):
         cov = np.array([[1e-4, 0.9e-4], [0.9e-4, 1e-4]])
         b = Basis("estimate", cov=cov, value=np.array([100_000.0, -100_000.0]), cost=np.array([10.0, 10.0]), horizon=4.0)

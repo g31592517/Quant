@@ -1277,3 +1277,19 @@
 {"at": "2026-12-30T17:08:45+00:00", "code": "d3d4e49+changes", "id": "RP|exit|C10e Nasdaq against S&P 500", "limits": "745f3440", "purpose": "capital management, no new strategy", "status": "started", "tests": 9}
 {"at": "2026-12-30T17:08:45+00:00", "code": "d3d4e49+changes", "id": "RP|exit|C10f five indices", "limits": "745f3440", "purpose": "capital management, no new strategy", "status": "started", "tests": 9}
 {"at": "2026-12-30T17:08:45+00:00", "code": "d3d4e49+changes", "id": "RP|exit|C10f Nasdaq (found here)", "limits": "745f3440", "purpose": "capital management, no new strategy", "status": "started", "tests": 9}
+{"accounts": 600, "at": "2026-12-30T17:11:25+00:00", "id": "RP|main|ranking", "status": "done", "units": 10}
+{"at": "2026-12-30T17:14:38+00:00", "code": "c1aa20f+changes", "id": "RP|main|ranking", "reason": "error in the sizing, unmeasurable risk counted as zero; found after the first of nine parts, all parts run again", "status": "void"}
+{"accounts": 5580, "at": "2026-12-30T17:17:37+00:00", "id": "RP|main|pairs", "status": "done", "units": 93}
+{"accounts": 360, "at": "2026-12-30T17:18:47+00:00", "id": "RP|extra|pairs", "status": "done"}
+{"accounts": 600, "at": "2026-12-30T17:19:17+00:00", "id": "RP|main|ranking", "status": "done", "units": 10}
+{"accounts": 3360, "at": "2026-12-30T17:19:54+00:00", "id": "RP|main|trend", "status": "done", "units": 56}
+{"accounts": 400, "at": "2026-12-30T17:21:57+00:00", "id": "RP|extra|ranking", "status": "done"}
+{"accounts": 480, "at": "2026-12-30T17:22:32+00:00", "id": "RP|main|jump", "status": "done", "units": 8}
+{"accounts": 320, "at": "2026-12-30T17:22:46+00:00", "id": "RP|extra|trend", "status": "done"}
+{"accounts": 80, "at": "2026-12-30T17:23:21+00:00", "id": "RP|extra|jump", "status": "done"}
+{"at": "2026-12-30T17:23:24+00:00", "id": "RP|exit|jump", "status": "done", "tests": 18}
+{"at": "2026-12-30T17:23:57+00:00", "id": "RP|exit|trend", "status": "done", "tests": 64}
+{"at": "2026-12-30T17:23:59+00:00", "id": "RP|exit|ranking", "status": "done", "tests": 90}
+{"at": "2026-12-30T17:25:04+00:00", "id": "RP|exit|pairs", "status": "done", "tests": 75}
+{"at": "2026-12-30T17:25:23+00:00", "id": "RP|capital", "rows": 308, "status": "done"}
+{"accounts": 60, "at": "2026-12-30T17:25:51+00:00", "id": "RP|shared", "status": "done"}

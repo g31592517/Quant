@@ -76,13 +76,13 @@ def moves(s, side, p0, p):
 @lru_cache(maxsize=None)
 def daily_returns(s):
     d = day_table(s)
-    return d.closed_at.to_numpy("int64"), np.append(np.nan, np.diff(np.log(d.close.to_numpy())))
+    return pd.DatetimeIndex(d.day), d.closed_at.to_numpy("int64"), np.append(np.nan, np.diff(np.log(d.close.to_numpy())))
 
 
 def covariance(symbols, decided, n=250):
-    """Daily returns of the symbols on common days before the decision."""
-    x = pd.concat([pd.Series(r, t) for t, r in map(daily_returns, symbols)], axis=1).sort_index()
-    x = x[x.index <= decided].iloc[-n - 60:].dropna().iloc[-n:]
+    """Daily returns of the symbols on common trading days closed before the decision. Matched by day, because closing hours can differ."""
+    x = pd.concat([pd.Series(r[t <= decided], d[t <= decided]) for d, t, r in map(daily_returns, symbols)], axis=1, join="inner").sort_index()
+    x = x.iloc[-n - 60:].dropna().iloc[-n:]
     return np.atleast_2d(np.cov(x.to_numpy().T)) if len(x) >= 60 else np.full((len(symbols),) * 2, np.nan)
 
 
@@ -242,6 +242,20 @@ def load(part):
     return pickle.load(open(CACHE / f"setups_{part}.pkl", "rb"))
 
 
+def measure():
+    """Recalculates only the covariances of stored setups."""
+    from dataclasses import replace
+    for part in PARTS[1:]:
+        S = load(part)
+        for s in S:
+            if s.kind == "estimate":
+                s.basis = replace(s.basis, cov=covariance(s.symbols, s.decided))
+        with open(CACHE / f"setups_{part}.pkl", "wb") as f:
+            pickle.dump(S, f)
+        r = np.array([s.basis.of(s.lots1, 1.0) for s in S if s.kind == "estimate"])
+        print(part, len(r), "estimates,", int(np.isnan(r).sum()), "not measurable; smallest / median / largest risk per unit", np.nanmin(r).round(4), np.nanmedian(r).round(4), np.nanmax(r).round(4))
+
+
 def check():
     for part in PARTS:
         S, rows = load(part), []
@@ -263,8 +277,8 @@ def check():
 
 if __name__ == "__main__":
     what = sys.argv[1]
-    if what == "check":
-        check()
+    if what in ("check", "measure"):
+        {"check": check, "measure": measure}[what]()
     else:
         pickle.dump({"trend": trend, "pairs": pairs, "ranking": ranking, "jump": jump}[what](), open(CACHE / f"setups_{what}.pkl", "wb"))
         print(what, "done")

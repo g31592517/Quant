@@ -5,7 +5,7 @@
 |---|---|
 | up to 31 December 2023 | development: errors, sanity checks, choosing between variants |
 | 2024 and 2025 | walk-forward, parameters fixed from earlier data only |
-| 2026 | **final holdout for the quant strategies**, opened once per strategy, logged in the register |
+| 2026 | **final holdout for the quant strategies**, opened once per strategy, logged in the register. Used up for all seven tested strategies, and development data for every combination and risk rule |
 | from 1 January 2027 | forward data ([record of the volatility-jump rule](FORWARD_PROTOCOL.md)); the only untouched data for ICT and hybrids |
 
 - 2026 is **not** untouched for ICT: the three EAs were tested and corrected on it. Any ICT or hybrid result on 2026 is in-sample.
@@ -59,3 +59,9 @@ The numbers are our choices, fixed before any result. "Rejected" is a valid fina
 
 ## 6. Combination (Phase 4)
 Pooled win rate = all wins / all trades, never the average of percentages. Pooled figures are not a portfolio return; the portfolio is simulated on one account with common margin and risk. A combination counts as useful only if it beats the best single strategy **and** equal risk weights out of sample. Order of tests: equal weights, inverse volatility, correlation-aware, regime switch, voting. No machine learning before these are beaten.
+
+**Change of 30 December 2026, by the user's instruction (Phase 3B).** Combinations may now be *explored* although no strategy has reached level 2. Two tracks are kept apart:
+- **Exploratory:** correlations, conditions, combinations of strategies at any level. Every result carries this label.
+- **Validated:** unchanged. A combination passes only through the levels of section 5. Smaller losses are not a profit.
+
+Combinations are chosen with 2026 in view, so 2026 is development data for them. Only prices after their freeze date, from 1 January 2027 at the earliest, can validate them. Result of the first round: [PHASE3B_REPORT](results/PHASE3B_REPORT.md), nothing was frozen.

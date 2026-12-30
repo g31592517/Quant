@@ -6,16 +6,16 @@ Published results belong to the authors' data and period. They are not expectati
 
 | Id | Strategy | Source read | Data status | Our backtest |
 |---|---|---|---|---|
-| A1 | Time-Series Momentum (TSMOM) | FULL | AVAILABLE - hourly bars of six markets from 2018; daily bars of the four pairs from 1971 or 1993 | 0 of 24 tests pass; portfolio Sharpe -0.22 after costs up to 2025, -0.44 in 2026. Paper's form on four pairs without costs: +0.51 to 2009, -0.03 from 2010. See docs/results/A1_REPORT.md |
-| A2 | Dual Moving Average / Channel Trend Following | ABSTRACT | AVAILABLE - hourly bars from 2018, checked | 0 of 24 tests pass; mean -0.15R after costs up to 2025, -0.17R in 2026; about zero before costs. See docs/results/A2_REPORT.md |
-| A3 | Cross-Sectional Momentum | FULL | AVAILABLE - 19 currencies, hourly from 2018 (THB 2021); daily from 1971 to 2021 depending on the currency | MOM 1/1: -9.8 % a year after costs up to 2025 (-4.8 % before), -7.5 % in 2026. See docs/results/A3-C10_REPORT.md |
+| A1 | Time-Series Momentum (TSMOM) | FULL | AVAILABLE - hourly bars of six markets from 2018; daily bars of the four pairs from 1971 or 1993 | 0 of 24 tests pass; portfolio Sharpe -0.22 after costs up to 2025, -0.44 in 2026. Paper's form on four pairs without costs: +0.51 to 2009, -0.03 from 2010. Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/A1_REPORT.md |
+| A2 | Dual Moving Average / Channel Trend Following | ABSTRACT | AVAILABLE - hourly bars from 2018, checked | 0 of 24 tests pass; mean -0.15R after costs up to 2025, -0.17R in 2026; about zero before costs. Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/A2_REPORT.md |
+| A3 | Cross-Sectional Momentum | FULL | AVAILABLE - 19 currencies, hourly from 2018 (THB 2021); daily from 1971 to 2021 depending on the currency | MOM 1/1: -9.8 % a year after costs up to 2025 (-4.8 % before), -7.5 % in 2026. Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/A3-C10_REPORT.md |
 | A4 | Commodity Momentum and Term Structure | INDEX | BLOCKED - no futures curve data | none yet |
-| B5 | Cointegration Pairs Trading | FULL | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) | -0.29 % a year after costs up to 2025, -0.37 % in 2026; 17 and 7 trades. See docs/results/PAIRS_REPORT.md |
-| B6 | Distance vs Cointegration vs Copula Pairs | FULL | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) | Distance / cointegration / copula after costs: -1.12 / -0.39 / -4.64 % a year up to 2025; +3.08 (p = 0.085) / -2.45 / -4.87 % in 2026. See docs/results/PAIRS_REPORT.md |
-| B7 | Kalman Filter Dynamic Pairs | INDEX | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) | -0.13 % a year after costs up to 2025, -0.56 % in 2026; not better than B5 (p = 0.28 and 0.65). See docs/results/PAIRS_REPORT.md |
+| B5 | Cointegration Pairs Trading | FULL | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) | -0.29 % a year after costs up to 2025, -0.37 % in 2026; 17 and 7 trades. Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/PAIRS_REPORT.md |
+| B6 | Distance vs Cointegration vs Copula Pairs | FULL | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) | Distance / cointegration / copula after costs: -1.12 / -0.39 / -4.64 % a year up to 2025; +3.08 (p = 0.085) / -2.45 / -4.87 % in 2026. Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/PAIRS_REPORT.md |
+| B7 | Kalman Filter Dynamic Pairs | INDEX | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) | -0.13 % a year after costs up to 2025, -0.56 % in 2026; not better than B5 (p = 0.28 and 0.65). Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/PAIRS_REPORT.md |
 | C8 | FX Carry | ABSTRACT | BLOCKED FOR TRADING - see notes; rates need an external source | none yet |
 | C9 | Commodity Calendar-Spread Mean Reversion | ABSTRACT | BLOCKED - no expiry-level data | none yet |
-| C10 | Short-Term Residual Reversal | FULL | AVAILABLE - 19 currencies and six stock indices | Monthly residual on currencies: -1.9 % a year after costs up to 2025, -8.7 % in 2026. Volatility-jump rule on five new indices: p = 0.049 up to 2025 (not passed), p = 0.001 in 2026 (passed). See docs/results/A3-C10_REPORT.md |
+| C10 | Short-Term Residual Reversal | FULL | AVAILABLE - 19 currencies and six stock indices | Monthly residual on currencies: -1.9 % a year after costs up to 2025, -8.7 % in 2026. Volatility-jump rule on five new indices: p = 0.049 up to 2025 (not passed), p = 0.001 in 2026 (passed). Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/A3-C10_REPORT.md |
 | C11 | FX Value | ABSTRACT | MISSING - macro data public, but revisions and publication delay must be handled | none yet |
 | D12 | Combined Momentum and Reversal | ABSTRACT | BLOCKED for the published method | none yet |
 
@@ -36,13 +36,13 @@ Published results belong to the authors' data and period. They are not expectati
 | Data status | AVAILABLE - hourly bars of six markets from 2018; daily bars of the four pairs from 1971 or 1993 |
 | Implementation status | done; same engine as A2, signals not compared with MT5 separately |
 | Backtest status | done: 2018-2025 and 2026 once, traded form; 1971-2025 and 2026 in the paper's form |
-| Our metrics | 0 of 24 tests pass; portfolio Sharpe -0.22 after costs up to 2025, -0.44 in 2026. Paper's form on four pairs without costs: +0.51 to 2009, -0.03 from 2010. See docs/results/A1_REPORT.md |
+| Our metrics | 0 of 24 tests pass; portfolio Sharpe -0.22 after costs up to 2025, -0.44 in 2026. Paper's form on four pairs without costs: +0.51 to 2009, -0.03 from 2010. Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/A1_REPORT.md |
 | Strengths | Simple, few parameters, spread hardly matters. |
 | Weaknesses | No edge visible here; swap takes more than the small gain before costs. The published result comes from diversification over 58 markets. |
-| Works when | Published: strongest in extreme markets. Ours: buying gained and selling lost up to 2025, the reverse in 2026. |
-| Struggles when | Expected at sharp reversals; to be tested. |
+| Works when | Published: strongest in extreme markets. Ours: no regime confirmed. Buying gained and selling lost up to 2025, the reverse in 2026. |
+| Struggles when | Weakest in reversal-prone markets (p = 0.026, does not pass after correction). |
 | Limitations | Says nothing about intraday momentum. A few years cannot confirm a monthly effect. |
-| Possible complements | B5, C10 (mean reversion) |
+| Possible complements | Moves slightly against B6 and C10 (-0.12 to -0.15), but both sides lose. To a large part the same bet as A2 (+0.54). |
 | Notes | Second implementation, reuses the A2 pipeline. |
 
 ## A2 Dual Moving Average / Channel Trend Following
@@ -62,13 +62,13 @@ Published results belong to the authors' data and period. They are not expectati
 | Data status | AVAILABLE - hourly bars from 2018, checked |
 | Implementation status | done, verified against the MT5 tester |
 | Backtest status | done: 2018-2025 and 2026 once |
-| Our metrics | 0 of 24 tests pass; mean -0.15R after costs up to 2025, -0.17R in 2026; about zero before costs. See docs/results/A2_REPORT.md |
+| Our metrics | 0 of 24 tests pass; mean -0.15R after costs up to 2025, -0.17R in 2026; about zero before costs. Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/A2_REPORT.md |
 | Strengths | Simple and fully reproducible. No strength in performance was found. |
 | Weaknesses | No edge before costs; swap of multi-week positions; long losing series. |
-| Works when | No condition found that holds in both periods. Buying did better than selling up to 2025, the reverse in 2026. |
-| Struggles when | EURUSD, GBPUSD and USDCAD up to 2025; clearly worse when selling. |
+| Works when | Not confirmed. To 2025 better in ranging than in trending markets, against its name; reversed in 2026. |
+| Struggles when | EURUSD, GBPUSD and USDCAD up to 2025; clearly worse when selling. Up to 18 losses in a row. |
 | Limitations | The paper used monthly commodity futures data; daily CFDs are a different experiment. Swap is a real cost for multi-week positions. |
-| Possible complements | B5, C10 |
+| Possible complements | Moves slightly against B5, B6, C10 (-0.12 to -0.26), but both sides lose. |
 | Notes | Level 0. Not developed further in this form; stays as baseline for comparisons. |
 
 ## A3 Cross-Sectional Momentum
@@ -88,13 +88,13 @@ Published results belong to the authors' data and period. They are not expectati
 | Data status | AVAILABLE - 19 currencies, hourly from 2018 (THB 2021); daily from 1971 to 2021 depending on the currency |
 | Implementation status | done, basket backtester; not compared with MT5 |
 | Backtest status | done: 2018-2025 and 2026 once; long history without costs |
-| Our metrics | MOM 1/1: -9.8 % a year after costs up to 2025 (-4.8 % before), -7.5 % in 2026. See docs/results/A3-C10_REPORT.md |
+| Our metrics | MOM 1/1: -9.8 % a year after costs up to 2025 (-4.8 % before), -7.5 % in 2026. Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/A3-C10_REPORT.md |
 | Strengths | Neutral to the dollar's direction. No strength in performance was found. |
 | Weaknesses | Loses before costs here; swap 3.4 % and spread 1.8 % a year on top. |
 | Works when | Not found here. |
-| Struggles when | Six of eight years up to 2025 were negative. |
+| Struggles when | Six of eight years up to 2025 were negative; worst while currencies trend (p = 0.045, does not pass). |
 | Limitations | A ranking of four pairs that all contain USD is not this strategy. Gold and indices would leave the paper's currency context. |
-| Possible complements | C8, C11 |
+| Possible complements | None found. C10 is nearly its mirror image (-0.65) and pays costs of its own. |
 | Notes | Published as only weakly correlated with carry. |
 
 ## A4 Commodity Momentum and Term Structure
@@ -140,13 +140,13 @@ Published results belong to the authors' data and period. They are not expectati
 | Data status | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) |
 | Implementation status | done, two-leg backtester; not compared with MT5 |
 | Backtest status | done: 2019-2025 and 2026 once |
-| Our metrics | -0.29 % a year after costs up to 2025, -0.37 % in 2026; 17 and 7 trades. See docs/results/PAIRS_REPORT.md |
+| Our metrics | -0.29 % a year after costs up to 2025, -0.37 % in 2026; 17 and 7 trades. Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/PAIRS_REPORT.md |
 | Strengths | Little market direction; candidate complement to trend. |
 | Weaknesses | Two spreads and two swaps per trade; the pairs rarely pass the cointegration tests. |
-| Works when | Not found here. |
+| Works when | Not found: 17 trades in seven years allow no statement on regimes. |
 | Struggles when | Relationship breaks. |
 | Limitations | The paper selects from many stock pairs; with three candidates there is no selection effect to reproduce. |
-| Possible complements | A1, A2 |
+| Possible complements | Hardly in the market, so its low correlation means little. With B6 +0.38. |
 | Notes | Dedicated cointegration implementation; B6 reuses it. |
 
 ## B6 Distance vs Cointegration vs Copula Pairs
@@ -166,13 +166,13 @@ Published results belong to the authors' data and period. They are not expectati
 | Data status | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) |
 | Implementation status | done |
 | Backtest status | done: 2019-2025 and 2026 once |
-| Our metrics | Distance / cointegration / copula after costs: -1.12 / -0.39 / -4.64 % a year up to 2025; +3.08 (p = 0.085) / -2.45 / -4.87 % in 2026. See docs/results/PAIRS_REPORT.md |
+| Our metrics | Distance / cointegration / copula after costs: -1.12 / -0.39 / -4.64 % a year up to 2025; +3.08 (p = 0.085) / -2.45 / -4.87 % in 2026. Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/PAIRS_REPORT.md |
 | Strengths | Direct method comparison. Distance is the only pairs method with a gain before costs in both periods worth noting. |
 | Weaknesses | The copula method kept almost nothing after costs in the original and loses most here. |
-| Works when | Published: volatile periods. |
+| Works when | Published: volatile periods. Ours: no regime confirmed. |
 | Struggles when | Published: fewer opportunities after 2009. |
 | Limitations | Comparative study, not a second cointegration strategy. |
-| Possible complements | B5, B7 |
+| Possible complements | Moves against A1 and A2 (-0.15, -0.26), but both sides lose. With B5 +0.38, with C10 +0.37. |
 | Notes | No duplicated cointegration code. |
 
 ## B7 Kalman Filter Dynamic Pairs
@@ -192,13 +192,13 @@ Published results belong to the authors' data and period. They are not expectati
 | Data status | AVAILABLE - 14 of 17 pairs of related markets, hourly from 2018 (German and French index from 2021) |
 | Implementation status | done; our own rule on the filter of Triantafyllopoulos and Montana (2011) |
 | Backtest status | done: 2019-2025 and 2026 once |
-| Our metrics | -0.13 % a year after costs up to 2025, -0.56 % in 2026; not better than B5 (p = 0.28 and 0.65). See docs/results/PAIRS_REPORT.md |
+| Our metrics | -0.13 % a year after costs up to 2025, -0.56 % in 2026; not better than B5 (p = 0.28 and 0.65). Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/PAIRS_REPORT.md |
 | Strengths | Adapts to a changing relation. |
 | Weaknesses | The fitted speed runs to the fastest value allowed, so the relation follows the price. |
 | Works when | Not found here. |
-| Struggles when | Unknown. |
+| Struggles when | Rare large losses (skew -4.9); too few trades for a statement on regimes. |
 | Limitations | An estimator, not a strategy. Must beat the static B5 baseline on the same trades and costs. |
-| Possible complements | A1, A2 |
+| Possible complements | None found. In the market one day in ten. |
 | Notes | Elliott et al. (2005) filters the spread itself and was not accessible in full. Triantafyllopoulos and Montana (2011, arXiv 0808.1710), read in full, gives the filter but no trading rule. |
 
 ## C8 FX Carry
@@ -270,13 +270,13 @@ Published results belong to the authors' data and period. They are not expectati
 | Data status | AVAILABLE - 19 currencies and six stock indices |
 | Implementation status | done; not compared with MT5 |
 | Backtest status | done: up to 2025 and 2026 once |
-| Our metrics | Monthly residual on currencies: -1.9 % a year after costs up to 2025, -8.7 % in 2026. Volatility-jump rule on five new indices: p = 0.049 up to 2025 (not passed), p = 0.001 in 2026 (passed). See docs/results/A3-C10_REPORT.md |
+| Our metrics | Monthly residual on currencies: -1.9 % a year after costs up to 2025, -8.7 % in 2026. Volatility-jump rule on five new indices: p = 0.049 up to 2025 (not passed), p = 0.001 in 2026 (passed). Phase 3B: no regime strength, no useful combination, see docs/results/PHASE3B_REPORT.md. See docs/results/A3-C10_REPORT.md |
 | Strengths | Separates own moves from market moves. |
 | Weaknesses | High turnover: weekly trading of currencies pays 7 to 8 % a year in spread. |
 | Works when | Currencies: not found. Indices: the day after a sudden rise of volatility, not proven. |
-| Struggles when | Unknown outside stocks. |
+| Struggles when | No regime confirmed. Currencies: spread and swap are several times the gain. |
 | Limitations | An equity result; its transfer to FX, gold or indices is an open question. |
-| Possible complements | A1, A2 |
+| Possible complements | Nearly the mirror of A3 (-0.65). The volatility-jump rule is unrelated to the others (-0.08 to +0.22), and every mix is worse than that rule alone. |
 | Notes | The volatility-jump rule stays unchanged; a daily record without orders runs, counted from 1 January 2027, see docs/FORWARD_PROTOCOL.md. First examined as hypotheses H2 and H4 of the market-behaviour track. |
 
 ## C11 FX Value

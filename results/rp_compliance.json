@@ -1,0 +1,62 @@
+{
+"trend": {
+"rows": 78576,
+"opened": 8750,
+"rejected": 69826,
+"planned risk above the budget": 0,
+"budget above the profile": 0,
+"without a reason": 0,
+"without strategy, rule or orders": 0,
+"duplicate setups in one account": 0,
+"gross + swap + spread + commission = net": 9.999999983634211e-08,
+"loss beyond -1 R": 1366
+},
+"pairs": {
+"rows": 59208,
+"opened": 3805,
+"rejected": 55403,
+"planned risk above the budget": 0,
+"budget above the profile": 0,
+"without a reason": 0,
+"without strategy, rule or orders": 0,
+"duplicate setups in one account": 0,
+"gross + swap + spread + commission = net": 4.290000021889284e-08,
+"loss beyond -1 R": 436
+},
+"ranking": {
+"rows": 37440,
+"opened": 4180,
+"rejected": 33260,
+"planned risk above the budget": 0,
+"budget above the profile": 0,
+"without a reason": 0,
+"without strategy, rule or orders": 0,
+"duplicate setups in one account": 0,
+"gross + swap + spread + commission = net": 8.41000000195713e-09,
+"loss beyond -1 R": 64
+},
+"jump": {
+"rows": 14712,
+"opened": 10269,
+"rejected": 4443,
+"planned risk above the budget": 0,
+"budget above the profile": 0,
+"without a reason": 0,
+"without strategy, rule or orders": 0,
+"duplicate setups in one account": 0,
+"gross + swap + spread + commission = net": 4.689999988372051e-08,
+"loss beyond -1 R": 317
+},
+"shared": {
+"rows": 158136,
+"opened": 5923,
+"rejected": 152213,
+"planned risk above the budget": 0,
+"budget above the profile": 0,
+"without a reason": 0,
+"without strategy, rule or orders": 0,
+"duplicate setups in one account": 0,
+"gross + swap + spread + commission = net": 3.0000000039720476e-08,
+"loss beyond -1 R": 348
+}
+}

@@ -27,3 +27,6 @@ servers.dat
 __pycache__/
 *.pyc
 .pytest_cache/
+# large tables that scripts/rp_accounts.py makes again; the same figures are in results/rp_accounts.csv and rp_experiments.csv
+/results/rp_main_*.json
+/results/rp_extra_*.json

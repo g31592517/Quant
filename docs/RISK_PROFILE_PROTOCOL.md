@@ -92,3 +92,7 @@ All before the first account was simulated.
 1. A setup is refused if less than a quarter of its budget is left in the combined open risk. Without this rule tiny leftover positions would be opened (found by a test with artificial setups).
 2. Contract of the S&P 500 index: contract size, swap and spread fit 1 USD per point and lot, the reported tick value says 10 USD. 1 is used. If 10 were right, the smallest position would be ten times as large and small accounts could trade it even less.
 3. Smallest volumes of oil are 0.1 lot (WTI) and 1 lot (Brent), not 0.01.
+
+**After the first run had started** (one of nine parts finished, looked at, thrown away):
+
+4. **Error in the sizing.** When the volatility of a basket could not be measured, its risk was counted as almost zero instead of unknown, and the position became up to 70 times the equity. It was noticed because planned and real risk did not fit. Now an unmeasurable risk always means no trade, with a test. The volatility was missing because closing hours of two markets can differ; days are now matched by trading day. All accounts were run again.

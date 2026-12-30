@@ -45,11 +45,13 @@ All 12 references exist as cited. Read in full text: A1, A3, B5, B6, C10. Abstra
 | **M4, done** | A3 and C10: [verdict](results/A3-C10_REPORT.md) | check of the broker's currency list |
 | M5 | C8 and C11 as paper research | public rates and price indices |
 | M6 | A4, C9, D12 | a decision on futures data (cost, or the authors' public set for C9) |
-| M7 | Phase 4 combinations | at least two strategies at level 2 or higher |
+| **Phase 3B, done** | Missing measurements, annual benchmark, regimes, exploratory combinations: [report](results/PHASE3B_REPORT.md) | the user allowed exploration below level 2 |
+| **Risk profiles, done** | Four risk profiles on virtual accounts from 10 to 50 USD, risk manager, execution layer without a broker: [report](results/RISK_PROFILES_REPORT.md) | - |
+| M7 | Validated combinations | at least two strategies at level 2 or higher |
 | M8 | Phase 5 hybrids | results of the corrected ICT EAs |
 | M9 | Phase 6, MT5 demo | level 3 and the user's approval |
 
-If no strategy reaches level 2, M7 reports that and stops.
+If no strategy reaches level 2, M7 reports that and stops. (State of 30 December 2026: none has.)
 
 ## 5. First milestone in detail: A2 on daily bars
 **Why this one:** it needs only OHLC, has published parameters, can be checked by hand, and MT5's tester can confirm it trade by trade. It is chosen to test the framework, **not** because a profit is expected.

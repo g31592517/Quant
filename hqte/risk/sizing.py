@@ -62,7 +62,10 @@ class Basis:
         if self.kind != "estimate":
             return self.loss * units
         v = lots * self.value
-        return SHORTFALL * sqrt(max(0.0, float(v @ self.cov @ v)) * self.horizon) + float(np.abs(lots) @ self.cost)
+        variance = float(v @ self.cov @ v)
+        if not np.isfinite(variance) or variance <= 0:
+            return float("nan")           # not measurable is not "no risk": size() refuses the setup
+        return SHORTFALL * sqrt(variance * self.horizon) + float(np.abs(lots) @ self.cost)
 
 
 @dataclass
