@@ -2,22 +2,22 @@
 
 Generated from `catalogue/strategies.toml` by `tools/render_catalogue.py`. Do not edit here.
 
-Published results belong to the authors' data and period. They are not expectations for this project. No strategy has been backtested here yet.
+Published results belong to the authors' data and period. They are not expectations for this project. Our own results are in the last column.
 
-| Id | Strategy | Source read | Data status |
-|---|---|---|---|
-| A1 | Time-Series Momentum (TSMOM) | FULL | PARTIAL - bars on disk from 2021 at best; monthly decisions give few independent observations |
-| A2 | Dual Moving Average / Channel Trend Following | ABSTRACT | AVAILABLE - hourly bars from 2018, checked |
-| A3 | Cross-Sectional Momentum | FULL | AVAILABLE TO TEST - the broker lists 51 .Z pairs with 20 currencies; history to be exported |
-| A4 | Commodity Momentum and Term Structure | INDEX | BLOCKED - no futures curve data |
-| B5 | Cointegration Pairs Trading | FULL | PARTIAL - EURUSD.Z/GBPUSD.Z from 2024; USA500 and USA30 only 2026 on disk |
-| B6 | Distance vs Cointegration vs Copula Pairs | FULL | PARTIAL - comparison possible on few pairs only |
-| B7 | Kalman Filter Dynamic Pairs | INDEX | PARTIAL - as B5 |
-| C8 | FX Carry | ABSTRACT | BLOCKED FOR TRADING - see notes; rates need an external source |
-| C9 | Commodity Calendar-Spread Mean Reversion | ABSTRACT | BLOCKED - no expiry-level data |
-| C10 | Short-Term Residual Reversal | FULL | PARTIAL |
-| C11 | FX Value | ABSTRACT | MISSING - macro data public, but revisions and publication delay must be handled |
-| D12 | Combined Momentum and Reversal | ABSTRACT | BLOCKED for the published method |
+| Id | Strategy | Source read | Data status | Our backtest |
+|---|---|---|---|---|
+| A1 | Time-Series Momentum (TSMOM) | FULL | AVAILABLE - hourly bars of six markets from 2018; daily bars of the four pairs from 1971 to 1993 | none yet |
+| A2 | Dual Moving Average / Channel Trend Following | ABSTRACT | AVAILABLE - hourly bars from 2018, checked | 0 of 24 tests pass; mean -0.15R after costs up to 2025, -0.17R in 2026; about zero before costs. See docs/results/A2_REPORT.md |
+| A3 | Cross-Sectional Momentum | FULL | AVAILABLE TO TEST - the broker lists 51 .Z pairs with 20 currencies; history to be exported | none yet |
+| A4 | Commodity Momentum and Term Structure | INDEX | BLOCKED - no futures curve data | none yet |
+| B5 | Cointegration Pairs Trading | FULL | PARTIAL - EURUSD.Z/GBPUSD.Z from 2024; USA500 and USA30 only 2026 on disk | none yet |
+| B6 | Distance vs Cointegration vs Copula Pairs | FULL | PARTIAL - comparison possible on few pairs only | none yet |
+| B7 | Kalman Filter Dynamic Pairs | INDEX | PARTIAL - as B5 | none yet |
+| C8 | FX Carry | ABSTRACT | BLOCKED FOR TRADING - see notes; rates need an external source | none yet |
+| C9 | Commodity Calendar-Spread Mean Reversion | ABSTRACT | BLOCKED - no expiry-level data | none yet |
+| C10 | Short-Term Residual Reversal | FULL | PARTIAL | none yet |
+| C11 | FX Value | ABSTRACT | MISSING - macro data public, but revisions and publication delay must be handled | none yet |
+| D12 | Combined Momentum and Reversal | ABSTRACT | BLOCKED for the published method | none yet |
 
 ## A1 Time-Series Momentum (TSMOM)
 
@@ -33,13 +33,13 @@ Published results belong to the authors' data and period. They are not expectati
 | Data needed | Daily bars with 12 months of warm-up; financing rates. |
 | Instruments | Adaptation on XAUUSD, USA100 and four USD pairs. No bonds available. |
 | Our version is | adaptation |
-| Data status | PARTIAL - bars on disk from 2021 at best; monthly decisions give few independent observations |
-| Implementation status | not started |
+| Data status | AVAILABLE - hourly bars of six markets from 2018; daily bars of the four pairs from 1971 to 1993 |
+| Implementation status | done; same engine as A2, signals not compared with MT5 separately |
 | Backtest status | none |
 | Our metrics | none yet |
-| Strengths | Simple, few parameters, low turnover, so spread matters little. |
-| Weaknesses | The published result comes from diversification over 58 markets; six correlated CFDs cannot show that. |
-| Works when | Published: strongest in extreme markets. Ours: unknown. |
+| Strengths | Simple, few parameters, spread hardly matters. |
+| Weaknesses | No edge visible here; swap takes more than the small gain before costs. The published result comes from diversification over 58 markets. |
+| Works when | Published: strongest in extreme markets. Ours: buying gained and selling lost up to 2025, the reverse in 2026. |
 | Struggles when | Expected at sharp reversals; to be tested. |
 | Limitations | Says nothing about intraday momentum. A few years cannot confirm a monthly effect. |
 | Possible complements | B5, C10 (mean reversion) |

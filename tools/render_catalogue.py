@@ -26,9 +26,9 @@ def render(items):
     out = ["# Research catalogue: 12 strategies", "",
            "Generated from `catalogue/strategies.toml` by `tools/render_catalogue.py`. Do not edit here.", "",
            "Published results belong to the authors' data and period. They are not expectations for this project. "
-           "No strategy has been backtested here yet.", "",
-           "| Id | Strategy | Source read | Data status |", "|---|---|---|---|"]
-    out += [f"| {s['id']} | {s['name']} | {s['source_read']} | {s['data_status']} |" for s in items]
+           "Our own results are in the last column.", "",
+           "| Id | Strategy | Source read | Data status | Our backtest |", "|---|---|---|---|---|"]
+    out += [f"| {s['id']} | {s['name']} | {s['source_read']} | {s['data_status']} | {s['metrics'] if s['backtest'] != 'none' else 'none yet'} |" for s in items]
     for s in items:
         out += ["", f"## {s['id']} {s['name']}", "", "| | |", "|---|---|"]
         out += [f"| {head} | {s[key]} |" for key, head in FIELDS[1:]]
