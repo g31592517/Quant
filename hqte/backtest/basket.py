@@ -52,12 +52,15 @@ def panel(data: dict[str, tuple[pd.DataFrame, PairMarket]], calendar: str) -> Pa
 
 
 def simulate(p: Panel, W: np.ndarray, start: int, stop: int, spread_x=1.0, swap_x=1.0) -> dict:
-    """W: target weights decided at each day's close, a row of nan = keep the positions. Trades days start..stop-1; closed at the last close.
+    """W: target weights decided at each day's close, a row of nan = keep the positions.
+
+    A market without a price at the fill is traded on the next day that has one. Trades days start..stop-1; closed at the last close.
 
     Returns the daily results and their parts, and the value traded per day.
     """
     n = p.close.shape[1]
     own = np.zeros(n)      # net result per market
+    target, open_order = np.zeros(n), np.zeros(n, bool)
     units, gross, cost, swap, traded = np.zeros(n), np.zeros(stop - start), np.zeros(stop - start), np.zeros(stop - start), np.zeros(stop - start)
     for k in range(start, stop - 1):
         c, f = p.close[k], p.fill[k]
@@ -70,7 +73,11 @@ def simulate(p: Panel, W: np.ndarray, start: int, stop: int, spread_x=1.0, swap_
         swap[j] += paid.sum()
         own += first + paid
         if np.isfinite(W[k]).any():
-            new = np.where(can, np.divide(np.nan_to_num(W[k]), ref, out=np.zeros(n), where=ref > 0), units)
+            target, open_order = np.nan_to_num(W[k]), np.ones(n, bool)
+        go = open_order & can
+        if go.any():
+            new = np.where(go, np.divide(target, ref, out=np.zeros(n), where=ref > 0), units)
+            open_order &= ~go
             change = np.abs(new - units) * np.where(can, ref, 0)
             fee = spread_x * change * np.nan_to_num(p.half[k])
             cost[j] -= fee.sum()

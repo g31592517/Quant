@@ -47,4 +47,5 @@ Paper: US stocks; regression on market, size and value over 36 months; the last 
 Accounting by hand with an inverted pair, triple swap and changing value; unchanged positions cost nothing; no use of later prices; residuals against a full regression; planted continuation and planted reversal are found with the right sign; artificial prices without any effect give no more false profits than expected.
 
 ## Changes after this commit
-None.
+1. Calibration on 75 artificial sets, ten rules: 2.5 % false profits (2.5 % expected).
+2. **Error corrected after the first run to 2025, before 2026 was opened.** On 2 January 2023 some currencies had no price at the fill hour. The simulator skipped their orders until the next month instead of trading a day later, which left the portfolio lopsided for a month. Found by recalculating with separate code. No rule changed; the tables were made again.

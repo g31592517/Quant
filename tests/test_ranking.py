@@ -57,14 +57,16 @@ class TestRanking(unittest.TestCase):
         self.assertAlmostEqual(r["traded"].sum(), 4.0)
         self.assertAlmostEqual(r["cost"].sum(), -0.004)
 
-    def test_a_missing_price_keeps_the_position(self):
+    def test_a_missing_price_delays_the_order_by_one_day(self):
         c = np.ones((10, 7))
+        c[6:, 0], c[8:, 0] = 1.05, 1.1
         p = flat_panel(c)
-        p.fill[5, 0] = np.nan
+        p.fill[5, 0] = np.nan                                            # the order to close waits one day, the price is 1.05 then
         W = np.full((10, 7), np.nan)
         W[2], W[5] = np.r_[1.0, np.zeros(6)], np.zeros(7)
-        p.close[8:, 0] = 1.1
-        self.assertAlmostEqual(simulate(p, W, 0, 10)["net"].sum(), 0.1)
+        r = simulate(p, W, 0, 10)
+        self.assertAlmostEqual(r["net"].sum(), 0.05)
+        self.assertAlmostEqual(r["traded"].sum(), 2.05)
 
     def test_no_lookahead(self):
         c = walks(np.random.default_rng(1), 1100)
