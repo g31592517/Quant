@@ -78,5 +78,5 @@ All: stop 2 x ATR(20), 0.5 % risk, no pyramiding, next-quote fills. The Turtle u
 ## 6. Not done, and why
 - Exact timestamps and gaps of the bar files: the MT5 terminal is running the ICT test batch and the computer is at its memory limit. Connecting now could disturb that batch.
 - MT5 was not installed: it already is, with a restored demo session. No credentials were read.
-- No remote server was used.
+- No remote server was used in Phase 1. Since milestone 1 MT5 runs on one, see `server/README.md`.
 - Miffre and Rallis (2007) could not be read beyond index records.

@@ -19,4 +19,4 @@ Start with [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md).
 | [SECURITY](docs/SECURITY.md) | credentials, repository, VPS and execution boundaries |
 
 Setup: Python 3.11+, `pip install -r requirements.txt`. Checks: `python -m unittest`.
-Pipeline: `python -m scripts.export_bars`, `scripts.check_data`, `scripts.run_a2 seen`, `scripts.report_a2 seen`.
+Pipeline: `mql5/HQTE_Export.mq5` on the server, `python -m scripts.import_export <folder>`, `scripts.check_data`, `scripts.run_a2 seen`, `scripts.report_a2 seen`.

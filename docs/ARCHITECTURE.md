@@ -51,6 +51,6 @@ Rules: a strategy is a pure function of closed bars and returns signals without 
 | statsmodels 0.15.0 | Aug 2026, wheels for Python 3.14 | BSD-3 | **Use**: cointegration tests, regressions, state-space models |
 | arch 9.0.0 | Nov 2026, wheels for 3.14 | NCSA | **Use**: volatility models, block bootstrap, multiple-comparison tests |
 | pyarrow 27.0.0 / duckdb 2.0.1 | current, Windows wheels | Apache 2.0 / see package | **Use** |
-| MetaTrader5 5.0.6231 | Sep 2026, wheel for 3.14 | MIT | **Use for data export only**, behind a module that contains no order function |
+| MetaTrader5 5.0.6231 | Sep 2026, Windows only | MIT | **Not needed**: a small MQL5 script exports the bars where MT5 runs |
 
 Performance and test suites of these libraries were not measured. Nothing has been installed yet.
